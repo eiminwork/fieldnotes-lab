@@ -1,25 +1,97 @@
-# FIELDNOTES / LAB
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.svg">
+    <img alt="Fieldnotes Lab — independent engineering laboratory" src="assets/readme/banner.svg" width="100%">
+  </picture>
+</p>
 
-> Ideas are only the beginning. Evidence is what makes them useful.
+<p align="center"><a href="https://eiminwork.github.io/fieldnotes-lab/"><strong>Explore the laboratory ↗</strong></a> · <a href="#research-spotlight">Research</a> · <a href="#development-workflow">Workflow</a> · <a href="#ai-usage--transparency">Transparency</a></p>
 
-An independent engineering notebook by Benjamin: a growing collection of algorithms, experiments, applications and software research outside NexusBloom. Some work is practice. Some is exploratory. Some may fail. The goal is to make the reasoning, implementation and evidence visible, not to claim that every idea is novel.
+## 01 / The laboratory
 
-## Explore
+I'm Benjamin, an IT student at HOGENT interested in software architecture, technical research and unconventional problem-solving. Fieldnotes Lab is my independent engineering notebook outside [NexusBloom](https://nexusbloom.dev).
 
-| Area | Purpose |
+It brings together small programming exercises, original experiments, research prototypes and applications. Not every project is novel, successful or production-ready. The purpose is to learn, investigate and make the process visible.
+
+## 02 / Areas of exploration
+
+<p align="center">
+<a href="projects/algorithms/"><img src="assets/readme/algorithms.svg" width="48%" alt="Algorithms — logic and computation"></a>
+<a href="projects/research/"><img src="assets/readme/research.svg" width="48%" alt="Research — questions and evidence"></a>
+<a href="projects/experiments/"><img src="assets/readme/experiments.svg" width="48%" alt="Experiments — ideas and exploration"></a>
+<a href="projects/applications/"><img src="assets/readme/applications.svg" width="48%" alt="Applications — engineering and creation"></a>
+</p>
+
+New areas can be introduced as my interests evolve. Each project is independent and can use its own languages, tools and dependencies.
+
+## Research spotlight
+
+### R001 / Black-box comparison
+
+**Status: Planned** · TypeScript · Differential testing · Performance
+
+> How effectively can two opaque implementations be compared under a finite test budget?
+
+The initial objective is to discover observable differences, not prove universal equivalence. Future investigations may cover adaptive input selection, execution time, resource consumption and behavioral inference. The starter includes fixtures, acceptance tests and a research log; the comparison algorithm is intentionally left as an exercise. No results are claimed here.
+
+[Explore the research project →](projects/research/black-box-comparison/)
+
+## 03 / Research principles
+
+| Principle | Practice |
 | --- | --- |
-| [Algorithms](projects/algorithms/) | Fundamentals and implementation practice |
-| [Research](projects/research/) | Questions, hypotheses and reproducible experiments |
-| [Experiments](projects/experiments/) | Prototypes and unconventional approaches |
-| [Applications](projects/applications/) | Independent tools and software |
+| Curiosity | Investigate unfamiliar problems and alternatives. |
+| Evidence | Separate observations, hypotheses and conclusions. |
+| Rigor | Record methods, baselines, environments and limitations. |
+| Adaptability | Reconsider ideas when evidence contradicts them. |
+| Transparency | Document negative results and failed approaches. |
 
-### Research 001 — [Black-box comparison](projects/research/black-box-comparison/)
+A successful finite test is evidence, not proof of universal correctness.
 
-**Planned.** Investigate how two opaque programs can be compared under a finite test budget. The exercise includes synthetic fixtures, a TypeScript starter interface, acceptance tests and a research log. The comparison algorithm is intentionally unimplemented. No results are claimed.
+## Development workflow
 
-## Catalogue website
+Projects originate from long-lived area branches and are developed independently. Published work is integrated into `main`, where the website discovers its metadata.
 
-A static, dependency-free project browser with search, category and status filters, sorting and links to the exact GitHub directory. It does not execute projects. Each project can use its own language and dependencies.
+```mermaid
+flowchart LR
+  P[algorithms/binary-search] --> A[area/algorithms]
+  Q[research/black-box-comparison] --> R[area/research]
+  A --> M[main]
+  R --> M
+  M --> W[Published catalogue]
+```
+
+Branch names illustrate the intended workflow, not necessarily existing branches. Keep area branches synchronized with `main` and preserve meaningful project history.
+
+| Status | Meaning |
+| --- | --- |
+| Planned | Awaiting implementation |
+| In progress | Active development or investigation |
+| Completed | Defined objectives reached |
+| Archived | Development stopped or superseded |
+
+## AI usage & transparency
+
+AI assisted in drafting and designing this README, creating its visual assets, and scaffolding the initial catalogue and research exercise. This initial assistance reduces setup time so I can focus on developing my own technical skills and investigations.
+
+Project-specific AI assistance will be acknowledged where relevant. Generated suggestions are not verified findings. I remain responsible for technical decisions, implementation quality and research conclusions.
+
+## 04 / Repository guide
+
+<details>
+<summary><strong>Repository structure and local setup</strong></summary>
+
+```text
+fieldnotes-lab/
+├── assets/readme/       # Visual identity
+├── config/lab.json      # Category configuration
+├── projects/            # Independent implementations
+├── scripts/             # Catalogue tooling
+├── site/                # Static website
+└── .github/workflows/   # Publishing pipeline
+```
+
+Use Node.js 22.13 or later. No additional npm dependencies are needed for the starter catalogue.
 
 ```sh
 npm test
@@ -27,33 +99,29 @@ npm run build
 npm start
 ```
 
-Open http://localhost:4173. Use Node.js 22.13 or later for the exercise. No npm install is needed for the starter. For local GitHub links, set `repository` to your actual `owner/repo` in `config/lab.json`. GitHub Actions supplies the repository and branch automatically.
+Open http://localhost:4173. Set `repository` in `config/lab.json` to your GitHub owner/repo for local links; GitHub Actions supplies repository and branch information automatically.
 
-## Add categories and projects
+</details>
+
+<details>
+<summary><strong>Creating categories and projects</strong></summary>
 
 ```sh
-npm run new -- category systems "Systems engineering" "Infrastructure and distributed systems"
-npm run new -- project systems message-queue "Message queue experiment"
+npm run new -- category compilers "Compilers"
+npm run new -- project algorithms binary-search "Binary Search"
 ```
 
-Edit the generated `project.json` and README; add source files. Rebuild the catalogue. You can also edit `config/lab.json` and create directories manually. The category folder determines the category. Use globally unique lowercase hyphenated project IDs. Each project must have `project.json` and `README.md`. Supported statuses: Planned, In progress, Completed, Archived. Category creation happens locally in the repository, not through a public website editor.
+Edit each project's `project.json` and `README.md`, then add source files. Use globally unique lowercase hyphenated project IDs. Categories are configured locally in `config/lab.json`. Rebuild to discover changes.
 
-## Research standards
+</details>
 
-Record the problem, assumptions, alternatives, method, baseline, environment, findings and limitations. Separate observations from hypotheses. Report negative results and failed approaches. Link relevant sources and acknowledge assistance where used. A successful finite test is evidence, not proof of universal correctness.
+<details>
+<summary><strong>Publishing and licensing</strong></summary>
 
-## Publish
+GitHub Pages uses the included Actions workflow to validate the catalogue and publish `dist/` from `main`. Enable **Settings → Pages → Source → GitHub Actions**. Exercise tests run independently of catalogue CI because the starter exercise intentionally fails until implemented.
 
-Create an empty public GitHub repository, push this folder to `main`, then select **Settings → Pages → Source → GitHub Actions**. The included workflow validates the catalogue and publishes `dist/`. Exercise acceptance tests are separate from the website CI because they intentionally fail until the exercise is solved.
+No repository-wide open-source license has been selected. Individual projects may have their own licensing requirements.
 
-## Repository map
+</details>
 
-- `config/lab.json` — categories and repository settings
-- `projects/<category>/<project>/` — independent projects
-- `site/` — static catalogue interface
-- `scripts/` — discovery, scaffolding, tests and local preview
-- `.github/workflows/pages.yml` — publishing pipeline
-
-## Licensing
-
-No blanket open-source license has been selected. Choose a license before publishing if you want to grant reuse rights. Individual projects may have their own licensing requirements.
+<p align="center"><img src="assets/readme/footer.svg" width="100%" alt="Always questioning. Always exploring."></p>
