@@ -1,0 +1,13 @@
+{
+  "files.associations": {
+    "bun.lock": "jsonc"
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["**/bun.lock", "bun.lock"],
+      "schema": {
+        "allowTrailingCommas": true
+      }
+    }
+  ]
+}
