@@ -2,7 +2,7 @@
     "id": "black-box-comparison",
     "title": "Black-box comparison",
     "summary": "Investigating observable behavioral differences between independent programs within a finite test budget.",
-    "status": "Planned",
+    "status": "In progress",
     "languages": [
         "TypeScript"
     ],
