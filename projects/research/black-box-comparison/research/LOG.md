@@ -272,7 +272,72 @@ The mechanisms for representing unfinished investigations, recognizing patterns,
 
 No experimental results have been produced. The implementation remains under development.
 
-### Entry 003 — Pending implementation
+### Entry 003 — Adaptive neighborhood exploration and behavioral significance
+
+**Date:** December 11, 2026  
+**Status:** Algorithm design
+
+The exploration strategy has been refined to distinguish between mandatory global exploration and adaptive local investigation.
+
+The algorithm will initially investigate extreme input combinations. If no differences are discovered, exploration continues through progressive midpoint subdivision of the input space.
+
+When a discrepancy is discovered, other ongoing exploration paths may be temporarily suspended to preserve the available testing budget and allow the algorithm to investigate the discovered behavior.
+
+#### Local neighborhood investigation
+
+The proposed investigation mechanism explores neighboring input combinations by independently increasing and decreasing each input parameter.
+
+An initial investigation radius of ten units has been proposed, resulting in up to forty neighboring input combinations:
+
+- Increasing the first input parameter.
+- Decreasing the first input parameter.
+- Increasing the second input parameter.
+- Decreasing the second input parameter.
+
+Parameter swapping is also considered as an additional investigation operation.
+
+Previously tested combinations and combinations outside the permitted input range should not consume additional execution budget.
+
+The objective is to investigate the extent of discovered behavioral differences and identify potential boundaries or recurring patterns.
+
+#### Interrupted behavioral patterns
+
+A transition from differing outputs to equivalent outputs does not necessarily establish the final boundary of a discrepancy region.
+
+Differences may recur beyond an interval of equivalent behavior. Consequently, the algorithm should consider whether an apparent boundary represents a permanent transition, an isolated exception or part of a recurring pattern.
+
+The mechanisms for detecting and validating these possibilities remain undecided.
+
+#### Behavioral significance
+
+The initial design primarily treated differing outputs as interesting observations.
+
+Further consideration revealed that equivalent outputs may be equally informative when they occur within regions of predominantly differing behavior.
+
+This introduces a distinction between functional discrepancies and observations that are significant within their surrounding behavioral context.
+
+All tested input combinations will continue to be recorded. The representation and selection of significant observations require further architectural consideration.
+
+#### Behavioral reporting
+
+The proposed report may eventually describe recurring behavior, observed exceptions, discovered boundaries and potential patterns in addition to individual counterexamples.
+
+A methodological limitation identified during technical review is that adaptive input selection may bias the observed distribution of equivalent and differing outputs.
+
+Observed frequencies must therefore not be interpreted as representative of the complete input space without additional experimental justification.
+
+#### Open research questions
+
+- How should suspended exploration paths be represented and resumed?
+- What determines whether an observation warrants local investigation?
+- How should recurring and interrupted patterns be identified?
+- When should local investigation terminate?
+- How should the budget be distributed between global exploration and local investigation?
+- How should behavioral significance be represented independently of functional inequality?
+
+No experimental results have been produced. These mechanisms remain proposed algorithmic strategies awaiting implementation and validation.
+
+### Entry 004 — Pending implementation
 
 To be documented following the initial implementation.
 
