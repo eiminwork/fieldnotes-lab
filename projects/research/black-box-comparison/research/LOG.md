@@ -252,7 +252,27 @@ Basic pattern recognition was identified as a potential mechanism for improving 
 
 The effectiveness of the proposed exploration strategy remains unknown and requires experimental validation.
 
-### Entry 002 — Pending implementation
+### Entry 002 — Centralized testing mechanism and adaptive exploration
+
+**Date:** December 11, 2026
+
+Initial implementation of the comparison mechanism has begun.
+
+The current implementation introduces centralized budget enforcement, integer validation, input-range validation and paired black-box execution.
+
+A key-based observation collection has been introduced to retain previously tested input combinations and their corresponding outputs. The key-generation and duplicate-detection mechanisms require further refinement to prevent collisions and improve lookup efficiency.
+
+The exploration strategy has also evolved conceptually.
+
+Rather than following a strictly predetermined sequence of input combinations, the algorithm may temporarily redirect its exploration when observations suggest a potentially meaningful behavioral pattern.
+
+Once such an investigation is exhausted or fails to produce useful information, the algorithm should be capable of resuming its previous exploration state.
+
+The mechanisms for representing unfinished investigations, recognizing patterns, prioritizing exploration tasks and determining investigation termination remain open design questions.
+
+No experimental results have been produced. The implementation remains under development.
+
+### Entry 003 — Pending implementation
 
 To be documented following the initial implementation.
 
