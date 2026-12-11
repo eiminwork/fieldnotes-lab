@@ -1,32 +1,35 @@
 import type { BlackBox, Input, Observation, Report } from "./types.ts";
 
 export function compare(_a: BlackBox, _b: BlackBox, _budget: number): Report {
-  let ICount = 0;
-  const differencesRecord: Observation[] = [];
+  let testedCount = 0;
+  const differences: Set<Observation> = new Set();
 
-  function checkTests() {
-    if (ICount === _budget) {
-      throw new Error("budget has been reached");
+  function allowTest(): boolean {
+    if (testedCount >= _budget) {
+      return false;
     }
+    return true;
   }
 
   function testInput(input: Input) {
-    checkTests();
-    const aO = _a(input[0], input[1]);
-    const bO = _b(input[0], input[1]);
-    ICount++;
+    if (!allowTest()) {
+      return;
+    }
+    const outputA = _a(input[0], input[1]);
+    const outputB = _b(input[0], input[1]);
+    testedCount++;
 
-    if (aO == bO) {
-      differencesRecord.push({ input: input, a: aO, b: bO } as Observation);
+    if (outputA === outputB) {
+      differences.add({ input: input, a: outputA, b: outputB });
     }
   }
 
-  return generateReport(ICount, differencesRecord);
+  return generateReport(testedCount, differences);
 }
 
 function generateReport(
   testedCount: number,
-  differences: Observation[],
+  differences: Set<Observation>,
 ): Report {
-  return { tested: testedCount, differences: differences } as Report;
+  return { tested: testedCount, differences: differences.values().toArray() };
 }
