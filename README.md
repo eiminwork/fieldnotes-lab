@@ -120,7 +120,7 @@ Edit each project's `project.json` and `README.md`, then add source files. Use g
 
 GitHub Pages uses the included Actions workflow to validate the catalogue and publish `dist/` from `main`. Enable **Settings → Pages → Source → GitHub Actions**. Exercise tests run independently of catalogue CI because the starter exercise intentionally fails until implemented.
 
-No repository-wide open-source license has been selected. Individual projects may have their own licensing requirements.
+Original contributions owned by Benjamin van Dijk are **All Rights Reserved**, subject to [the copyright policy](LICENSE). Public visibility is not a general reuse license; applicable law and GitHub's Terms of Service still apply. Third-party notices and licenses remain in force, and no exclusive ownership is asserted where authorship or rights are unestablished.
 
 </details>
 
