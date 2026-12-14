@@ -23,6 +23,11 @@
             "id": "applications",
             "label": "Applications",
             "description": "Tools and independent software."
+        },
+        {
+            "id": "game-development",
+            "label": "Game development",
+            "description": "Game systems, interactive worlds, simulations, and modding."
         }
     ]
 }
