@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>neaigon — Causal Outcome Engine</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            overflow: hidden;
+        }
+
+        #app {
+            display: flex;
+            height: 100vh;
+        }
+
+        #sidebar {
+            width: 480px;
+            background: #161b22;
+            border-right: 1px solid #30363d;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #graph-view {
+            flex: 1;
+            position: relative;
+        }
+
+        #graph-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        #header {
+            padding: 16px;
+            border-bottom: 1px solid #30363d;
+            background: #0d1117;
+        }
+
+        #header h1 {
+            font-size: 18px;
+            color: #58a6ff;
+        }
+
+        #header .subtitle {
+            font-size: 12px;
+            color: #8b949e;
+        }
+
+        #query-area {
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+
+        #query-input {
+            width: 100%;
+            padding: 10px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        #query-input:focus {
+            border-color: #58a6ff;
+            outline: none;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        #query-btn {
+            padding: 8px 16px;
+            background: #238636;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        #query-btn:hover {
+            background: #2ea043;
+        }
+
+        #learn-btn {
+            padding: 8px 16px;
+            background: #1f6feb;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #learn-btn:hover {
+            background: #388bfd;
+        }
+
+        #learn-btn:disabled {
+            background: #21262d;
+            color: #484f58;
+            cursor: not-allowed;
+        }
+
+        #auto-btn {
+            padding: 8px 16px;
+            background: #8957e5;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #auto-btn:hover {
+            background: #a371f7;
+        }
+
+        #auto-btn:disabled {
+            background: #21262d;
+            color: #484f58;
+            cursor: not-allowed;
+        }
+
+        .tab-bar {
+            display: flex;
+            border-bottom: 1px solid #30363d;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #8b949e;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: #58a6ff;
+            border-bottom-color: #58a6ff;
+        }
+
+        .tab:hover {
+            color: #c9d1d9;
+        }
+
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #learning-log {
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        #learning-log .entry {
+            padding: 6px 8px;
+            margin-bottom: 4px;
+            background: #0d1117;
+            border-radius: 4px;
+            border: 1px solid #21262d;
+        }
+
+        #learning-log .entry .q {
+            color: #58a6ff;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        #learning-log .entry .a {
+            color: #7ee787;
+            white-space: pre-wrap;
+            margin-top: 2px;
+            font-size: 12px;
+        }
+
+        #learning-log .entry .time {
+            font-size: 10px;
+            color: #484f58;
+            margin-top: 2px;
+        }
+
+        #learning-log .entry .meta {
+            font-size: 11px;
+            color: #d2a8ff;
+        }
+
+        #learning-log .entry .tool-info {
+            font-size: 11px;
+            color: #e3b341;
+            margin-top: 2px;
+        }
+
+        /* Pipeline Timeline */
+        #pipeline-timeline {
+            padding: 8px;
+            font-size: 12px;
+        }
+
+        .pipeline-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px;
+            margin-bottom: 4px;
+            background: #0d1117;
+            border-radius: 4px;
+            border-left: 3px solid #30363d;
+        }
+
+        .pipeline-step.active {
+            border-left-color: #58a6ff;
+            background: #0d1117;
+            border: 1px solid #58a6ff;
+        }
+
+        .pipeline-step.done {
+            border-left-color: #7ee787;
+        }
+
+        .pipeline-step.error {
+            border-left-color: #ff7b72;
+        }
+
+        .step-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-icon.waiting {
+            background: #21262d;
+            color: #484f58;
+        }
+
+        .step-icon.running {
+            background: #1f6feb;
+            color: #fff;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .step-icon.done {
+            background: #238636;
+            color: #fff;
+        }
+
+        .step-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-title {
+            font-weight: bold;
+            font-size: 12px;
+            color: #c9d1d9;
+        }
+
+        .step-title .step-time {
+            font-weight: normal;
+            color: #484f58;
+            font-size: 10px;
+            margin-left: 8px;
+        }
+
+        .step-message {
+            color: #8b949e;
+            font-size: 11px;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        .step-detail {
+            color: #58a6ff;
+            font-size: 11px;
+            margin-top: 2px;
+            font-family: monospace;
+        }
+
+        /* Stats */
+        #stats-bar {
+            padding: 8px 12px;
+            background: #0d1117;
+            border-top: 1px solid #30363d;
+            font-size: 12px;
+            color: #8b949e;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            gap: 4px;
+        }
+
+        .stat-label {
+            color: #8b949e;
+        }
+
+        .stat-value {
+            color: #c9d1d9;
+            font-weight: bold;
+        }
+
+        /* Node styles */
+        .node circle {
+            stroke: #fff;
+            stroke-width: 1.5px;
+            cursor: pointer;
+            transition: r 0.2s;
+        }
+
+        .node text {
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        .link {
+            stroke-opacity: 0.6;
+            cursor: pointer;
+            transition: stroke-opacity 0.2s;
+        }
+
+        .link:hover {
+            stroke-opacity: 1;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: #1c2333;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 12px;
+            pointer-events: none;
+            max-width: 300px;
+            display: none;
+            z-index: 100;
+        }
+
+        .legend {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 11px;
+            z-index: 10;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 2px 0;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        #controls {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        #controls button {
+            padding: 6px 12px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #c9d1d9;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        #controls button:hover {
+            background: #30363d;
+        }
+
+        #status-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        #status-badge.idle {
+            background: #21262d;
+            color: #8b949e;
+        }
+
+        #status-badge.learning {
+            background: #1f6feb;
+            color: #fff;
+            animation: pulse 1s infinite;
+        }
+
+        #status-badge.complete {
+            background: #238636;
+            color: #fff;
+        }
+
+        #status-badge.error {
+            background: #da3633;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <div id="sidebar">
+            <div id="header">
+                <h1>⟁ neaigon</h1>
+                <div class="subtitle">Personal Causal Outcome Engine — Pipeline-Enhanced</div>
+            </div>
+            <div id="query-area">
+                <textarea id="query-input" placeholder="Ask anything... e.g. 'what is ls?' or 'how to grep files'"
+                          rows="2"></textarea>
+                <div class="btn-row">
+                    <button id="query-btn">Ask</button>
+                    <button id="learn-btn">🤖 Learn One</button>
+                    <button id="auto-btn">▶ Auto-Learn</button>
+                </div>
+            </div>
+            <div class="tab-bar">
+                <div class="tab active" onclick="switchTab('pipeline')">🔬 Pipeline</div>
+                <div class="tab" onclick="switchTab('log')">📋 History</div>
+                <div class="tab" onclick="switchTab('graph')">📊 Graph JSON</div>
+            </div>
+            <div id="pipeline-timeline" class="tab-content active"></div>
+            <div id="learning-log" class="tab-content"></div>
+            <div id="graph-json" class="tab-content">
+                <pre id="graph-json-content"
+                     style="white-space:pre-wrap;color:#8b949e;padding:12px;font-size:11px;">Loading...</pre>
+            </div>
+            <div id="stats-bar">
+                <span class="stat-item"><span class="stat-label">Nodes:</span><span class="stat-value"
+                          id="stat-nodes">—</span></span>
+                <span class="stat-item"><span class="stat-label">Edges:</span><span class="stat-value"
+                          id="stat-edges">—</span></span>
+                <span class="stat-item"><span class="stat-label">Episodes:</span><span class="stat-value"
+                          id="stat-episodes">—</span></span>
+                <span class="stat-item"><span class="stat-label">LLM:</span><span class="stat-value"
+                          id="stat-llm">—</span></span>
+                <span class="stat-item"><span class="stat-label">Queue:</span><span class="stat-value"
+                          id="stat-queue">—</span></span>
+            </div>
+        </div>
+        <div id="graph-view">
+            <svg id="graph-svg"></svg>
+            <div id="status-badge" class="idle">⏹ Idle</div>
+            <div id="tooltip" class="tooltip"></div>
+            <div id="controls">
+                <button onclick="refreshAll()">⟳ Refresh</button>
+            </div>
+            <div class="legend" id="legend"></div>
+        </div>
+    </div>
+    <script>
+        // ============================================================
+        // Configuration
+        // ============================================================
+        const API_BASE = window.location.origin;
+        const svg = d3.select('#graph-svg');
+        const tooltip = d3.select('#tooltip');
+        let simulation = null;
+        let nodesData = [];
+        let linksData = [];
+
+        // ============================================================
+        // Color mapping
+        // ============================================================
+        const NODE_COLORS = {
+            COMMAND: '#58a6ff', FILE: '#7ee787', DIRECTORY: '#d2a8ff',
+            DOCUMENTATION: '#e3b341', ABSTRACT: '#8b949e', CONCEPT: '#f778ba',
+            GOAL: '#ff7b72', TEST: '#a5d6ff', PROJECT: '#79c0ff',
+            API_ENDPOINT: '#ffa657', VULNERABILITY: '#ff6b6b', UNKNOWN: '#484f58'
+        };
+
+        function getNodeColor(type) { return NODE_COLORS[type] || NODE_COLORS.UNKNOWN; }
+
+        function getNodeRadius(type) {
+            if (type === 'COMMAND') return 8;
+            if (type === 'CONCEPT' || type === 'GOAL') return 7;
+            if (type === 'DOCUMENTATION') return 6;
+            return 5;
+        }
+
+        // ============================================================
+        // Tab switching
+        // ============================================================
+        function switchTab(name) {
+            const tabMap = { pipeline: 'pipeline-timeline', log: 'learning-log', graph: 'graph-json' };
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[onclick*="${name}"]`).classList.add('active');
+            document.getElementById(tabMap[name]).classList.add('active');
+        }
+
+        // ============================================================
+        // Status badge
+        // ============================================================
+        function setStatus(state, label) {
+            const badge = document.getElementById('status-badge');
+            badge.className = state;
+            const icons = { idle: '⏹', learning: '⚡', complete: '✅', error: '❌' };
+            badge.textContent = `${icons[state] || '○'} ${label}`;
+        }
+
+        // ============================================================
+        // Pipeline Timeline
+        // ============================================================
+        const STEP_ICONS = {
+            'parsing': '🌐',
+            'parsed': '✓',
+            'executing': '⚙️',
+            'executed': '✓',
+            'observing': '👁',
+            'observed': '✓',
+            'verbalizing': '🧠',
+            'verbalized': '✓',
+            'complete': '✅',
+            'idle': '💤',
+            'error': '❌'
+        };
+
+        const STEP_LABELS = {
+            'parsing': 'Parsing with LLM',
+            'parsed': 'Query Parsed',
+            'executing': 'C++ Engine Execution',
+            'executed': 'Command Executed',
+            'observing': 'Reading Causal Graph',
+            'observed': 'Graph Updated',
+            'verbalizing': 'LLM Explanation',
+            'verbalized': 'Explanation Ready',
+            'complete': 'Pipeline Complete',
+            'idle': 'Waiting',
+            'error': 'Error'
+        };
+
+        function addPipelineStep(data) {
+            const container = document.getElementById('pipeline-timeline');
+            const step = data.step || 'idle';
+            const icon = STEP_ICONS[step] || '○';
+            const label = STEP_LABELS[step] || step;
+
+            // Determine state
+            let state = 'active';
+            if (step === 'complete') state = 'done';
+            else if (step === 'idle' || step === 'error') state = step;
+            else if (step.endsWith('ed') || step.endsWith('ete')) state = 'done';
+            else if (step.endsWith('ing') || step === 'parsing' || step === 'executing' ||
+                step === 'observing' || step === 'verbalizing') state = 'active';
+
+            const stepHtml = document.createElement('div');
+            stepHtml.className = `pipeline-step ${state}`;
+            stepHtml.dataset.step = step;
+
+            const time = data.timestamp ? new Date(data.timestamp).toLocaleTimeString() : '';
+
+            let detailHtml = '';
+            if (data.tool) {
+                detailHtml = `<div class="step-detail">${data.tool} ${(data.args || []).join(' ')}</div>`;
+            }
+            if (data.exit_code !== undefined) {
+                const status = data.exit_code === 0 ? '✅' : '⚠️';
+                detailHtml += `<div class="step-detail">${status} Exit code: ${data.exit_code} | Output: ${(data.output_size || 0).toLocaleString()} bytes</div>`;
+            }
+            if (data.nodes !== undefined) {
+                detailHtml += `<div class="step-detail">📊 ${data.nodes} nodes, ${data.edges} edges${data.elapsed ? ` | ⏱ ${data.elapsed}s` : ''}</div>`;
+            }
+
+            stepHtml.innerHTML = `
+                <div class="step-icon ${state}">${icon}</div>
+                <div class="step-content">
+                    <div class="step-title">${label} <span class="step-time">${time}</span></div>
+                    <div class="step-message">${data.message || ''}</div>
+                    ${detailHtml}
+                </div>
+            `;
+
+            container.prepend(stepHtml);
+
+            // Update status badge
+            if (step === 'complete') {
+                setStatus('complete', 'Complete');
+                enableButtons();
+            } else if (step === 'error') {
+                setStatus('error', 'Error');
+                enableButtons();
+            } else if (step.endsWith('ing') || step === 'parsing' || step === 'executing') {
+                setStatus('learning', step);
+            }
+
+            // Limit entries
+            while (container.children.length > 50) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function addQueryResult(data) {
+            // Add to pipeline as complete
+            addPipelineStep({
+                step: 'complete',
+                message: `${data.query}`,
+                nodes: data.graph_nodes,
+                edges: data.graph_edges,
+                elapsed: data.elapsed_seconds,
+                timestamp: data.timestamp
+            });
+
+            // Also add to learning log
+            addLogEntry(data);
+        }
+
+        // ============================================================
+        // SSE Connection
+        // ============================================================
+        function connectSSE() {
+            const es = new EventSource(`${API_BASE}/api/events`);
+
+            es.addEventListener('connected', (e) => {
+                console.log('🔌 SSE connected');
+            });
+
+            es.addEventListener('pipeline', (e) => {
+                const data = JSON.parse(e.data);
+                addPipelineStep(data);
+            });
+
+            es.addEventListener('query_result', (e) => {
+                const data = JSON.parse(e.data);
+                addQueryResult(data);
+            });
+
+            es.onerror = () => {
+                console.error('SSE error, reconnecting...');
+                setTimeout(connectSSE, 3000);
+            };
+        }
+
+        // ============================================================
+        // Send a query
+        // ============================================================
+        function disableButtons() {
+            document.getElementById('query-btn').disabled = true;
+            document.getElementById('learn-btn').disabled = true;
+            document.getElementById('auto-btn').disabled = true;
+        }
+
+        function enableButtons() {
+            document.getElementById('query-btn').disabled = false;
+            document.getElementById('learn-btn').disabled = false;
+            document.getElementById('auto-btn').disabled = false;
+        }
+
+        async function sendQuery() {
+            const input = document.getElementById('query-input');
+            const text = input.value.trim();
+            if (!text) return;
+            await doQuery(text);
+            input.value = '';
+        }
+
+        async function doQuery(text) {
+            disableButtons();
+            setStatus('learning', 'Processing');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/query`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: text })
+                });
+                const data = await res.json();
+                // Response is async — SSE will deliver the result
+                if (data.status === 'processing') {
+                    addPipelineStep({
+                        step: 'parsing',
+                        message: `Queued: "${text.substring(0, 60)}..."`,
+                        timestamp: new Date().toISOString()
+                    });
+                } else {
+                    // Fallback: synchronous result
+                    addQueryResult(data);
+                }
+            } catch (e) {
+                addPipelineStep({
+                    step: 'error',
+                    message: `HTTP error: ${e.message}`,
+                    timestamp: new Date().toISOString()
+                });
+                enableButtons();
+            }
+
+            // Don't re-enable here — SSE will do it on 'complete'
+        }
+
+        // ============================================================
+        // Autonomous learning
+        // ============================================================
+        let autoMode = false;
+        let autoTimer = null;
+
+        async function learnOne() {
+            disableButtons();
+            setStatus('learning', 'Learning');
+
+            try {
+                const res = await fetch(`${API_BASE}/api/autonomous`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await res.json();
+                addPipelineStep({
+                    step: 'parsing',
+                    message: `${data.message}`,
+                    timestamp: new Date().toISOString()
+                });
+            } catch (e) {
+                addPipelineStep({
+                    step: 'error',
+                    message: `Autonomous error: ${e.message}`,
+                    timestamp: new Date().toISOString()
+                });
+                enableButtons();
+            }
+            // SSE will re-enable buttons on completion
+        }
+
+        function toggleAutoLearn() {
+            if (autoMode) {
+                autoMode = false;
+                clearInterval(autoTimer);
+                document.getElementById('auto-btn').textContent = '▶ Auto-Learn';
+                document.getElementById('auto-btn').style.background = '#8957e5';
+                setStatus('idle', 'Idle');
+                enableButtons();
+            } else {
+                autoMode = true;
+                document.getElementById('auto-btn').textContent = '⏹ Stop';
+                document.getElementById('auto-btn').style.background = '#da3633';
+                setStatus('learning', 'Auto-Learning');
+
+                // Run one immediately
+                learnOne();
+
+                // Then every 30 seconds
+                autoTimer = setInterval(() => {
+                    if (autoMode) {
+                        learnOne();
+                    }
+                }, 30000);
+            }
+        }
+
+        // ============================================================
+        // Learning Log
+        // ============================================================
+        function addLogEntry(data) {
+            const log = document.getElementById('learning-log');
+            const entry = document.createElement('div');
+            entry.className = 'entry';
+            entry.dataset.timestamp = data.timestamp || Date.now();
+            const q = data.query || '';
+            const a = data.response || '';
+            const t = data.timestamp ? new Date(data.timestamp).toLocaleTimeString() : '';
+            const toolInfo = data.tool ? `<div class="tool-info">🛠 ${data.tool} ${(data.args || []).join(' ')} | exit: ${data.exit_code !== undefined ? data.exit_code : '?'}</div>` : '';
+            const meta = `⏱ ${data.elapsed_seconds ? data.elapsed_seconds + 's' : '?'} | 📊 ${data.graph_nodes || '?'}N ${data.graph_edges || '?'}E`;
+            entry.innerHTML = `
+                <div class="q">${q}</div>
+                <div class="a">${a}</div>
+                ${toolInfo}
+                <div class="meta">${meta}</div>
+                <div class="time">${t}</div>
+            `;
+            log.prepend(entry);
+
+            // Limit entries
+            while (log.children.length > 100) {
+                log.removeChild(log.lastChild);
+            }
+        }
+
+        // ============================================================
+        // Graph rendering
+        // ============================================================
+        async function refreshGraph() {
+            try {
+                const data = await apiGet('/api/graph');
+                nodesData = (data.nodes || []).map((n, i) => ({
+                    ...n, id: n.id || `node-${i}`, radius: getNodeRadius(n.type)
+                }));
+                linksData = (data.edges || []).map(e => ({
+                    source: e.source || e.from || '',
+                    target: e.target || e.to || '',
+                    relation: e.relation || e.label || 'causes',
+                    alpha: e.alpha || 1, beta: e.beta || 1
+                }));
+                renderGraph();
+            } catch (e) {
+                console.error('Failed to load graph:', e);
+            }
+        }
+
+        async function refreshStats() {
+            try {
+                const stats = await apiGet('/api/stats');
+                document.getElementById('stat-nodes').textContent = stats.graph_nodes || 0;
+                document.getElementById('stat-edges').textContent = stats.graph_edges || 0;
+                document.getElementById('stat-episodes').textContent = stats.total_episodes || 0;
+                document.getElementById('stat-llm').textContent = stats.llm_model || '—';
+                document.getElementById('stat-queue').textContent = stats.discovery_queue || '—';
+            } catch (e) {
+                console.error('Failed to load stats:', e);
+            }
+        }
+
+        async function refreshGraphJson() {
+            try {
+                const data = await apiGet('/api/graph');
+                document.getElementById('graph-json-content').textContent = JSON.stringify(data, null, 2);
+            } catch (e) {
+                document.getElementById('graph-json-content').textContent = `Error: ${e.message}`;
+            }
+        }
+
+        function renderGraph() {
+            svg.selectAll('*').remove();
+            const width = document.getElementById('graph-view').clientWidth;
+            const height = document.getElementById('graph-view').clientHeight;
+            svg.attr('viewBox', [0, 0, width, height]);
+
+            const validLinks = linksData.filter(l => {
+                const s = typeof l.source === 'object' ? l.source.id : l.source;
+                const t = typeof l.target === 'object' ? l.target.id : l.target;
+                return s && t && nodesData.some(n => n.id === s) && nodesData.some(n => n.id === t);
+            });
+
+            simulation = d3.forceSimulation(nodesData)
+                .force('link', d3.forceLink(validLinks).id(d => d.id).distance(100))
+                .force('charge', d3.forceManyBody().strength(-300))
+                .force('center', d3.forceCenter(width / 2, height / 2))
+                .force('collision', d3.forceCollide().radius(d => d.radius + 10));
+
+            const link = svg.append('g').selectAll('line').data(validLinks).join('line')
+                .attr('class', 'link')
+                .attr('stroke', d => {
+                    const p = d.alpha / (d.alpha + d.beta);
+                    return d3.interpolateBlues(0.2 + p * 0.8);
+                })
+                .attr('stroke-width', d => {
+                    const p = d.alpha / (d.alpha + d.beta);
+                    return 1 + p * 4;
+                })
+                .on('mouseover', function (e, d) {
+                    tooltip.style('display', 'block').html(
+                        `<strong>${d.relation}</strong><br>
+                         ${d.source.id || d.source} → ${d.target.id || d.target}<br>
+                         confidence: ${(d.alpha / (d.alpha + d.beta) * 100).toFixed(0)}%`
+                    );
+                    d3.select(this).attr('stroke-width', 5);
+                })
+                .on('mousemove', function (e) {
+                    tooltip.style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 10) + 'px');
+                })
+                .on('mouseout', function () { tooltip.style('display', 'none'); });
+
+            const node = svg.append('g').selectAll('g').data(nodesData).join('g')
+                .attr('class', 'node')
+                .call(d3.drag()
+                    .on('start', (e, d) => {
+                        if (!e.active) simulation.alphaTarget(0.3).restart();
+                        d.fx = d.x;
+                        d.fy = d.y;
+                    })
+                    .on('drag', (e, d) => {
+                        d.fx = e.x;
+                        d.fy = e.y;
+                    })
+                    .on('end', (e, d) => {
+                        if (!e.active) simulation.alphaTarget(0);
+                        d.fx = null;
+                        d.fy = null;
+                    })
+                );
+
+            node.append('circle')
+                .attr('r', d => d.radius)
+                .attr('fill', d => getNodeColor(d.type))
+                .attr('stroke', d => d3.rgb(getNodeColor(d.type)).darker(0.5))
+                .on('mouseover', function (e, d) {
+                    tooltip.style('display', 'block').html(
+                        `<strong>${d.id}</strong><br>type: ${d.type || 'UNKNOWN'}<br>
+                         ${d.label ? `label: ${d.label.substring(0, 80)}` : ''}
+                         ${d.verified ? '<br>✅ Verified' : ''}`
+                    );
+                    d3.select(this).attr('r', d.radius + 3);
+                })
+                .on('mousemove', function (e) {
+                    tooltip.style('left', (e.pageX + 12) + 'px').style('top', (e.pageY - 10) + 'px');
+                })
+                .on('mouseout', function (e, d) {
+                    tooltip.style('display', 'none');
+                    d3.select(this).attr('r', d.radius);
+                });
+
+            node.append('text')
+                .text(d => d.id.length > 20 ? d.id.substring(0, 18) + '…' : d.id)
+                .attr('x', d => d.radius + 6).attr('y', 3)
+                .attr('fill', '#c9d1d9').attr('font-size', '10px');
+
+            simulation.on('tick', () => {
+                link.attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+                    .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+                node.attr('transform', d => `translate(${d.x},${d.y})`);
+            });
+
+            const legendHtml = Object.entries(NODE_COLORS).map(([type, color]) =>
+                `<div class="legend-item"><div class="legend-dot" style="background:${color}"></div><span>${type}</span></div>`
+            ).join('');
+            document.getElementById('legend').innerHTML = '<strong>Node Types</strong>' + legendHtml;
+        }
+
+        // ============================================================
+        // API helpers
+        // ============================================================
+        async function apiPost(path, data) {
+            const res = await fetch(`${API_BASE}${path}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+        }
+
+        async function apiGet(path) {
+            const res = await fetch(`${API_BASE}${path}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+        }
+
+        // ============================================================
+        // Refresh everything
+        // ============================================================
+        async function refreshAll() {
+            await Promise.all([refreshGraph(), refreshStats(), refreshGraphJson()]);
+        }
+
+        // ============================================================
+        // Event handlers
+        // ============================================================
+        document.getElementById('query-btn').addEventListener('click', sendQuery);
+        document.getElementById('learn-btn').addEventListener('click', learnOne);
+        document.getElementById('auto-btn').addEventListener('click', toggleAutoLearn);
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter' && !e.shiftKey && document.activeElement === document.getElementById('query-input')) {
+                e.preventDefault();
+                sendQuery();
+            }
+        });
+
+        // ============================================================
+        // Initialization
+        // ============================================================
+        // Connect SSE for real-time pipeline updates
+        connectSSE();
+
+        // Initial load
+        refreshAll();
+
+        // Periodic refresh (graph only, stats update helps with queue count)
+        setInterval(refreshGraph, 10000);
+        setInterval(refreshStats, 10000);
+
+        // Welcome message in pipeline
+        addPipelineStep({
+            step: 'idle',
+            message: 'neaigon v7.0 ready. Ask a query or click "Learn One" to start discovering commands!',
+            timestamp: new Date().toISOString()
+        });
+        addPipelineStep({
+            step: 'complete',
+            message: 'System initialized — C++ engine running, LLM connected (llama3.2:3b)',
+            timestamp: new Date().toISOString()
+        });
+    </script>
+</body>
+
+</html>
