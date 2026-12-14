@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+packages/backend/src/db/migrations/
+
+# Environment secrets - never commit
+packages/backend/.env
+packages/frontend/.env
+
+# Supabase local
+supabase/.temp/
+
+# Docker volumes
+pgdata/
+redisdata/

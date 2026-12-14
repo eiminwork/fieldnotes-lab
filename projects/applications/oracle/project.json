@@ -1,0 +1,8 @@
+{
+  "id": "oracle",
+  "title": "Oracle",
+  "summary": "Archived fantasy RPG prototype combining persistent narrative state, comic-panel storytelling, and procedural-generative image rendering.",
+  "status": "Archived",
+  "languages": ["TypeScript", "SQL"],
+  "tags": ["generative-games", "narrative-systems", "web-application", "historical-recovery"]
+}
