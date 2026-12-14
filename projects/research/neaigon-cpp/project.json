@@ -1,0 +1,8 @@
+{
+  "id": "neaigon-cpp",
+  "title": "Neaigon C++",
+  "summary": "Archived AI systems prototype investigating empirical knowledge acquisition, execution-based verification, probabilistic graphs, and episodic memory.",
+  "status": "Archived",
+  "languages": ["C++", "Python", "JavaScript"],
+  "tags": ["ai-systems", "empirical-verification", "knowledge-graphs", "historical-recovery"]
+}

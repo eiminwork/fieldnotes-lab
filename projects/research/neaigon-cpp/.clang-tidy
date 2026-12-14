@@ -1,0 +1,14 @@
+Checks: >
+  -*,
+  modernize-*,
+  performance-*,
+  bugprone-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+WarningsAsErrors: >
+  -*
