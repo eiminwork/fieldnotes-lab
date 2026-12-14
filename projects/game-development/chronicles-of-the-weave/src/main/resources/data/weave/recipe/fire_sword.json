@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:smithing",
+    "base": {
+        "item": "minecraft:iron_sword"
+    },
+    "addition": {
+        "item": "weave:aura_crystal"
+    },
+    "result": {
+        "item": "weave:fire_sword"
+    }
+}

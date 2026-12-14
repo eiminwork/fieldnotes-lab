@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:smithing",
+    "base": {
+        "item": "minecraft:iron_helmet"
+    },
+    "addition": {
+        "item": "weave:bloodstone"
+    },
+    "result": {
+        "item": "weave:life_helmet"
+    }
+}

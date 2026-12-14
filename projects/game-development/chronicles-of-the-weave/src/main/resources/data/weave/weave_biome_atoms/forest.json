@@ -1,0 +1,8 @@
+{
+    "biome": "minecraft:forest",
+    "atoms": {
+        "WOOD": 0.35,
+        "LIFE": 0.25,
+        "EARTH": 0.20
+    }
+}

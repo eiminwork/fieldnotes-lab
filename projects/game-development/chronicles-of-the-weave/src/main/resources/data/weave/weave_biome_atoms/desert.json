@@ -1,0 +1,8 @@
+{
+    "biome": "minecraft:desert",
+    "atoms": {
+        "FIRE": 0.40,
+        "EARTH": 0.30,
+        "AIR": 0.15
+    }
+}
