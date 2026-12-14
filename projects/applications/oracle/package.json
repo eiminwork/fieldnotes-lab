@@ -1,0 +1,18 @@
+{
+    "name": "oracle-engine",
+    "version": "0.2.0",
+    "private": true,
+    "description": "The Oracle Engine - A Living Manhua Multiverse",
+    "workspaces": [
+        "packages/oracle-engine"
+    ],
+    "scripts": {
+        "dev": "npm run -w packages/oracle-engine dev",
+        "build": "npm run -w packages/oracle-engine build",
+        "start": "npm run -w packages/oracle-engine start",
+        "lint": "npm run -w packages/oracle-engine lint"
+    },
+    "devDependencies": {
+        "typescript": "^5.4.0"
+    }
+}

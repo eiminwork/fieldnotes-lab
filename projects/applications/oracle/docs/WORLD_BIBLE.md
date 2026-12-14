@@ -1,0 +1,488 @@
+# THE ORACLE ENGINE: COMPLETE WORLD BIBLE
+## A Living Manhua Multiverse – Every System, Every Mechanic, Every Brushstroke
+
+---
+
+## I. CORE PHILOSOPHY
+
+The Oracle Engine is a persistent, generative MMO where every player action is rendered as a permanent manhua panel in a shared, undivided world. There are no 3D models, no stat blocks, no pre-written quests. The world is made of ink, memory, and the Oracle's will. Three realms—Murim, Magic, Modern—spread across a continuous grid, connected by the Oracle's Tower. A sovereign AI, the Oracle, acts as game master, artist, and cosmic balancer. The player is a co-creator, not a customer on a metered plan. Beauty, consequence, and absolute freedom are the pillars.
+
+---
+
+## II. THE WORLD & REALMS
+
+The world is a single, persistent **grid of hex cells** (each representing a location). Every cell holds:
+- A canonical text description.
+- A top‑down painted map tile (generated once, revealed to players upon exploration).
+- A set of reference images (landscape, landmarks) used as ControlNet depth/line‑art anchors.
+- A list of permanent features (buildings, NPCs, dungeons, graves).
+
+**The Three Realms** are not separate servers; they are regions on the same map, with seamless border transitions. Moving from the bamboo forests of Murim into the neon slums of Modern is done by walking through a portal in the Tower or crossing a narrative border (the "Edge of Reason"), where the art style blends for a moment before settling into the new theme's Style Bible.
+
+- **Murim**: Cultivation sects, wandering martial artists, ancient clans, demonic beasts, heavenly tribulations. Aesthetic: ink‑wash, bold brush strokes, silk robes, misty peaks.
+- **Magic**: Arcane academies, dragon lairs, enchanted forests, primal elementals. Aesthetic: luminous watercolor, glowing runes, crystalline structures.
+- **Modern**: Megacorporations, hacking collectives, cyborg slums, AI sanctuaries. Aesthetic: sharp vector lines, neon glows, holographic UI, rain‑soaked streets.
+
+**The Oracle's Tower** is the hub. It exists in a pocket dimension, its architecture a harmonised fusion of all three styles. All players, regardless of realm, may enter via portals. Inside, a universal aesthetic filter softens style clashes while preserving identity.
+
+---
+
+## III. THE ORACLE: THE SOVEREIGN AI
+
+The Oracle is not a single model but an orchestration layer. It comprises:
+- **Narrative Director (LLM)**: interprets actions, writes story outcomes, generates Capability Bundles, seeds events, directs visual prompts.
+- **Visual Forge (Diffusion API)**: renders panels via Stability AI / Replicate with character/location anchors.
+- **Aesthetic Scorer**: quality gate.
+- **Consistency Anchor Service**: embedding database for persistent visuals.
+- **Synchronisation Layer**: real‑time scene scrolls.
+
+**Core Rules**:
+- No random numbers. Outcomes are determined by narrative weight.
+- All actions are judged against the character's Capability Bundle, environment, and emotional truth.
+- The Oracle maintains a global "World Tension Index" to dynamically balance event rarity and power distribution.
+
+---
+
+## IV. PLAYER CHARACTERS & SPECIES
+
+No predefined races. At character creation, the player types a concept, and the Oracle **composes a unique species description** and assigns it a rarity tier. Species can be anything: a sentient ink puddle, a star‑swallowing tiger, a living song, a cybernetic ghost. Rarity is communicated in the First Panel and serves as narrative context, not a stat block.
+
+**Rarity Tiers** (dynamic global caps):
+- **Common** – baseline.
+- **Uncommon** – slight innate trait bonus.
+- **Rare** – unique starting ability.
+- **Epic** – powerful innate arts; major narrative gravity.
+- **Mythic** – world‑altering potential; once or twice per server.
+
+**Evolution**: A character's species can transform through a Metamorphosis Event—triggered by epic quests, absorption of artifacts, or profound inner change. The Oracle generates a new species description, updates the character's visual anchor (archiving the old one), and expands the Capability Bundle. The character's manhua records the transformation chapter.
+
+---
+
+## V. THE CAPABILITY BUNDLE & ACTION SYSTEM
+
+Every character has a dynamically curated **Capability Bundle**—a list of actions the Oracle deems currently possible. It updates based on story progress, items, location, and state (wounded, exhausted, etc.).
+
+**Four Layers**:
+1. **Innate Species Arts** (e.g., a treefolk's root sense).
+2. **Personal Arts** (learned martial techniques, spells, hacks, artifact powers).
+3. **Worldly Options** (contextual: "Pick the lock," "Read the stele").
+4. **Companion Commands** (direct pets, summons, disciples).
+
+**Input Modes**:
+- **Free Quill**: type any action; the Oracle interprets it using narrative logic.
+- **Guided Action Wheel**: presents 3–6 poetically written, context‑aware options generated by the Oracle. Selecting one populates the prompt bar; the player can edit before committing.
+
+Neither mode is restricted. The Bundle simply makes common actions smooth, while free text remains limitless.
+
+---
+
+## VI. ITEMS, EQUIPMENT & INVENTORY
+
+### A. The Story Pouch (Inventory)
+The inventory is a visual scroll, not a grid. Each item is displayed as a small painted vignette in the realm's art style. Tapping an item opens a full‑screen panel with its name, flavour text, and two buttons: **Use** and **Examine**.
+
+- **Use**: the Oracle generates a context‑aware action prompt (e.g., "Swallow the Azure Rebirth Pill and circulate Qi"). The player commits, and the panel sequence unfolds.
+- **Examine**: generates a silent, detailed close‑up panel, often revealing hidden lore, inscriptions, or even a new quest seed.
+
+Items are not destroyed unless the narrative consumes them. A used pill's vignette fades; a broken sword shows cracks.
+
+### B. Item Categories
+Every item is a narrative object with a visual anchor. There are no generic "Iron Swords." Each is unique in story, if not in mechanics.
+
+1. **Weapons**: swords, spears, staves, guns, cyberdecks. Every weapon has a name and history, even if simple. They determine the flavour of combat panels and unlock certain Personal Arts in the Bundle.
+2. **Armor & Clothing**: robes, powered suits, talismanic vests. Visually represented on the character's anchor. Can be torn, stained, or destroyed, permanently altering the character's appearance.
+3. **Consumables**: pills, elixirs, food, repair kits. Provide one‑time narrative effects (heal wounds, restore energy, grant temporary insight). The Oracle tracks limited‑use items as state flags.
+4. **Artifacts & Relics**: unique, story‑heavy items that unlock extraordinary abilities in the Bundle. They cannot be duplicated. Examples: "The Brush of Forgotten Stars" (paint things into reality for seven heartbeats), "The Emperor's Last Word" (command any NPC once). Artifacts are gained only through Oracle‑seeded events and are often tied to a character's legacy.
+5. **Materials & Ingredients**: gathered from the environment (herbs, ores, monster parts, data fragments). Used in crafting. Exist as stackable items in the pouch with a generic visual anchor that updates as the player collects more.
+6. **Maps & Keys**: consumable items that reveal fog on the Atlas or unlock specific cells/dungeons.
+7. **Legend Scrolls**: inherit a fragment of a dead player's ability by experiencing their memory panel.
+
+### C. Equipment System
+Characters have **equipment slots**: head, body, hands, feet, accessory, weapon, off‑hand, and artifact. Equipping an item updates the character's visual anchor and may add new actions to the Capability Bundle.
+
+- **Visual Integration**: When a character dons a new cloak, their future panels automatically show it. The consistency engine updates the IP‑Adapter reference to include the cloak.
+- **Durability & Wear**: Items degrade through narrative events (a heavy blow may crack armor). The pouch vignette reflects damage. Repair requires materials and a crafting attempt, or seeking an NPC smith.
+- **Enhancement**: Using rare materials, a player can attempt to enhance a weapon or armor piece. The Oracle generates a short minigame (meditation, forging sequence) where success adds a permanent trait (e.g., "+1 edge of frost") and failure may destroy the item.
+
+---
+
+## VII. CRAFTING & GATHERING
+
+### Gathering
+Resources exist as **narrative nodes** in cells. The Oracle seeds cells with resource tags: "herb: Ghost Ginseng," "ore: Shadow Iron vein," "data fragment: abandoned server." When a player uses a relevant action (with the right tool or knowledge from their Bundle), the Oracle generates a panel showing the gathering attempt. Success yields materials; failure may trigger an event (cave‑in, monster).
+
+Tools (pickaxe, herb sickle) are items that enable gathering; they can be crafted or bought. Certain species (e.g., treefolk) have innate gathering arts.
+
+### Crafting
+Crafting is a **narrative minigame** with multiple steps. The Oracle generates a crafting recipe as a series of actions based on the player's knowledge. A blacksmith might need to: "Heat the Shadow Iron in a Qi‑fueled forge," "Fold the metal seven times while reciting the clan mantra," "Quench in phoenix tears." Each step is a prompt; the outcome depends on the player's skill and resources.
+
+Crafted items are unique, with a name and visual generated by the Oracle. They can be traded, sold, or used as components for further crafting. Master crafters gain reputation and may be commissioned by other players.
+
+---
+
+## VIII. ECONOMY & TRADING
+
+### Currency
+The universal currency is **World Essence (WE)**, a shimmering substance that exists across all realms. It is gained by completing Oracle events, selling items to NPCs, or trading with players. It can be used to pay for Tower services (storage, divination), buy common materials, or commission crafters.
+
+### Trading
+- **Direct Trade**: players in the same cell or Tower can open a trade window, exchanging items and WE. The Oracle generates a trade panel showing the handshake.
+- **Tower Auction House**: a global, cross‑realm marketplace where players list items for WE. Listings are illustrated with the item's vignette. A 7% transaction fee supports the server costs (increased from 5% for sustainability).
+- **Bounty Board**: players can post bounties (e.g., "Slay the dragon of Frostfang Peak") with a WE reward. Others can accept and complete for payment.
+
+### Player‑driven Economy
+Because items are unique narrative objects, the economy is based on provenance, not stats. A sword that killed a famous player might be worth more than a mechanically similar one. The Oracle tracks an item's history (previous owners, notable deeds) and displays it in the Examine panel.
+
+---
+
+## IX. QUESTS & EVENTS
+
+### Oracle‑Seeded Quests
+The Oracle continuously generates quest hooks tailored to players, cells, or the world state. They come in tiers:
+
+- **Whisper (Personal)**: a note found in a book, a dream. Small tasks with modest rewards. Base cost: negligible ink drops.
+- **Thread (Local)**: involves multiple players or cells; e.g., a village plague.
+- **Tapestry (Realm)**: affects an entire realm; e.g., a sect war. Often ends with an election.
+- **Mythic (Global)**: a calamity or revelation that spans all realms, voted on by every player.
+
+Quests are not tracked in a journal as a checklist. They exist as entries in the player's **Story Thread** with a brief summary. The Oracle remembers and nudges. Players can also create their own quests: a cultivator seeking a rare herb can post a request in the Tower.
+
+### World Events & Elections
+When a major event occurs, the Oracle presents multiple possible outcomes. All players in the affected region (or the entire server for Mythic) vote. The winning option becomes canon, and the Oracle generates the resulting world‑state change. The election itself is rendered as a series of panels showing the world's reaction.
+
+---
+
+## X. FACTIONS, GUILDS & REPUTATION
+
+### Factions (Guilds)
+Players can form **Factions** (sects, covens, corporations) by roleplaying the founding in a cell and registering at the Tower. A faction has:
+- A name, emblem (AI‑generated), and doctrine.
+- A **Territory**: one or more cells where they have significant influence (e.g., a mountain stronghold, a district). The territory appears on the global map with the faction's emblem.
+- **Rank Structure**: leader, elders, members. Permissions for inviting, managing treasury.
+- **Faction Quests**: the Oracle can seed events specifically for the faction, based on its activities. Completing faction quests earns **Reputation** and can expand territory.
+
+### Reputation System
+Characters have a **Reputation** score with major world forces (e.g., the Celestial Court, the Mages' Conclave, the Megacorps). Reputation is gained through quests, crafting, PvP deeds, and alignment choices. It unlocks access to exclusive NPCs, vendors, and quest lines. Infamy (negative reputation) spawns bounty hunters but may open secret paths (demonic cults, black market).
+
+Reputation is not a number shown in UI; it is communicated through NPC dialogue, Oracle whispers, and the Capability Bundle (an honorable warrior won't get the "Bribe" option).
+
+---
+
+## XI. ACHIEVEMENTS & TITLES
+
+Achievements are narrative milestones, automatically recorded by the Oracle. They are not a grindy checklist; they are **story moments** that become part of the character's legend. Examples:
+- "Survived the Heavenly Tribulation."
+- "Crafted a Legendary Weapon."
+- "Witnessed the Death of a Mythic Being."
+- "Crossed into Another Realm."
+
+Each achievement grants a **Title** that a player can display under their name in the Tower. Titles are purely cosmetic, but some rare titles may unlock a unique dialogue option with certain NPCs. Achievements are also tied to legacy: a character's grave will list their greatest titles.
+
+---
+
+## XII. NPCs & BESTIARY
+
+### NPC Generation
+The Oracle populates the world with **generated NPCs**. When a cell is first described, the Oracle creates a few key inhabitants: a blacksmith, an innkeeper, a wandering elder, a lost child. Each NPC has:
+- A visual anchor (a portrait or full figure).
+- A personality seed (e.g., "grumpy but secretly generous").
+- A Capability Bundle (limited to their role).
+- A relationship web with other local NPCs and players.
+
+NPCs are persistent. If a player insults the blacksmith, the blacksmith will remember and refuse service. Relationships evolve based on player actions. An NPC can become a companion, a disciple, or even an adversary. They age and die according to the world's time. When an NPC dies, their shop may close, and a new NPC takes over.
+
+### Beasts & Monsters
+The world's bestiary is entirely generative. The Oracle creates creatures based on the realm's ecology: a Murim demonic beast might be "a three‑headed serpent born from a fallen cultivator's resentment." Each creature has visual anchors, attack patterns described in its mini Capability Bundle, and loot tables (narrative tags for materials and items). Legendary monsters are unique and may spawn only once, as part of a Mythic event.
+
+---
+
+## XIII. DUNGEONS & INSTANCES
+
+Dungeons are **procedurally generated narrative spaces**—not separate instances, but special cells (or clusters of cells) with the `dungeon` tag. The Oracle seeds them as events: a forgotten tomb, a crashed spaceship, a dream realm.
+
+**Characteristics:**
+- Dungeons have a **theme** and **boss** (the Oracle generates a unique monster and its lair).
+- They may be **open** (any number of players can enter) or **sealed** (a limited expedition, triggered by a key or quest).
+- Inside, the Oracle narrates rooms as panel sequences, with branching paths described in text and selectable actions. Traps and puzzles are presented as narrative choices.
+- Rewards are placed at the heart: rare materials, artifacts, or a Legend Scroll.
+- Once cleared, a dungeon may become a **legendary site** that others can explore, but the unique boss does not respawn. It becomes part of the world's history.
+
+---
+
+## XIV. COMBAT & PVP
+
+### The Narrative Clash System
+Combat is a co‑authored story sequence, not a mechanical simulation.
+
+1. **Intent Phase**: Attacker submits an action. All defenders in the cell receive an alert and have a configurable window (30–60 seconds) to respond with their own action.
+2. **Synthesis**: The Oracle examines the Capability Bundles of all participants, the environment, companion actions, and the emotional context (are they desperate? enraged?). It then determines the most dramatically satisfying outcome that remains logically coherent. This is not dice‑based; it's a curated judgement.
+3. **Panel Delivery**: A single canonical panel (or a short sequence of 2‑3) is generated, showing the entire exchange. This panel is pushed to all players in the cell via the Scene Scroll, along with state updates (wounds, item damage).
+4. **Perspectives**: Each player sees the clash from their own cinematic angle (over‑shoulder, head‑on), but the facts (who is cut, who falls) are identical.
+
+### Damage & States
+Injuries are purely visual and narrative, stored in the Capability Bundle as tags: "deep gash on left arm," "exhausted," "Qi deviating." These tags affect future actions—an exhausted character's Bundle may lose high‑cost techniques. Healing requires consumables, rest, or a healer NPC/player.
+
+### PvP Rules
+- **Duel Mode**: mutually agreed. Death possible.
+- **Ambush Mode**: attacker becomes an Infamous target. Bounty quests spawn. The victim, if killed, gains a martyr's legacy.
+- **Escape**: always narratively possible. The Oracle will suggest escape options in the guided wheel.
+
+### PvE & Boss Fights
+Beasts and bosses are controlled by a simplified AI (the same LLM with a beast prompt). They have their own Capability Bundle and will react to player actions. The Oracle acts as the beast's "player," choosing actions from its bundle. The same intent/response cycle applies, though with a much shorter response time for the AI.
+
+---
+
+## XV. COMPANIONS, PETS & DISCIPLES
+
+### Acquisition
+Companions can be tamed (beast), befriended (NPC), summoned (spell), or inherited (legacy). Each companion is a persistent entity with:
+- A mini Capability Bundle.
+- A visual anchor.
+- An evolution potential.
+
+### Evolution
+Companions evolve through story milestones. A spirit wolf might become a Shadow Wolf after saving its master from a demon. Evolution changes their anchor and bundle, adding new arts.
+
+### Disciples
+A player can take on an NPC or another consenting player as a disciple. The master can teach techniques from their own Bundle, and the disciple gains simplified versions. If the master dies, the disciple inherits a permanent fragment of their master's arts—a beautiful legacy loop.
+
+---
+
+## XVI. SOCIAL SYSTEMS & COMMUNICATION
+
+### Speech & Emotes
+- **Speech Bubbles**: typed dialogue appears as hand‑lettered bubbles in panels. In the Tower, the Oracle auto‑translates to the reader's language.
+- **Thought Bubbles**: inner monologue, shown with a different visual style.
+- **Emotes**: descriptive text in italics ("*smiles coldly*") rendered visually.
+
+### Chat Channels
+- **Local**: cell‑wide, seen as ambient text in the Scene Scroll.
+- **Party**: private group for adventuring together.
+- **Faction**: guild‑wide.
+- **Tower Chat**: cross‑realm global channel.
+- **Whisper**: direct, private message. Can be visualised as a tiny hovering spirit bird.
+
+### Friends, Parties & Raids
+- **Friends List**: track online status and current location (if permitted).
+- **Party**: up to 5 players; share a private scene scroll, can enter dungeons together, split loot via party leader.
+- **Raids**: temporary alliances for large‑scale events (e.g., slaying a Mythic beast). The Oracle manages raid‑wide intent windows.
+
+### Mentorship & Bonds
+Players can formally become **Master and Disciple** (as above) or **Sworn Siblings**—a pact that grants a shared title and a unique visual motif in their panels when together.
+
+---
+
+## XVII. THE TOWER & CROSS‑REALM INTERACTION
+
+The Tower is a persistent hub instance, always accessible. Its map is a vertical spiral of themed floors.
+- **Ground Floor: The Concourse** – a vast plaza where players from all realms mingle. Notice boards, auction house terminals (narrative desks), and portal gates.
+- **The Eternal Library** – every fallen player's manhua, readable as a tome. Players can leave annotations (visible to all) as ghostly margin notes.
+- **The Hall of Waiting** – a serene garden where projections of secluded players and alternate characters can interact softly.
+- **The Graveyard of Heroes** – memorial statues; each can be upgraded with an Eternal Flame (monetisation).
+- **The Nexus** – top floor, where the Oracle's presence is felt. Players can offer a divination request (one per day) to receive a cryptic, personalized panel hinting at their future.
+
+Cross‑realm parties can form in the Tower and venture into any realm together. The Oracle applies a "harmonised" visual filter to their panels, blending the art styles without losing identity.
+
+---
+
+## XVIII. TIME, AGEING & MORTALITY
+
+### The Calendar
+- **1 real hour = 1 game day** (sunrise to sunrise). The Atlas shows a beautiful astrolabe with current time of day, moon phase, and season.
+- **1 real day ≈ 1 game month**; **1 real month ≈ 2 game years**. This calendar drives festivals, NPC migrations, and world events but does not directly age characters.
+
+### Character Ageing (Season Marks)
+Characters age only through **Season Marks**—major narrative milestones (quest completion, breakthroughs, time‑skips). Each Mark adds ~1 year. A character who plays intensely ages faster; an absent character pauses. Real‑world seasons become meaningful: a character who survives many will be old.
+
+**Lifespan Ranges**:
+- Modern: 60–80 (5–7 real months of active play)
+- Murim: 80–120 (7–10 months, can extend via cultivation)
+- Magic: 100–150 (8–12 months)
+
+**Twilight Vision**: offered when near natural end. Options: retire (become NPC, leave an heirloom) or final, deadly quest.
+
+### Permanent Death
+If a character dies, the Oracle:
+1. Generates a Last Panel.
+2. Seals the entire manhua into the Eternal Library.
+3. Plants a Grave in the cell.
+4. Creates an Heirloom (their most iconic item) as a world event.
+5. Distributes Legend Scrolls to inheritors.
+
+---
+
+## XIX. SECLUSION & ABSENCE
+
+When a player logs off (or intentionally enters seclusion), the Oracle shows a panel of them sealing themselves away. During absence:
+- They do not age unless a Season Mark is triggered by an attempted breakthrough (set via Intention).
+- Player can choose a **Soul Projection** (ghostly observer) or play an alternate character.
+- Other players can visit the sealed cave and interact lightly.
+- Upon return, the Oracle generates a **Seclusion Montage** and grants new insights proportional to time/risk.
+
+---
+
+## XX. LEGACY & PERMADEATH (EXPANDED)
+
+The legacy system ensures dead characters permanently enrich the world.
+- **Eternal Tomes**: full manhua in the Library.
+- **Graves**: physical landmarks that can be visited, decorated, or even become shrines.
+- **Heirloom Items**: unique artifacts passed to the world, carrying the history of their former owner.
+- **Legend Scrolls**: consumable memories that may teach a fragment of the deceased's technique.
+- **Echoes**: NPCs may speak of the dead. Their deeds become part of the world's lore, affecting faction relations and world events.
+
+---
+
+## XXI. GLOBAL ATMOSPHERE & WORLD CHANGES
+
+When a player of sufficient narrative weight performs an act that alters the environment (sky colour, eternal winter, a floating mountain), the Oracle creates a **Global Override**:
+- A flag is set in the world state with the new description and duration.
+- All subsequent panel generation in affected cells references the override (lighting, background).
+- A server‑wide event panel is broadcast.
+- If permanent, the world map updates and the event is written into the Tower's chronicles.
+
+This makes mythic actions truly world‑shaping for every player.
+
+---
+
+## XXII. VISUAL & AESTHETIC SYSTEM
+
+### Core Model & Fine‑tuning
+Image generation delegated to Stability AI API (SDXL) and Replicate (for ComfyUI workflows with IP‑Adapter + ControlNet). A curated prompt engineering layer ensures manhua/manhwa/webtoon aesthetic consistency. Generation optimized for 1‑4 steps via SDXL Turbo endpoints.
+
+### Style Bibles
+Each realm has a permanent set of visual parameters (colour palette, line weight, texture). The Oracle references them as fixed tokens in API prompts, ensuring realm cohesion.
+
+### Consistency Anchors
+- **Character Anchors**: IP‑Adapter Plus FaceID embeddings via Replicate API, updated on equipment change or evolution.
+- **Location Anchors**: ControlNet depth/line maps for each cell's canonical landscape.
+- **Item Anchors**: every unique item has a visual vignette embedding.
+
+### Aesthetic Director
+Panel quality scored via a fine‑tuned aesthetic predictor. Below threshold (7.5/10 for standard, 8.5/10 for mythic), auto‑regenerate with adjusted prompt.
+
+### Speech Bubbles & UI
+Rendered client‑side as scalable vector overlays, styled per realm. Translation in the Tower uses GPT‑4o mini or NLLB‑200.
+
+### The Cinematographer
+The Narrative Director chooses shot composition, lighting, and mood for every panel, ensuring emotional resonance.
+
+---
+
+## XXIII. TECHNICAL ARCHITECTURE (API-POWERED)
+
+### 1. Narrative Director
+- **Model**: Claude 3.5 Sonnet or GPT‑4o (API)
+- **Context**: compressed Story DNA (~300 tokens) + last 5 exchanges + cell data + Bundle
+- **Outputs**: structured JSON with `panel_description`, `outcome`, `updated_dna`, `capability_changes`, `event_seed`
+
+### 2. Visual Forge (API-Based)
+- **Primary**: Stability AI API (SDXL Turbo, 1–4 steps)
+- **Advanced**: Replicate API (ComfyUI workflows, IP‑Adapter, ControlNet)
+- **Fallback**: Leonardo AI API for character-consistent generations
+- **Caching**: Generated panels stored in S3 + CloudFront CDN, reused when same character/cell/action context repeats
+
+### 3. Consistency Anchor Service
+- **Vector DB**: Qdrant Cloud for CLIP embeddings
+- **Object Storage**: S3‑compatible for images; CloudFront CDN
+
+### 4. Real‑time Sync
+- **WebSockets** (Socket.IO) + Redis Pub/Sub
+- Each cell is a channel. Events broadcast as `combat_intent`, `scene_panel`, `world_event`
+
+### 5. Supporting AI
+- **Translation**: GPT‑4o mini or NLLB‑200 (API)
+- **Toxicity**: Llama Guard filtering prompts (can run CPU-side or API)
+- **Beast AI**: Claude Haiku or GPT‑4o mini for NPC/monster actions (cheaper, faster)
+
+### 6. Database
+- **PostgreSQL** with PostGIS for spatial queries
+- **Tables**: `players`, `cells`, `items`, `companions`, `events`, `legacies`, `factions`, `npcs`
+- **Redis** for session state and cell cache
+
+### 7. Client
+- Web (React + TypeScript) or cross‑platform app (Flutter)
+- Renders: vertical comic reader (Scene Scroll), Atlas map, input overlay
+
+---
+
+## XXIV. MONETISATION & BUSINESS MODEL (REVISED)
+
+### The Ink Drop System
+Every action that generates a panel costs **Ink Drops** (credit system). Simple actions cost 1 drop; complex panels (combat, detailed scenes, multi-character) cost 2-3 drops. This directly ties revenue to API costs.
+
+### Subscription Tiers
+
+#### Base Subscription — **$9.99/month**
+- 2,000 Ink Drops per month (≈ 660-2,000 actions)
+- 1 character slot
+- Access to all realms and features
+- Standard panel generation queue
+- **Target**: Casual players (~40-60 actions/day)
+
+#### Inkweaver — **$29.99/month** *(Most Popular)*
+- 8,000 Ink Drops per month
+- 3 character slots
+- 1 free Eternal Flame (grave upgrade) per year
+- Exclusive cosmetic frame unlocked
+- **Target**: Engaged players
+
+#### Oracle's Chosen — **$49.99/month**
+- Unlimited Ink Drops (fair use policy)
+- 5 character slots
+- Priority panel generation queue
+- All cosmetic packs / palettes included
+- 1 free Printed Tome export per year
+- **Target**: Heavy players / content creators
+
+### Ink Drop Top-Ups (for non-unlimited tiers)
+- $4.99 for 500 drops
+- $11.99 for 1,500 drops
+- $24.99 for 4,000 drops
+
+### Pure Cosmetics (One-Time Purchases)
+- Brushstroke Packs (custom panel borders): $2.99-$9.99
+- Palette Swaps (realm colour variants for your panels): $3.99
+- Name a Landmark: $99.99 (limited availability, permanently inscribed on the Atlas)
+- Physical Printed Tome of your manhua: $29.99+
+- Eternal Flame grave upgrade: $14.99
+
+### Platform Fees
+- Tower Auction House: **7% transaction fee** on completed trades
+
+### Additional Slots
+- $4.99/month per extra character slot (beyond tier allowance)
+
+### Revenue Projection (per 1,000 subscribers)
+
+| Segment | % | Monthly Spend | Revenue |
+|---|---|---|---|
+| Casual (Base tier, occasional top-ups) | 50% | ~$12/mo | $6,000 |
+| Engaged (Inkweaver tier) | 30% | $29.99/mo | $9,000 |
+| Heavy (Oracle's Chosen) | 12% | $49.99/mo | $6,000 |
+| Whales (Chosen + cosmetics + top-ups) | 8% | ~$85/mo | $6,800 |
+| **Total** | | | **~$27,800** |
+
+### Cost Analysis (per 1,000 users)
+- Image gen APIs (Stability AI / Replicate): ~$12,000-$18,000/month
+- LLM APIs (Claude/GPT-4o): ~$6,000-$8,000/month
+- Infrastructure (servers, DB, Redis, CDN): ~$2,000-$3,000/month
+- **Total Costs: ~$20,000-$29,000/month**
+- **Gross Margin: ~10-28%** at 1,000 users
+- **Path to profitability**: Margin improves significantly at scale, and self-hosted GPUs (future) reduce image gen costs by 60-80%
+
+### Spectator Mode
+- Free. Read other players' public manhua panels, browse the Tower Library, watch live events. Cannot take actions.
+
+---
+
+## XXV. THE COMPLETE PLAYER JOURNEY
+
+1. A new player visits the website, clicks "Begin." Three scrolls unroll—Murim, Magic, Modern. They select one.
+2. They type a core concept: "A sentient ink puddle that wants to become a calligrapher."
+3. The Oracle generates a First Panel: the ink puddle rising in a moonlit study, holding a brush. A whisper: "You are a Rare existence—an Echo of the First Word."
+4. The Atlas reveals one cell—a scholar's pavilion. A starter event: "A rat gnaws on a precious scroll."
+5. The player uses the wheel or quill to shape their story. They see their Ink Drop counter decrease with each panel. After 23 hours, a vision shows a future panel: the ink puddle humanoid, standing before the Oracle, penning a new constellation.
+6. They subscribe (with 24-hour free trial to start), or their character freezes in the study, waiting in Seclusion.
+7. As they play, they gather materials, craft a brush‑spear, befriend a paper butterfly companion, and uncover a plot to erase all ink from the realm. They fight a rival, gain a disciple, and one day, perhaps, evolve into the Incarnation of Written Truth—changing the sky of Murim to a canvas of floating characters, seen by all.
+8. When their Ink Drops run low, they top up or wait for the monthly reset. Their panels slow, but the world keeps turning.
+9. When they die, their manhua becomes an Eternal Tome. Their brush‑spear becomes a legendary heirloom. A new player finds it, and the story continues.
