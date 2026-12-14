@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:smithing",
+    "base": {
+        "item": "minecraft:iron_leggings"
+    },
+    "addition": {
+        "item": "weave:spell_dust"
+    },
+    "result": {
+        "item": "weave:ice_leggings"
+    }
+}

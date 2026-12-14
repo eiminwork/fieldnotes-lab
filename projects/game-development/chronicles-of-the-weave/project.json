@@ -1,0 +1,8 @@
+{
+  "id": "chronicles-of-the-weave",
+  "title": "Chronicles of the Weave",
+  "summary": "Archived Minecraft Forge RPG prototype exploring composable magic, SpellDNA, character progression, companions, and persistent world systems.",
+  "status": "Archived",
+  "languages": ["Java"],
+  "tags": ["minecraft-forge", "rpg-systems", "composable-magic", "historical-recovery"]
+}

@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:smithing",
+    "base": {
+        "item": "minecraft:iron_boots"
+    },
+    "addition": {
+        "item": "weave:rune_shard"
+    },
+    "result": {
+        "item": "weave:death_boots"
+    }
+}

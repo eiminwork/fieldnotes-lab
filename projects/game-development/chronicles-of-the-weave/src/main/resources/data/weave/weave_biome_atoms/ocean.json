@@ -1,0 +1,8 @@
+{
+    "biome": "minecraft:ocean",
+    "atoms": {
+        "WATER": 0.50,
+        "ICE": 0.10,
+        "LIFE": 0.15
+    }
+}
