@@ -28,6 +28,11 @@
             "id": "game-development",
             "label": "Game development",
             "description": "Game systems, interactive worlds, simulations, and modding."
+        },
+        {
+            "id": "programming-languages",
+            "label": "Programming Languages",
+            "description": "Structured independent study of programming languages, their semantics, standard libraries, idioms and practical software development."
         }
     ]
 }
