@@ -9,5 +9,6 @@
         "allowTrailingCommas": true
       }
     }
-  ]
+  ],
+  "cmake.sourceDirectory": "${workspaceFolder}/projects/research/neaigon-cpp"
 }
