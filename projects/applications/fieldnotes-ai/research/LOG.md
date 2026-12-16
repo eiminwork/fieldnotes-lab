@@ -1,5 +1,8 @@
 # Fieldnotes AI Development Log
 
+Public integration note: local filesystem paths and the Git email have been
+redacted below; the dated implementation and validation evidence is retained.
+
 ## 2026-12-14: Exam-Ready Local MVP
 
 ### Objective And Provenance
@@ -9,7 +12,7 @@ Implement a locally installable, native VS Code study/engineering companion whil
 ### Preflight Observations
 
 - Clean original workspace on `main` at `3840270f1e809f134755c4473c162a0d1645cd0c`, matching the observed remote main ref. No existing remote `applications/fieldnotes-ai` branch was listed.
-- Effective author identity: `eiminwork <benjaminvdwerk@gmail.com>`. No Git configuration was changed.
+- Effective author identity: `eiminwork` with the configured personal email. No Git configuration was changed.
 - Existing schema/config/scaffolding/catalogue inspected in `config/lab.json`, `scripts/build.mjs`, `scripts/new.mjs`, root `package.json`, project metadata and `LICENSE`. Existing catalogue test command is `node --test scripts/build.test.mjs`.
 - Tools observed: Bun 1.4.5, Node 22.23.5, Git 2.56.1, GitHub CLI 2.103.3, Linux VS Code 1.138.0 (`7debcd0e2acdea1c52de81bf9ee1620444407dda`), Xvfb available.
 - Development isolated on authorized branch `applications/fieldnotes-ai`; original workspace, historical project source and Black-box Comparison were not edited.
@@ -29,8 +32,8 @@ Live ChatGPT authorization/inference was **not** attempted. No user account cred
 
 ### Final Implementation Evidence
 
-- Persistent registered worktree: `/home/eimin/Work/Github/fieldnotes-lab-fieldnotes-ai`, branch `applications/fieldnotes-ai`. Git's cross-filesystem move initially failed; an ordinary worktree copy followed by `git worktree repair` registered the persistent path. The original workspace remains clean on `main`.
-- Effective committer identity also verified as `eiminwork <benjaminvdwerk@gmail.com>`. No real-repository Git identity configuration was changed.
+- Persistent registered extension worktree, branch `applications/fieldnotes-ai`. Git's cross-filesystem move initially failed; an ordinary worktree copy followed by `git worktree repair` registered the persistent path. The original workspace remained clean on `main` at that observation.
+- Effective committer identity also verified as `eiminwork` with the configured personal email. No real-repository Git identity configuration was changed.
 - Actual read-only discovery against the original lab returned its four existing projects, with no historical source scan. The development worktree catalogue includes the fifth project, Fieldnotes AI.
 - Final deterministic suite: **25 passed, 0 failed, 139 assertions**, three test files. Includes a synthetic approved commit that preserves unrelated untracked files and commits only explicitly listed paths.
 - `bun run typecheck`: passed. `bun run build`: passed. Existing repository catalogue tests: **4 passed, 0 failed** with the new project metadata. No broad recursive historical tests were run.
@@ -73,7 +76,7 @@ Original eligible work follows the root All Rights Reserved notice, with the ori
 ### Installation And First Use
 
 ```sh
-code --install-extension /home/eimin/Work/Github/fieldnotes-lab-fieldnotes-ai/projects/applications/fieldnotes-ai/fieldnotes-ai-0.1.0.vsix
+code --install-extension ./fieldnotes-ai-0.1.0.vsix
 ```
 
 Open the original Fieldnotes Lab root or the development worktree root in trusted VS Code. For exam preparation, create an algorithm project (optionally create its expected branch before scaffolding), start a session, record your own problem/constraints/reasoning and remain in Mentor or Exam practice as appropriate. For real mentoring use Provider Connection -> Connect ChatGPT plan -> grant plan usage interactively -> Select model -> Verify authorized model request. Mock results do not verify a real provider. See `docs/USAGE.md` and `docs/PROVIDERS.md` for exact behavior and privacy boundaries.
@@ -114,7 +117,7 @@ Editor activation, local save observation, metadata callbacks and routine refres
 ### Upgrade
 
 ```sh
-code --install-extension /home/eimin/Work/Github/fieldnotes-lab-fieldnotes-ai/projects/applications/fieldnotes-ai/fieldnotes-ai-0.1.1.vsix
+code --install-extension ./fieldnotes-ai-0.1.1.vsix
 ```
 
 Reload VS Code once after upgrading. Open Fieldnotes Home, select a project and use the recommended next action. No private-record reset is needed. The user's active VS Code profile was not replaced or automatically reloaded during verification; installation testing used an isolated profile.
@@ -165,7 +168,7 @@ separate user-authorized live checks. No full visual/accessibility audit, restri
 mode GUI audit or OS security sandbox is claimed. See `docs/LIMITATIONS.md`.
 
 ```sh
-code --install-extension /home/eimin/Work/Github/fieldnotes-lab-fieldnotes-ai/projects/applications/fieldnotes-ai/fieldnotes-ai-0.2.0.vsix --force
+code --install-extension ./fieldnotes-ai-0.2.0.vsix --force
 ```
 
 Reload once, open the trusted Python worktree root, select Python Fundamentals and

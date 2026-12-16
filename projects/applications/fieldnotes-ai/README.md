@@ -4,11 +4,16 @@ A personal, source-visible VS Code companion for Fieldnotes Lab. It manages the 
 
 Status: **In progress**, local 0.2.0. Linux desktop VS Code only. No Marketplace publication.
 
-## Install
+## Build And Install Locally
 
-From this directory:
+No VSIX is published in this repository. From this directory, install development
+dependencies and build a package yourself for personal, noncommercial use:
 
 ```sh
+bun install --frozen-lockfile
+bun run typecheck
+bun test tests
+bun run package
 code --install-extension ./fieldnotes-ai-0.2.0.vsix
 ```
 
@@ -18,10 +23,11 @@ Upgrade in place from 0.1.1, then reload the window. Existing version-1 private 
 
 ## Start Learning In 0.2.0
 
-Open `/home/eimin/Work/Github/fieldnotes-lab-python` as the trusted repository root.
+Open your Fieldnotes Lab checkout as the trusted repository root.
 Select **Programming Languages / Python Fundamentals** in Home & Laboratory.
 Click **Start Learning**. Confirm local project-context observation once; the
-expected branch is already checked out in that worktree. The numbered exercises
+project branch is `programming-languages/python-fundamentals`; inspect any branch
+mismatch before choosing to continue on an integration checkout. The numbered exercises
 in `exercises/INTRO.md` are discovered without copying text or changing documents.
 The first unfinished or previously selected exercise is restored, with an objective
 and resumable session. Existing manual setup remains available as an advanced action.
@@ -88,3 +94,8 @@ Open this project directory in VS Code and use `.vscode/launch.json` for extensi
 ## Ownership
 
 Original eligible contributions follow the Fieldnotes Lab All Rights Reserved policy in `LICENSE`; source visibility is not an open-source license. No exclusive ownership is asserted over AI-generated material where ownership has not been established. The unmodified official authentication SDK is separately licensed under the Sign-in with ChatGPT DevKit Noncommercial License v1.0 in `vendor/siwc/LICENSE`. Its interface use does not relicense independent Fieldnotes source. Runtime dependency notices are generated into `dist/THIRD_PARTY_NOTICES.txt` and included in the VSIX. No ChatGPT logos, fonts, React, server or database are bundled.
+
+The SDK permits redistribution only for noncommercial purposes with its license
+and applicable notices preserved. It grants no commercial-use or service-access
+rights. This personal learning integration publishes source, not a Marketplace
+release or a prebuilt VSIX; evaluate permissions separately before commercial use.

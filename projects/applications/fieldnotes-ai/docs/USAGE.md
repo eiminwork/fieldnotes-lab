@@ -2,7 +2,7 @@
 
 ## Python Learning Workflow In 0.2.0
 
-1. Upgrade with `code --install-extension /home/eimin/Work/Github/fieldnotes-lab-fieldnotes-ai/projects/applications/fieldnotes-ai/fieldnotes-ai-0.2.0.vsix --force`, then reload the window. Open the trusted repository root `/home/eimin/Work/Github/fieldnotes-lab-python`, not its project subfolder.
+1. Build your local package using the README, then upgrade from the extension directory with `code --install-extension ./fieldnotes-ai-0.2.0.vsix --force` and reload the window. Open your trusted Fieldnotes repository root, not its project subfolder.
 2. Select **Programming Languages / Python Fundamentals**. Home offers **Start Learning**. It verifies Git state without switching silently, builds a bounded local index and requests project-local observation consent once. Existing record/provider storage is retained.
 3. Start Learning restores the selected exercise, or the current session's exercise, an unambiguous mapped source association, or the first unfinished exercise. It fills the objective and session context from the actual document. It does not duplicate an active session or change your mode. Repeated starts become **Continue Learning**.
 4. Read the exercise view. Its first deterministic guidance asks you to explain the requirement and predict a small case before coding. **Official concept reference** opens only a curated Python URL you choose. Source is initially absent: create the displayed mapped filename yourself. No implementation is generated.
