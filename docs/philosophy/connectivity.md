@@ -481,7 +481,7 @@ I want it to remain open to revision as I learn more.
 
 ## Revision history
 
-- Edition 1.0, prepared 16 December 2026: initial substantive manuscript, preface and seventeen chapters, with two original illustrative diagrams
+- Edition 1.0, publication date 16 December 2026: initial substantive manuscript, preface and seventeen chapters, with two original illustrative diagrams and my pre-publication editorial revisions.
 - Developed from my own reflections and discussions, with AI-assisted organization and editorial refinement.
 - Definitions including foundational depth and pseudo-connectivity are personal working distinctions, not claims of standardized terminology, scientific validation or conceptual originality. Established concepts and third-party work remain their authors' contributions.
 - Eligible original contributions follow the repository's [ownership policy](../../LICENSE). No exclusive ownership is asserted where authorship or rights are unestablished.

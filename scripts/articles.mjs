@@ -57,8 +57,10 @@ export function articleMarkdown(source) {
     );
   const html = source
     .trim()
+    .replace(/(^[ \t]*- .+)\n\s*\n(?=[ \t]*- )/gm, "$1\n")
     .split(/\n\s*\n/)
-    .map((block) => {
+    .map((rawBlock) => {
+      const block = rawBlock.trim();
       const heading = /^(#{1,3}) (.+)$/.exec(block);
       if (heading) {
         const [, marks, text] = heading;
@@ -78,7 +80,7 @@ export function articleMarkdown(source) {
       if (block.startsWith("- "))
         return `<ul>${block
           .split("\n")
-          .map((line) => `<li>${inline(line.replace(/^- /, ""))}</li>`)
+          .map((line) => `<li>${inline(line.replace(/^\s*- /, ""))}</li>`)
           .join("")}</ul>`;
       return `<p>${inline(block.replace(/\n/g, " "))}</p>`;
     })
@@ -107,7 +109,7 @@ export async function buildArticles(root, dest) {
     const source = await readFile(path.join(root, article.source), "utf8");
     const { html, headings } = articleMarkdown(source);
     const body = `<section class="article-intro"><p class="eyebrow">${article.type}</p><h1>${article.title}</h1><p class="lede">${article.subtitle}</p>
-      <p class="byline">By Benjamin · Edition 1.0 <br>Publication date:<time datetime="2026-12-16">16 December 2026</time> </p>
+      <p class="byline">By Benjamin · Edition 1.0<br>Publication date: <time datetime="2026-12-16">16 December 2026</time></p>
       <p class="editorial">Developed from my own reflections and discussions, with AI-assisted organization and editorial refinement.</p>
       ${article.file === "philosophy.html" ? '<p class="editorial">A personal perspective, not peer-reviewed research. Working definitions are used as reasoning tools, not as a validated taxonomy or a claim of originality.</p>' : ""}
       <a href="${article.source}" download>Read the Markdown source</a></section>

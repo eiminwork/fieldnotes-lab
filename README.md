@@ -19,8 +19,7 @@ in music, craftsmanship, collaboration and a peaceful, meaningful life.
 [Laboratory](https://eiminwork.github.io/fieldnotes-lab/laboratory.html) ·
 [Connect](https://eiminwork.github.io/fieldnotes-lab/connect.html)
 
-These links target the existing public site. The personal-page edition is prepared
-locally for review and is not published until explicitly approved.
+Personal-page edition 1.0, publication date 16 December 2026.
 
 ## The Work
 
@@ -62,7 +61,7 @@ npm start
 Preview at <http://localhost:4173/fieldnotes-lab/>. The root URL works too. All
 website navigation and assets are relative so GitHub Pages' project base path is
 preserved. The laboratory's source/detail links lead to project documentation on
-GitHub, as before. New source links will resolve publicly only after publication.
+GitHub, as before.
 
 ```sh
 npm run new -- category compilers "Compilers"
@@ -76,22 +75,19 @@ project tests; Python exercises deliberately fail until independently implemente
 
 ## Integration Boundaries
 
-See the [local integration review](docs/integration-review.md) for preview routes,
-validation evidence, exclusions and the approval-gated publication sequence.
+See the [integration record](docs/integration-review.md) for preview routes,
+validation evidence, exclusions and topic pull requests.
 
 Project branches conventionally use `<category>/<project>`, with area branches
-where useful. Preserve meaningful history and user work. The current dedicated
-local integration branch is `integration/personal-laboratory`; `main` and the
-development worktrees are not changed by its preparation. No area branch is needed
-for this isolated review. Do not publish unfinished or unrelated work merely
-because a local branch exists.
+where useful. Preserve meaningful history and user work. The personal edition was
+prepared on `integration/personal-laboratory`; its category, Python project,
+extension and portable editor configuration are published through separate topic
+PRs. Do not publish unfinished or unrelated work merely because a local branch exists.
 
-Only after explicit approval: refresh remote state, revalidate the integration,
-use the repository's required review/CI process, then integrate into `main` without
-force-pushing. `.github/workflows/pages.yml` builds and deploys `main` through GitHub
-Pages. No deployment is triggered during local preparation. Before publication,
-record the actual publication date in `scripts/articles.mjs` and the manuscript's
-revision history, and update this pending-publication note.
+Refresh remote state, validate the intended changes and use the repository's
+review/CI process before integrating into `main`. Never force-push shared history
+or discard local user work. `.github/workflows/pages.yml` builds and deploys
+`main` through GitHub Pages; verify the workflow and public routes after merging.
 
 ## Ownership And Contributions
 

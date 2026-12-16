@@ -22,9 +22,9 @@ primarily theoretical and does not require algorithm implementations. Future
 language metadata should reflect files actually used, not force a Python stub.
 
 The category was prepared on `chore/programming-languages-category`, commit
-`5ea8316`, and is included before this curriculum in the local integration branch.
+`5ea8316`, and was integrated through PR #9 before this curriculum in PR #10.
 The first project branch is `programming-languages/python-fundamentals`.
-Local integration is prepared for review; publication still requires approval.
+The curriculum is public preparation, not evidence that the planned projects are completed.
 
 When intentionally beginning a future subject, check prerequisites and the
 private course reference, agree contracts (including empty input), and use the
