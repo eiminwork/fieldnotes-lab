@@ -8,7 +8,7 @@ Author: Benjamin. Personal philosophy / evolving engineering perspective.
 
 This manuscript is an attempt to express the way I think about relationships, creation and interconnected systems.
 
-It is not intended to establish a new scientific law or claim that the concepts described here have never been considered before.
+It is not intended to establish a new scientific law or claim that the concepts described here have never been considered before. As i am still very much lacking.
 
 Many of these ideas overlap with existing philosophy, systems science and software engineering.
 
@@ -455,23 +455,23 @@ I do not need this philosophy to become a scientific theory for it to be meaning
 
 I am interested in understanding my perspective, expressing it accurately and continuing to refine it.
 
-There are questions that remain unresolved.
+### There are questions that remain unresolved.
 
-What is the most useful definition of foundational depth?
+ - What is the most useful definition of foundational depth?
 
-How should different forms of influence be compared?
+ - How should different forms of influence be compared?
 
-How can we identify and describe meaningful boundaries within an interconnected environment?
+ - How can we identify and describe meaningful boundaries within an interconnected   environment?
 
-When does a relationship remain the same through change, and when should it be considered a different relationship?
+ - When does a relationship remain the same through change, and when should it be considered a different relationship?
 
-Can the proposed distinctions help engineers make better architectural decisions?
+ - Can the proposed distinctions help engineers make better architectural decisions?
 
 These questions are opportunities for further investigation rather than claims that I have already answered them.
 
 There are established bodies of knowledge that overlap with these ideas, including systems theory, architectural connectors, information hiding, network science, interoperability, causation and philosophical approaches to relationships and identity.
 
-I welcome those connections.
+### I welcome those connections.
 
 Discovering that another person has explored a similar idea does not make the idea less interesting. It gives me another perspective through which to understand it.
 
@@ -481,7 +481,7 @@ I want it to remain open to revision as I learn more.
 
 ## Revision history
 
-- Edition 1.0, prepared 16 December 2026: initial substantive manuscript, preface and seventeen chapters, with two original illustrative diagrams. Public publication date: pending approval and deployment.
+- Edition 1.0, prepared 16 December 2026: initial substantive manuscript, preface and seventeen chapters, with two original illustrative diagrams
 - Developed from my own reflections and discussions, with AI-assisted organization and editorial refinement.
 - Definitions including foundational depth and pseudo-connectivity are personal working distinctions, not claims of standardized terminology, scientific validation or conceptual originality. Established concepts and third-party work remain their authors' contributions.
 - Eligible original contributions follow the repository's [ownership policy](../../LICENSE). No exclusive ownership is asserted where authorship or rights are unestablished.

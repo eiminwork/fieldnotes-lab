@@ -10,7 +10,7 @@ What fascinated me was the freedom that computers offered. Something that previo
 
 I could create a world, establish its rules and decide how its different parts behaved. There was always something else I could try.
 
-During my third year of secondary school, I began studying Applicatie- en Databeheer. That was when I started discovering programming beyond game development and became interested in the broader possibilities of software.
+During my fourth year of secondary school, I began studying Applicatie- en Databeheer. That was when I started discovering programming beyond game development and became interested in the broader possibilities of software.
 
 That original fascination has never really disappeared.
 
@@ -142,4 +142,4 @@ I want the laboratory to reflect both my curiosity and my commitment to developi
 
 I am still learning.
 
-There is a great deal left to explore.
+There is a great deal left to explore!!

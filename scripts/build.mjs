@@ -82,10 +82,15 @@ export async function build() {
   await rm(dest, { recursive: true, force: true });
   await cp(path.join(root, "site"), dest, { recursive: true });
   // Keep the shared navigation identical across static pages without client JS.
-  for (const file of (await readdir(dest)).filter((name) => name.endsWith(".html"))) {
+  for (const file of (await readdir(dest)).filter((name) =>
+    name.endsWith(".html"),
+  )) {
     const filename = path.join(dest, file);
     const html = await readFile(filename, "utf8");
-    await writeFile(filename, html.replace("<!-- navigation -->", navigation(file)));
+    await writeFile(
+      filename,
+      html.replace("<!-- navigation -->", navigation(file)),
+    );
   }
   await buildArticles(root, dest);
   for (const source of ["docs/about.md", "docs/philosophy/connectivity.md"]) {
