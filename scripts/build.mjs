@@ -76,10 +76,22 @@ export async function catalogue(base = root, env = process.env) {
   };
 }
 export async function build() {
+  const { buildArticles, navigation } = await import("./articles.mjs");
   const data = await catalogue();
   const dest = path.join(root, "dist");
   await rm(dest, { recursive: true, force: true });
   await cp(path.join(root, "site"), dest, { recursive: true });
+  // Keep the shared navigation identical across static pages without client JS.
+  for (const file of (await readdir(dest)).filter((name) => name.endsWith(".html"))) {
+    const filename = path.join(dest, file);
+    const html = await readFile(filename, "utf8");
+    await writeFile(filename, html.replace("<!-- navigation -->", navigation(file)));
+  }
+  await buildArticles(root, dest);
+  for (const source of ["docs/about.md", "docs/philosophy/connectivity.md"]) {
+    const target = path.join(dest, source);
+    await cp(path.join(root, source), target, { recursive: true });
+  }
   await writeFile(
     path.join(dest, "catalog.json"),
     JSON.stringify(data, null, 2),

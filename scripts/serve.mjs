@@ -10,6 +10,7 @@ const types = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".md": "text/plain; charset=utf-8",
 };
 http
   .createServer(async (req, res) => {
@@ -17,6 +18,12 @@ http
       let pathname = decodeURIComponent(
         new URL(req.url, "http://localhost").pathname,
       );
+      if (pathname === "/fieldnotes-lab") {
+        res.writeHead(308, { Location: "/fieldnotes-lab/" });
+        res.end();
+        return;
+      }
+      if (pathname.startsWith("/fieldnotes-lab/")) pathname = pathname.slice("/fieldnotes-lab".length);
       if (pathname.endsWith("/")) pathname += "index.html";
       const file = path.resolve(root, "." + pathname);
       if (!file.startsWith(root)) throw Error("invalid path");
@@ -30,4 +37,4 @@ http
       res.end("Not found");
     }
   })
-  .listen(4173, "127.0.0.1", () => console.log("http://localhost:4173"));
+  .listen(4173, "127.0.0.1", () => console.log("http://localhost:4173/fieldnotes-lab/"));

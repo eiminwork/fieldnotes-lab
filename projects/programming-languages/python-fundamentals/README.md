@@ -62,8 +62,8 @@ integration checkout has a different branch. Inspect mismatches rather than
 forcing a switch or discarding work.
 
 1. Open Fieldnotes AI's **Home & Laboratory**, then **Fieldnotes: Refresh Laboratory**.
-2. Expand **Programming Languages**, click **Python Fundamentals** to activate it, or use **Fieldnotes: Select Development Project**. Check expected and actual branch are both `programming-languages/python-fundamentals`.
-3. Do not switch to that branch in the original checkout: it is already assigned to this worktree. **Fieldnotes: Prepare Expected Branch** is unnecessary here. If a mismatch appears, stop and inspect **Fieldnotes: Git Diagnostics (Output Channel)** rather than stashing or forcing a switch.
+2. Expand **Programming Languages**, click **Python Fundamentals** to activate it, or use **Fieldnotes: Select Development Project**. The expected project branch is `programming-languages/python-fundamentals`; check the actual branch too.
+3. That branch may already be assigned to its dedicated development worktree. Do not force a switch from another checkout. If a mismatch appears, inspect **Fieldnotes: Git Diagnostics (Output Channel)** before explicitly continuing on a review branch or using the development worktree.
 4. Use **Fieldnotes: Start or Continue Learning** to discover the eight exercises and restore the active objective. Manual **Start Study or Development Session** remains available. Select **Mentor**, or use **Fieldnotes: Select Assistance Mode** afterwards.
 5. Open `exercises/INTRO.md`, create `src/variables.py`, predict the result, and implement independently. Use **Fieldnotes: Open Mentor** for conceptual hints. Selected-code hint actions require a saved file and nonempty selection.
 6. Configure **Fieldnotes: Configure or Run Tests** with executable `python3` and the JSON argument array below. Check the preview directory is this project and explicitly approve. Then use **Fieldnotes: Run Tests**; inspect **Fieldnotes: Last Test Outcome**. For later exercises replace `test_01` with `test_02`, etc.; remove `-k` and its value for the whole suite.

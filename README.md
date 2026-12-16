@@ -1,97 +1,57 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.svg">
-    <img alt="Fieldnotes Lab — independent engineering laboratory" src="assets/readme/banner.svg" width="100%">
+    <img alt="Fieldnotes Lab: Benjamin's personal laboratory" src="assets/readme/banner.svg" width="100%">
   </picture>
 </p>
 
-<p align="center"><a href="https://eiminwork.github.io/fieldnotes-lab/"><strong>Explore the laboratory ↗</strong></a> · <a href="#research-spotlight">Research</a> · <a href="#development-workflow">Workflow</a> · <a href="#ai-usage--transparency">Transparency</a></p>
+# The freedom to create.
 
-## 01 / The laboratory
+I'm Benjamin, a 19-year-old second-year Applied Computer Science student at HOGENT
+in Belgium. Fieldnotes is my personal laboratory: a place to explore software,
+strengthen my independent programming abilities, investigate questions and record
+what I learn. I'm interested in abstraction and interconnected systems, but also
+in music, craftsmanship, collaboration and a peaceful, meaningful life.
 
-I'm Benjamin, an IT student at HOGENT interested in software architecture, technical research and unconventional problem-solving. Fieldnotes Lab is my independent engineering notebook outside [NexusBloom](https://nexusbloom.dev).
+[Website](https://eiminwork.github.io/fieldnotes-lab/) ·
+[About me](https://eiminwork.github.io/fieldnotes-lab/about.html) ·
+[The Philosophy of Connectivity](https://eiminwork.github.io/fieldnotes-lab/philosophy.html) ·
+[Laboratory](https://eiminwork.github.io/fieldnotes-lab/laboratory.html) ·
+[Connect](https://eiminwork.github.io/fieldnotes-lab/connect.html)
 
-It brings together small programming exercises, original experiments, research prototypes and applications. Not every project is novel, successful or production-ready. The purpose is to learn, investigate and make the process visible.
+These links target the existing public site. The personal-page edition is prepared
+locally for review and is not published until explicitly approved.
 
-## 02 / Areas of exploration
+## The Work
 
-<p align="center">
-<a href="projects/algorithms/"><img src="assets/readme/algorithms.svg" width="48%" alt="Algorithms — logic and computation"></a>
-<a href="projects/research/"><img src="assets/readme/research.svg" width="48%" alt="Research — questions and evidence"></a>
-<a href="projects/experiments/"><img src="assets/readme/experiments.svg" width="48%" alt="Experiments — ideas and exploration"></a>
-<a href="projects/applications/"><img src="assets/readme/applications.svg" width="48%" alt="Applications — engineering and creation"></a>
-</p>
+- [Python and CCSA curriculum](docs/curricula/python-and-ccsa.md): 54 proposed learning projects; only [Python Fundamentals](projects/programming-languages/python-fundamentals/) is activated. Original exercises and tests, no supplied solutions or claimed mastery.
+- [Fieldnotes AI 0.2.0](projects/applications/fieldnotes-ai/): AI-assisted development of a contextual VS Code learning companion. Source and local build instructions; no published VSIX or Marketplace release. Deterministic mock evidence is not live-provider verification.
+- [Black-box Comparison](projects/research/black-box-comparison/): an ongoing investigation, not proof of universal equivalence.
+- Historical [Neaigon](projects/research/neaigon-cpp/), [Oracle](projects/applications/oracle/) and [Chronicles of the Weave](projects/game-development/chronicles-of-the-weave/) retain their archived status, recovery logs and limitations. Static inspection is not runtime verification.
 
-New areas can be introduced as my interests evolve. Each project is independent and can use its own languages, tools and dependencies.
+The catalogue recognizes `algorithms`, `programming-languages`, `research`,
+`experiments`, `applications` and `game-development`. Projects are independent and
+retain their own dependencies. Planned, In progress, Completed and Archived are
+distinct metadata states, not measures of personal mastery. NexusBloom remains
+independent and is not imported here.
 
-## Research spotlight
+## Personal Writing
 
-### R001 / Black-box comparison
+The maintained sources are [the personal introduction](docs/about.md) and
+[The Philosophy of Connectivity](docs/philosophy/connectivity.md). The latter is
+a substantial personal philosophy, not peer-reviewed research or a claim of
+scientific novelty. The build generates the articles, contents and navigation
+from these sources. Edit Markdown, not generated `dist/` HTML. Original diagrams
+live in `site/diagrams/`.
 
-**Status: Planned** · TypeScript · Differential testing · Performance
+Developed from my own reflections and discussions, with AI-assisted organization
+and editorial refinement. Project-specific AI assistance and evidence boundaries
+are documented alongside the work. AI use must not substitute for my understanding.
 
-> How effectively can two opaque implementations be compared under a finite test budget?
+## Development
 
-The initial objective is to discover observable differences, not prove universal equivalence. Future investigations may cover adaptive input selection, execution time, resource consumption and behavioral inference. The starter includes fixtures, acceptance tests and a research log; the comparison algorithm is intentionally left as an exercise. No results are claimed here.
-
-[Explore the research project →](projects/research/black-box-comparison/)
-
-## 03 / Research principles
-
-| Principle | Practice |
-| --- | --- |
-| Curiosity | Investigate unfamiliar problems and alternatives. |
-| Evidence | Separate observations, hypotheses and conclusions. |
-| Rigor | Record methods, baselines, environments and limitations. |
-| Adaptability | Reconsider ideas when evidence contradicts them. |
-| Transparency | Document negative results and failed approaches. |
-
-A successful finite test is evidence, not proof of universal correctness.
-
-## Development workflow
-
-Projects originate from long-lived area branches and are developed independently. Published work is integrated into `main`, where the website discovers its metadata.
-
-```mermaid
-flowchart LR
-  P[algorithms/binary-search] --> A[area/algorithms]
-  Q[research/black-box-comparison] --> R[area/research]
-  A --> M[main]
-  R --> M
-  M --> W[Published catalogue]
-```
-
-Branch names illustrate the intended workflow, not necessarily existing branches. Keep area branches synchronized with `main` and preserve meaningful project history.
-
-| Status | Meaning |
-| --- | --- |
-| Planned | Awaiting implementation |
-| In progress | Active development or investigation |
-| Completed | Defined objectives reached |
-| Archived | Development stopped or superseded |
-
-## AI usage & transparency
-
-AI assisted in drafting and designing this README, creating its visual assets, and scaffolding the initial catalogue and research exercise. This initial assistance reduces setup time so I can focus on developing my own technical skills and investigations.
-
-Project-specific AI assistance will be acknowledged where relevant. Generated suggestions are not verified findings. I remain responsible for technical decisions, implementation quality and research conclusions.
-
-## 04 / Repository guide
-
-<details>
-<summary><strong>Repository structure and local setup</strong></summary>
-
-```text
-fieldnotes-lab/
-├── assets/readme/       # Visual identity
-├── config/lab.json      # Category configuration
-├── projects/            # Independent implementations
-├── scripts/             # Catalogue tooling
-├── site/                # Static website
-└── .github/workflows/   # Publishing pipeline
-```
-
-Use Node.js 22.13 or later. No additional npm dependencies are needed for the starter catalogue.
+Use Node.js 22.13 or later. The static site needs no framework, backend or extra
+runtime dependency. From the repository root:
 
 ```sh
 npm test
@@ -99,29 +59,52 @@ npm run build
 npm start
 ```
 
-Open http://localhost:4173. Set `repository` in `config/lab.json` to your GitHub owner/repo for local links; GitHub Actions supplies repository and branch information automatically.
-
-</details>
-
-<details>
-<summary><strong>Creating categories and projects</strong></summary>
+Preview at <http://localhost:4173/fieldnotes-lab/>. The root URL works too. All
+website navigation and assets are relative so GitHub Pages' project base path is
+preserved. The laboratory's source/detail links lead to project documentation on
+GitHub, as before. New source links will resolve publicly only after publication.
 
 ```sh
 npm run new -- category compilers "Compilers"
 npm run new -- project algorithms binary-search "Binary Search"
 ```
 
-Edit each project's `project.json` and `README.md`, then add source files. Use globally unique lowercase hyphenated project IDs. Categories are configured locally in `config/lab.json`. Rebuild to discover changes.
+Categories live in `config/lab.json`; each project needs valid `project.json` and
+`README.md` files. Use globally unique lowercase hyphenated IDs. Future curriculum
+entries stay planned in the roadmap until intentionally activated. Run only scoped
+project tests; Python exercises deliberately fail until independently implemented.
 
-</details>
+## Integration Boundaries
 
-<details>
-<summary><strong>Publishing and licensing</strong></summary>
+See the [local integration review](docs/integration-review.md) for preview routes,
+validation evidence, exclusions and the approval-gated publication sequence.
 
-GitHub Pages uses the included Actions workflow to validate the catalogue and publish `dist/` from `main`. Enable **Settings → Pages → Source → GitHub Actions**. Exercise tests run independently of catalogue CI because the starter exercise intentionally fails until implemented.
+Project branches conventionally use `<category>/<project>`, with area branches
+where useful. Preserve meaningful history and user work. The current dedicated
+local integration branch is `integration/personal-laboratory`; `main` and the
+development worktrees are not changed by its preparation. No area branch is needed
+for this isolated review. Do not publish unfinished or unrelated work merely
+because a local branch exists.
 
-Original contributions owned by Benjamin van Dijk are **All Rights Reserved**, subject to [the copyright policy](LICENSE). Public visibility is not a general reuse license; applicable law and GitHub's Terms of Service still apply. Third-party notices and licenses remain in force, and no exclusive ownership is asserted where authorship or rights are unestablished.
+Only after explicit approval: refresh remote state, revalidate the integration,
+use the repository's required review/CI process, then integrate into `main` without
+force-pushing. `.github/workflows/pages.yml` builds and deploys `main` through GitHub
+Pages. No deployment is triggered during local preparation. Before publication,
+record the actual publication date in `scripts/articles.mjs` and the manuscript's
+revision history, and update this pending-publication note.
 
-</details>
+## Ownership And Contributions
 
-<p align="center"><img src="assets/readme/footer.svg" width="100%" alt="Always questioning. Always exploring."></p>
+Original eligible contributions owned by Benjamin van Dijk are **All Rights
+Reserved**, subject to [the ownership policy](LICENSE). Public visibility is not a
+general reuse license. No exclusive ownership is asserted where authorship or
+rights are unestablished, or over established concepts and third-party work.
+
+Third-party licenses and notices remain in force. Fieldnotes AI's vendored
+authentication SDK has a separate noncommercial license; commercial rights and
+service access must not be inferred. Its build generates runtime dependency
+notices; no VSIX, dependencies or private state is committed. Course PDFs,
+instructor-owned materials, credentials and private session records stay out of
+public source. Technical discussions can use the existing
+[GitHub issue tracker](https://github.com/eiminwork/fieldnotes-lab/issues); changes
+remain subject to the laboratory's scope and ownership boundaries.
