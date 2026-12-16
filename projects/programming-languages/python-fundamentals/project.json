@@ -1,0 +1,8 @@
+{
+  "id": "python-fundamentals",
+  "title": "Python Fundamentals",
+  "summary": "Independent Python practice in expressions, decisions, loops and basic input/output; exercises and acceptance tests without solutions.",
+  "status": "In progress",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "fundamentals", "independent-practice"]
+}
