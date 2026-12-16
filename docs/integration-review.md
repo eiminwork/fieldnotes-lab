@@ -105,7 +105,7 @@ its `projects/applications/fieldnotes-ai` directory.
 | `bun run build` | Passed; dependency-license/notice generation completed for the runtime bundle |
 | `xvfb-run -a bun run test:host` | Both actual isolated VS Code hosts exited 0 with completion markers: legacy workflow and contextual learning slice, then full restart restoration |
 | Preservation | Byte comparisons matched original extension source/tests/vendor SDK and Python exercises/tests/public learning journals |
-| `git diff --check` | Passed |
+| Whitespace | Newly authored changes pass; full branch check flags pre-existing whitespace in unmodified vendored `THIRD_PARTY_NOTICES.md`, deliberately retained for byte integrity |
 | Historical-source diff | No changes to recovered projects, Black-box Comparison, root ownership policy or deployment workflow |
 | Public file inventory | No VSIX, course PDF, private key, credential store, database, dependency tree or generated bundle included in intended tracked files |
 
@@ -157,11 +157,17 @@ technical evidence. Python learning journals were preserved byte-for-byte.
 - Category worktree: remains clean on `chore/programming-languages-category`, with original `5ea8316` intact.
 - Python worktree: original untracked curriculum/project and local `.vscode/settings.json` change remain untouched on `programming-languages/python-fundamentals`.
 - Extension worktree: original untracked 0.2.0 source, ignored dependencies, bundles and local VSIX files remain untouched on `applications/fieldnotes-ai`.
-- Black-box Comparison, Neaigon, Oracle and Chronicles of the Weave worktrees: clean, unchanged; their branch history was already integrated.
-- Existing detached review/recovery worktrees: clean and unchanged; retained in place.
+- Black-box Comparison, Neaigon, Oracle and Chronicles of the Weave branches: their history was already integrated; no separate registered worktrees for them were present in this audit.
+- Two existing detached pooled worktrees (`slender-satin` and `flossy-squirrel`): clean at the unchanged main SHA; retained in place.
 - Integration worktree: contains the reviewed commits; generated site, extension `dist/` and `node_modules/` are local ignored validation outputs, not source changes.
 - Personal editor settings, private provider/session exports, course/instructor material, generated artifacts and unrelated notes are not added. The portable extension debugger `launch.json` is intentional source configuration, not personal editor preferences.
 - NexusBloom remains independent and was neither imported nor republished.
+
+There are seven registered worktrees after preparation: primary, category, Python,
+extension, integration and the two detached pooled worktrees. Only the integration
+branch received new commits. The existing tracked root `.vscode/settings.json`
+was not changed or staged here; local modifications in the original checkouts
+remain local.
 
 ## Proposed Publication Sequence
 
