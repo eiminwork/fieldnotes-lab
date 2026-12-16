@@ -21,11 +21,10 @@ projects belong to `algorithms`, normally implemented in Python. Appendix A is
 primarily theoretical and does not require algorithm implementations. Future
 language metadata should reflect files actually used, not force a Python stub.
 
-The category is prepared on `chore/programming-languages-category`, commit
-`5ea8316`. Approval of that category commit is a prerequisite for accepting and
-integrating the dependent first project, not implied by its local preparation.
+The category was prepared on `chore/programming-languages-category`, commit
+`5ea8316`, and is included before this curriculum in the local integration branch.
 The first project branch is `programming-languages/python-fundamentals`.
-No push, merge, area-branch creation or history rewrite is authorized here.
+Local integration is prepared for review; publication still requires approval.
 
 When intentionally beginning a future subject, check prerequisites and the
 private course reference, agree contracts (including empty input), and use the
@@ -219,4 +218,3 @@ not merely in an accidentally untracked project folder. Use original explanation
 and chapter/verified section references. Verify permission before publishing any
 official practical material. Never upload private course files as model context
 without an appropriate separate decision and permission.
-

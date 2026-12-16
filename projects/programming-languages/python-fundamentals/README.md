@@ -11,9 +11,9 @@ Status is **In progress**, not evidence of mastery. No solutions are supplied.
 
 Prior Java/JavaScript experience is useful; no Python experience, functions,
 collections, third-party packages or virtual environment are required.
-The `programming-languages` category commit `5ea8316` is the branch prerequisite;
-its approval remains pending. Prepared branch: `programming-languages/python-fundamentals`.
-Do not treat this dependent preparation as approval to merge the category.
+The `programming-languages` category, originally prepared in `5ea8316`, is included
+in the local integration. Project branch: `programming-languages/python-fundamentals`.
+Publication remains subject to review and approval.
 
 ## References And Concepts
 
@@ -53,16 +53,18 @@ The selected test avoids failures from future exercises; the full suite checks
 all eight. Test success is evidence for these cases, not proof or mastery.
 Tests are original behavioral contracts, not official course tests.
 
-## Fieldnotes AI 0.1.1
+## Fieldnotes AI 0.2.0
 
-Open the **repository root** `/home/eimin/Work/Github/fieldnotes-lab-python`
-in trusted desktop VS Code, not this project folder alone. This separate worktree
-is already on the expected branch; the original checkout and its changes remain intact.
+Open the **repository root** in trusted desktop VS Code, not this project folder
+alone. See the [companion setup instructions](../../applications/fieldnotes-ai/README.md).
+The dedicated Python development worktree remains on its project branch; an
+integration checkout has a different branch. Inspect mismatches rather than
+forcing a switch or discarding work.
 
 1. Open Fieldnotes AI's **Home & Laboratory**, then **Fieldnotes: Refresh Laboratory**.
-2. Expand **Programming Languages**, click **Python Fundamentals** to activate it, or use **Fieldnotes: Select Development Project**. Check expected and actual branch are both `programming-languages/python-fundamentals`.
-3. Do not switch to that branch in the original checkout: it is already assigned to this worktree. **Fieldnotes: Prepare Expected Branch** is unnecessary here. If a mismatch appears, stop and inspect **Fieldnotes: Git Diagnostics (Output Channel)** rather than stashing or forcing a switch.
-4. Run **Fieldnotes: Start Study or Development Session**. Title: `01 - Variables and expressions`. Objective: `Explain Python name binding and independently calculate a study-block duration.` Select **Mentor** in the form, or use **Fieldnotes: Select Assistance Mode** afterwards.
+2. Expand **Programming Languages**, click **Python Fundamentals** to activate it, or use **Fieldnotes: Select Development Project**. The expected project branch is `programming-languages/python-fundamentals`; check the actual branch too.
+3. That branch may already be assigned to its dedicated development worktree. Do not force a switch from another checkout. If a mismatch appears, inspect **Fieldnotes: Git Diagnostics (Output Channel)** before explicitly continuing on a review branch or using the development worktree.
+4. Use **Fieldnotes: Start or Continue Learning** to discover the eight exercises and restore the active objective. Manual **Start Study or Development Session** remains available. Select **Mentor**, or use **Fieldnotes: Select Assistance Mode** afterwards.
 5. Open `exercises/INTRO.md`, create `src/variables.py`, predict the result, and implement independently. Use **Fieldnotes: Open Mentor** for conceptual hints. Selected-code hint actions require a saved file and nonempty selection.
 6. Configure **Fieldnotes: Configure or Run Tests** with executable `python3` and the JSON argument array below. Check the preview directory is this project and explicitly approve. Then use **Fieldnotes: Run Tests**; inspect **Fieldnotes: Last Test Outcome**. For later exercises replace `test_01` with `test_02`, etc.; remove `-k` and its value for the whole suite.
 7. Use **Fieldnotes: Finish Session**, then **Prepare Journal Draft**. Review the exact draft before **Approve And Append**. For this category the extension appends to `docs/LEARNING.md`, not `research/LOG.md`; both are provided, with distinct roles.
@@ -72,12 +74,11 @@ is already on the expected branch; the original checkout and its changes remain 
 ["-m", "unittest", "discover", "-s", "tests", "-p", "test_acceptance.py", "-k", "test_01", "-v"]
 ```
 
-Limitations: 0.1.1 calls non-algorithm sessions "development" and omits the
-algorithm-specific problem/constraints fields. Put those details in objective,
-concepts or your own notes; no extension change is needed. It has no curriculum
-mastery tracker and does not discover test commands automatically. Mentor requires
-your own provider connection, model selection and context approval; no live provider
-request or installed-extension GUI session was verified during this preparation.
+In 0.2.0, **Run Exercise Tests** proposes an exercise-specific command from the
+explicit selector and test definition, requiring separate approval per exercise.
+Progress records are not a claim of mastery. Mentor requires your own provider
+connection, model selection and context approval. No live provider request or
+real student session is established by deterministic development-host tests.
 Without it, follow the same four activities manually, run the terminal command
 above, and write a dated entry in `research/LOG.md` yourself. Do not export private
 session/provider records into this public project.
