@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">Three distinctions, not successive stages</title>
+  <desc id="desc">Commonality: two entities share characteristics. Compatibility: interfaces suit an interaction, without a pathway. Functional connectivity: an established mechanism permits influence from A to B.</desc>
+  <rect width="720" height="360" fill="#17211f" rx="12"/>
+  <g font-family="system-ui,sans-serif" font-size="18" fill="#edf4ef">
+    <text x="28" y="42" fill="#a8e8bd">COMMONALITY</text><text x="300" y="42">Shared characteristics</text>
+    <text x="300" y="82">[ A: Python ]   [ B: Python ]</text>
+    <path d="M28 108H692" stroke="#34443e"/>
+    <text x="28" y="150" fill="#a8e8bd">COMPATIBILITY</text><text x="300" y="150">Suitable interfaces, no pathway</text>
+    <text x="300" y="190">[ A: protocol X ]   [ B: protocol X ]</text>
+    <path d="M28 216H692" stroke="#34443e"/>
+    <text x="28" y="258" fill="#a8e8bd">FUNCTIONAL</text><text x="28" y="284" fill="#a8e8bd">CONNECTIVITY</text>
+    <text x="300" y="258">Established mechanism</text>
+    <text x="300" y="312">A</text><text x="660" y="312">B</text>
+    <path d="M334 306H635m-12-8 12 8-12 8" fill="none" stroke="#a8e8bd" stroke-width="2"/>
+  </g>
+</svg>

@@ -13,7 +13,7 @@ Prior Java/JavaScript experience is useful; no Python experience, functions,
 collections, third-party packages or virtual environment are required.
 The `programming-languages` category, originally prepared in `5ea8316`, is included
 in the local integration. Project branch: `programming-languages/python-fundamentals`.
-Publication remains subject to review and approval.
+The curriculum and starter were published through PR #10; no exercise mastery is claimed.
 
 ## References And Concepts
 

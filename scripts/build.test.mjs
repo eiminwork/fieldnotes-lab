@@ -4,13 +4,14 @@ import { catalogue, validate, validateConfig, build, root } from "./build.mjs";
 import { readFile, mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { articleMarkdown } from "./articles.mjs";
 test("catalogue resolves exact GitHub directory", async () => {
   const c = await catalogue(root, {
     GITHUB_REPOSITORY: "owner/lab",
     GITHUB_REF_NAME: "main",
   });
   assert.equal(
-    c.projects[0].url,
+    c.projects.find((p) => p.id === "black-box-comparison").url,
     "https://github.com/owner/lab/tree/main/projects/research/black-box-comparison",
   );
 });
@@ -61,4 +62,35 @@ test("static build emits catalogue and no execution demos", async () => {
   );
   assert.ok(data.projects.length);
   assert.equal(data.projects[0].demo, undefined);
+  const pages = ["index", "about", "philosophy", "laboratory", "learning", "connect"];
+  for (const name of pages) {
+    const html = await readFile(path.join(root, `dist/${name}.html`), "utf8");
+    assert.match(html, /aria-label="Main navigation"/);
+    assert.match(html, /id="content"/);
+    assert.doesNotMatch(html, /<!-- navigation -->/);
+    assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
+    assert.doesNotMatch(html, /href="journal\.html"/);
+  }
+  for (const [file, source] of [["about", "docs/about.md"], ["philosophy", "docs/philosophy/connectivity.md"]]) {
+    const html = await readFile(path.join(root, `dist/${file}.html`), "utf8");
+    const markdown = await readFile(path.join(root, source), "utf8");
+    assert.equal(await readFile(path.join(root, "dist", source), "utf8"), markdown);
+    const rendered = articleMarkdown(markdown);
+    assert.ok(html.includes(rendered.html), "Complete manuscript must appear in generated article");
+    for (const heading of rendered.headings) {
+      assert.ok(html.includes(`href="#${heading.id}"`));
+      assert.ok(html.includes(`id="${heading.id}"`));
+    }
+  }
+});
+test("article renderer groups spaced and indented Markdown list items", () => {
+  const { html } = articleMarkdown("## Questions\n\n - First question?\n\n - Second question?\n\nClosing reflection.");
+  assert.match(html, /<ul><li>First question\?<\/li><li>Second question\?<\/li><\/ul>/);
+  assert.match(html, /<p>Closing reflection\.<\/p>/);
+});
+test("article renderer escapes HTML and rejects duplicate anchors", () => {
+  const rendered = articleMarkdown("# Title\n\n## Chapter\n\n<script>alert(1)</script>");
+  assert.match(rendered.html, /&lt;script&gt;/);
+  assert.doesNotMatch(rendered.html, /<script>/);
+  assert.throws(() => articleMarkdown("## Same\n\n## Same"), /Duplicate/);
 });
