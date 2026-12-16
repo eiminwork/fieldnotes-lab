@@ -1,0 +1,8 @@
+{
+  "id": "fieldnotes-ai",
+  "title": "Fieldnotes AI",
+  "summary": "A local VS Code engineering and study companion with safe Git workflows, bounded mentoring and evidence-based learning journals.",
+  "status": "In progress",
+  "languages": ["TypeScript"],
+  "tags": ["vscode-extension", "study", "algorithms", "developer-tools"]
+}
