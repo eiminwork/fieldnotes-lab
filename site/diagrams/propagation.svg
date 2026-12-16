@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">A structural chain is not necessarily a propagating influence</title>
+  <desc id="desc">A changes B's appearance. Inside B, a separate financial-data mechanism sends to C. No mechanism connects the appearance change to the financial-data mechanism.</desc>
+  <rect width="720" height="360" rx="12" fill="#17211f"/>
+  <g font-family="system-ui,sans-serif" font-size="18" fill="#edf4ef">
+    <text x="26" y="40" fill="#a8e8bd">STRUCTURAL CHAIN: A, B, C</text>
+    <rect x="250" y="72" width="230" height="224" rx="8" fill="none" stroke="#a3b0ae"/>
+    <text x="270" y="104">B</text><text x="40" y="160">A</text><text x="652" y="248">C</text>
+    <text x="280" y="160">Appearance</text><text x="280" y="246">Financial data</text>
+    <path d="M76 154H264m-12-8 12 8-12 8M456 240H632m-12-8 12 8-12 8" fill="none" stroke="#a8e8bd" stroke-width="2"/>
+    <path d="M270 196H460" stroke="#a3b0ae" stroke-dasharray="5 5"/>
+    <text x="28" y="332" fill="#a3b0ae">No mechanism carries the appearance change into the financial data.</text>
+  </g>
+</svg>
