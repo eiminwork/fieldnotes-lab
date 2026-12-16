@@ -1,0 +1,12 @@
+node_modules/**
+src/**
+tests/**
+scripts/**
+.vscode/**
+.vscode-test/**
+vendor/siwc/src/**
+vendor/siwc/package.json
+bun.lock
+tsconfig.json
+*.vsix
+.gitignore

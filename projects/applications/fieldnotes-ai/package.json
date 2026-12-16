@@ -1,0 +1,110 @@
+{
+  "name": "fieldnotes-ai",
+  "displayName": "Fieldnotes AI",
+  "description": "Personal Fieldnotes Lab engineering and examination study companion.",
+  "version": "0.2.0",
+  "publisher": "eiminwork",
+  "repository": { "type": "git", "url": "https://github.com/eiminwork/fieldnotes-lab.git", "directory": "projects/applications/fieldnotes-ai" },
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.110.0" },
+  "categories": ["Education", "Other"],
+  "main": "./dist/extension.cjs",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["workspaceContains:config/lab.json"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Fieldnotes requires trust before Git inspection, command execution or context transmission." },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests",
+    "test:host": "node scripts/host-test.cjs",
+    "test:package": "FIELDNOTES_TEST_VSIX=fieldnotes-ai-0.2.0.vsix node scripts/host-test.cjs",
+    "package": "bun run build && vsce package --no-dependencies --out fieldnotes-ai-0.2.0.vsix"
+  },
+  "dependencies": { "jose": "^6.1.0", "openai": "^7.21.0", "proper-lockfile": "^4.1.2" },
+  "devDependencies": {
+    "@types/bun": "^1.4.5", "@types/node": "^22.0.0", "@types/vscode": "1.110.0",
+    "@types/proper-lockfile": "^4.1.4", "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.7.1", "esbuild": "^0.27.0", "typescript": "^5.9.3"
+  },
+  "contributes": {
+    "viewsContainers": { "activitybar": [{ "id": "fieldnotes", "title": "Fieldnotes AI", "icon": "media/fieldnotes.svg" }] },
+    "views": { "fieldnotes": [{ "id": "fieldnotes.lab", "name": "Home & Laboratory", "when": "fieldnotes.recognized" }] },
+    "viewsWelcome": [{ "view": "fieldnotes.lab", "contents": "Open a trusted Fieldnotes Lab repository to begin." }],
+    "commands": [
+      { "command": "fieldnotes.startLearning", "title": "Fieldnotes: Start or Continue Learning" },
+      { "command": "fieldnotes.selectExercise", "title": "Fieldnotes: Select Exercise" },
+      { "command": "fieldnotes.viewExercise", "title": "Fieldnotes: View Exercise" },
+      { "command": "fieldnotes.correctExercise", "title": "Fieldnotes: Correct Exercise Mapping" },
+      { "command": "fieldnotes.runExerciseTests", "title": "Fieldnotes: Run Exercise Tests" },
+      { "command": "fieldnotes.exerciseProgress", "title": "Fieldnotes: Correct Exercise Progress" },
+      { "command": "fieldnotes.finishExercise", "title": "Fieldnotes: Finish Exercise" },
+      { "command": "fieldnotes.localObservation", "title": "Fieldnotes: Pause or Resume Local Observation" },
+      { "command": "fieldnotes.profile", "title": "Fieldnotes: Learning Profile" },
+      { "command": "fieldnotes.refreshLearning", "title": "Fieldnotes: Refresh Learning Context" },
+      { "command": "fieldnotes.inspectContext", "title": "Fieldnotes: Inspect Learning Context" },
+      { "command": "fieldnotes.documentation", "title": "Fieldnotes: Open Official Concept Reference" },
+      { "command": "fieldnotes.refresh", "title": "Fieldnotes: Refresh Laboratory", "icon": "$(refresh)" },
+      { "command": "fieldnotes.primary", "title": "Fieldnotes: Next Workflow Action", "icon": "$(play)" },
+      { "command": "fieldnotes.selectProject", "title": "Fieldnotes: Select Development Project" },
+      { "command": "fieldnotes.openProject", "title": "Fieldnotes: Open Project Source or Documentation" },
+      { "command": "fieldnotes.prepareBranch", "title": "Fieldnotes: Prepare Expected Branch" },
+      { "command": "fieldnotes.diagnostics", "title": "Fieldnotes: Git Diagnostics (Output Channel)" },
+      { "command": "fieldnotes.startSession", "title": "Fieldnotes: Start Study or Development Session" },
+      { "command": "fieldnotes.editSession", "title": "Fieldnotes: Edit Session Information" },
+      { "command": "fieldnotes.finishSession", "title": "Fieldnotes: Finish Session" },
+      { "command": "fieldnotes.continue", "title": "Fieldnotes: Continue Development" },
+      { "command": "fieldnotes.exam", "title": "Fieldnotes: Enter Exam Practice" },
+      { "command": "fieldnotes.runTests", "title": "Fieldnotes: Run Tests" },
+      { "command": "fieldnotes.testResults", "title": "Fieldnotes: Last Test Outcome" },
+      { "command": "fieldnotes.activateProject", "title": "Fieldnotes: Activate Project" },
+      { "command": "fieldnotes.createProject", "title": "Fieldnotes: Create Project" },
+      { "command": "fieldnotes.addCategory", "title": "Fieldnotes: Add Category" },
+      { "command": "fieldnotes.git", "title": "Fieldnotes: Git Guardian" },
+      { "command": "fieldnotes.provider", "title": "Fieldnotes: Provider Connection" },
+      { "command": "fieldnotes.chat", "title": "Fieldnotes: Open Mentor" },
+      { "command": "fieldnotes.mode", "title": "Fieldnotes: Select Assistance Mode" },
+      { "command": "fieldnotes.review", "title": "Fieldnotes: Review Selected Code" },
+      { "command": "fieldnotes.hint", "title": "Fieldnotes: Give Me a Hint" },
+      { "command": "fieldnotes.explain", "title": "Fieldnotes: Explain Selected Code" },
+      { "command": "fieldnotes.discuss", "title": "Fieldnotes: Discuss Selected Code" },
+      { "command": "fieldnotes.edges", "title": "Fieldnotes: Identify Possible Edge Cases" },
+      { "command": "fieldnotes.todo", "title": "Fieldnotes: Create Virtual TODO" },
+      { "command": "fieldnotes.decision", "title": "Fieldnotes: Document a Decision" },
+      { "command": "fieldnotes.finding", "title": "Fieldnotes: Manage Finding" },
+      { "command": "fieldnotes.task", "title": "Fieldnotes: Manage Task" },
+      { "command": "fieldnotes.session", "title": "Fieldnotes: Development Session" },
+      { "command": "fieldnotes.journal", "title": "Fieldnotes: Preview Learning Journal" },
+      { "command": "fieldnotes.study", "title": "Fieldnotes: Study Exercise" },
+      { "command": "fieldnotes.tests", "title": "Fieldnotes: Configure or Run Tests" },
+      { "command": "fieldnotes.observation", "title": "Fieldnotes: Pause or Enable Automatic Reviews" },
+      { "command": "fieldnotes.settings", "title": "Fieldnotes: Settings and Private Records" },
+      { "command": "fieldnotes.cancel", "title": "Fieldnotes: Cancel Current Request" }
+    ],
+    "menus": {
+      "view/title": [{ "command": "fieldnotes.primary", "when": "view == fieldnotes.lab", "group": "navigation@1" },{ "command": "fieldnotes.refresh", "when": "view == fieldnotes.lab", "group": "navigation@2" }],
+      "editor/context": [
+        { "command": "fieldnotes.review", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@1" },
+        { "command": "fieldnotes.hint", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@2" },
+        { "command": "fieldnotes.explain", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@3" },
+        { "command": "fieldnotes.discuss", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@4" },
+        { "command": "fieldnotes.edges", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@5" },
+        { "command": "fieldnotes.todo", "when": "fieldnotes.recognized && editorHasSelection", "group": "fieldnotes@6" },
+        { "command": "fieldnotes.decision", "when": "fieldnotes.recognized", "group": "fieldnotes@7" }
+      ]
+    },
+    "configuration": {
+      "title": "Fieldnotes AI",
+      "properties": {
+        "fieldnotes.autoSwitchBranch": { "type": "boolean", "default": false, "description": "Switch verified clean branches only on explicit project activation." },
+        "fieldnotes.reviewIntervalSeconds": { "type": "number", "default": 60, "minimum": 60, "description": "Minimum proactive learning review interval. Existing larger preferences are retained; legacy non-learning reviews retain their two-minute floor." },
+        "fieldnotes.reviewIdleSeconds": { "type": "number", "default": 25, "minimum": 5, "description": "Quiet period before an authorized review; typing cancels stale work. Default 25 seconds; 5-second minimum supports deliberate customization." },
+        "fieldnotes.reviewsPerHour": { "type": "number", "default": 12, "minimum": 1, "maximum": 12, "description": "Maximum proactive learning reviews per project per rolling hour in this host session." },
+        "fieldnotes.model": { "type": "string", "default": "", "description": "Model slug selected through Provider Connection." }
+      }
+    }
+  }
+}
