@@ -119,15 +119,15 @@ export async function buildArticles(root, dest) {
     const source = await readFile(path.join(root, article.source), "utf8");
     const philosophy = article.file === "philosophy.html";
     const edition = philosophy ? /^Edition: (\d+\.\d+)$/m.exec(source)?.[1] : "1.0";
-    const prepared = philosophy ? /^Prepared: (\d{4}-\d{2}-\d{2})\./m.exec(source)?.[1] : null;
-    if (philosophy && (!edition || !prepared || Number.isNaN(Date.parse(prepared)))) throw Error("Philosophy edition and preparation date are required");
-    const preparedLabel = philosophy ? new Date(`${prepared}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+    const published = philosophy ? /^Published: (\d{4}-\d{2}-\d{2})\./m.exec(source)?.[1] : null;
+    if (philosophy && (!edition || !published || Number.isNaN(Date.parse(published)))) throw Error("Philosophy edition and publication date are required");
+    const publishedLabel = philosophy ? new Date(`${published}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
     // Title, subtitle and byline are presented in the article header.
     const firstChapter = source.indexOf("\n## ");
     if (firstChapter < 0) throw Error(`Missing article chapters: ${article.source}`);
     const { html, headings } = articleMarkdown(source.slice(firstChapter + 1));
     const byline = philosophy
-      ? `By Benjamin · Edition ${edition}<br>Prepared <time datetime="${prepared}">${preparedLabel}</time> · Local manuscript for review; not yet published.`
+      ? `By Benjamin · Edition ${edition}<br>Published <time datetime="${published}">${publishedLabel}</time>`
       : 'By Benjamin · Edition 1.0<br>Publication date: <time datetime="2026-12-16">16 December 2026</time>';
     const body = `<section class="article-intro"><p class="eyebrow">${article.type}</p><h1>${article.title}</h1><p class="lede">${article.subtitle}</p>
       <div class="article-toolbar"><p class="byline">${byline}</p><nav class="article-actions" aria-label="Article actions"><a href="#article-body" class="start-reading">Start reading</a><a href="${article.source}" download>Markdown source</a></nav></div>
@@ -139,7 +139,7 @@ export async function buildArticles(root, dest) {
       <p class="article-note"><a href="#contents">Return to contents</a> · <a href="${article.file === "about.html" ? "philosophy.html" : "about.html"}">${article.file === "about.html" ? "Read the Philosophy of Connectivity" : "Meet the person behind the perspective"}</a></p></article></div>`;
     await writeFile(
       path.join(dest, article.file),
-      page(philosophy ? `${article.title} / Edition ${edition}` : article.title, philosophy ? `${article.subtitle} Edition ${edition}, local manuscript for review.` : article.subtitle, body, article.file),
+      page(philosophy ? `${article.title} / Edition ${edition}` : article.title, philosophy ? `${article.subtitle} Edition ${edition}, a personal philosophy and evolving engineering perspective.` : article.subtitle, body, article.file),
     );
   }
 }

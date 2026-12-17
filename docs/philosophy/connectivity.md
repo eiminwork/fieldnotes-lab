@@ -6,7 +6,7 @@ Author: Benjamin. Personal philosophy / evolving engineering perspective.
 
 Edition: 2.0
 
-Prepared: 2026-12-17. Local manuscript for review; not yet published.
+Published: 2026-12-17.
 
 ## Preface - A perspective rather than a discovery
 

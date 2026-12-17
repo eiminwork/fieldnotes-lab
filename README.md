@@ -48,7 +48,8 @@ personal mastery. A category's presence does not imply it contains an active pro
 The maintained sources are [the personal introduction](docs/about.md) and
 [The Philosophy of Connectivity](docs/philosophy/connectivity.md). The latter is a
 substantial personal philosophy, not peer-reviewed research or a claim of scientific
-novelty. Personal-page edition 1.0 was published on 16 December 2026.
+novelty. The personal introduction was published on 16 December 2026;
+the philosophy's Edition 2.0 was published on 17 December 2026.
 
 Developed from my own reflections and discussions, with AI-assisted organization
 and editorial refinement. Project-specific AI assistance and evidence boundaries

@@ -94,9 +94,11 @@ test("static build emits catalogue and no execution demos", async () => {
   const source = await readFile(path.join(root, "docs/philosophy/connectivity.md"), "utf8");
   const edition = /^Edition: (\d+\.\d+)$/m.exec(source)[1];
   assert.ok(philosophy.includes(`Edition ${edition}`));
-  assert.ok(home.includes(`EDITION ${edition}`));
-  assert.match(philosophy, /Local manuscript for review; not yet published/);
-  assert.doesNotMatch(philosophy, /Edition 1\.0|Revision history|Publication date:/);
+  assert.ok(home.toLowerCase().includes(`edition ${edition}`));
+  const published = /^Published: (\d{4}-\d{2}-\d{2})\./m.exec(source)[1];
+  assert.ok(philosophy.includes(`Published <time datetime="${published}">`));
+  assert.doesNotMatch(philosophy, /Edition 1\.0|Revision history|local manuscript for review|not yet published/i);
+  assert.doesNotMatch(home, /LOCAL REVIEW/i);
   assert.match(about, /Edition 1\.0/);
   assert.match(about, /Publication date: <time datetime="2026-12-16">/);
   assert.match(philosophy, /id="article-body" tabindex="-1"/);
