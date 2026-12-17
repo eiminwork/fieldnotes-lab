@@ -120,11 +120,13 @@ em { font-weight: 400; color: var(--accent); }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { font-size: 23px; margin: 1.8em 0 .6em; color: var(--accent); }
 .prose strong { font-weight: 600; }
+.prose code { font: .85em var(--mono); background: var(--panel); padding: .12em .3em; overflow-wrap: anywhere; }
 .chapter-return { display: inline-block; margin-bottom: 23px; padding: 5px 0; font: 10px/1.6 var(--mono); color: var(--muted); }
 .prose li { margin-bottom: .6em; padding-left: 4px; }
 .prose li::marker { color: var(--accent); }
 .prose figure { margin: 36px 0; }
 .prose figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.prose figure .game-chain { max-width: 480px; margin-inline: auto; }
 .prose figcaption { font: 11px/1.7 "Segoe UI", system-ui, sans-serif; color: var(--muted); margin-top: 12px; }
 .article-note { margin-top: 45px; border-top: 1px solid var(--line); padding-top: 24px; font: 12px/1.8 "Segoe UI", system-ui, sans-serif; color: var(--muted); }
 .standalone { margin: 42px 0 76px auto; }

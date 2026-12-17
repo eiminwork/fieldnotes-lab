@@ -50,14 +50,18 @@ export function footer() {
 }
 
 // Deliberately small Markdown subset for the two maintained, repository-owned articles.
-// Raw HTML is escaped; only the declared diagrams and ownership link are resolved.
+// Raw HTML is escaped; links resolve only to declared local sources or anchors.
 export function articleMarkdown(source) {
   const headings = [],
     used = new Set();
   const inline = (text) =>
     escape(text).replace(
-      /\[([^\]]+)\]\(\.\.\/\.\.\/LICENSE\)/g,
-      '<a href="https://github.com/eiminwork/fieldnotes-lab/blob/main/LICENSE">$1</a>',
+      /`([^`]+)`|\[([^\]]+)\]\((#[a-z0-9-]+|\.\.\/\.\.\/(?:LICENSE|README\.md|projects\/[a-z0-9-]+\/[a-z0-9-]+\/README\.md))\)/g,
+      (_, code, label, target) => {
+        if (code !== undefined) return `<code>${code}</code>`;
+        const href = target.startsWith("#") ? target : `https://github.com/eiminwork/fieldnotes-lab/blob/main/${target.slice(6)}`;
+        return `<a href="${href}">${label}</a>`;
+      },
     );
   const html = source
     .trim()
@@ -76,11 +80,13 @@ export function articleMarkdown(source) {
         return `<h${marks.length} id="${id}">${escape(text)}</h${marks.length}>${marks.length === 2 ? '<a class="chapter-return" href="#contents">Contents</a>' : ""}`;
       }
       const image =
-        /^!\[([^\]]+)\]\(\.\.\/\.\.\/site\/diagrams\/(relationships|propagation)\.svg\)$/.exec(
+        /^!\[([^\]]+)\]\(\.\.\/\.\.\/site\/diagrams\/(relationships|propagation|ecosystem)\.svg\)$/.exec(
           block,
         );
-      if (image)
-        return `<figure><img src="diagrams/${image[2]}.svg" alt="${escape(image[1])}" width="720" height="360" loading="lazy"><figcaption>Illustration, not an empirical finding. ${escape(image[1])} <a href="diagrams/${image[2]}.svg">Open full-size diagram</a></figcaption></figure>`;
+      if (image) {
+        const chain = image[2] === "ecosystem";
+        return `<figure><img src="diagrams/${image[2]}.svg" alt="${escape(image[1])}"${chain ? ' class="game-chain"' : ""} width="${chain ? 480 : 720}" height="${chain ? 480 : 360}" loading="lazy"><figcaption>Illustration, not an empirical finding. ${escape(image[1])} <a href="diagrams/${image[2]}.svg">Open full-size diagram</a></figcaption></figure>`;
+      }
       if (block.startsWith("- "))
         return `<ul>${block
           .split("\n")
@@ -111,21 +117,29 @@ export async function buildArticles(root, dest) {
     },
   ]) {
     const source = await readFile(path.join(root, article.source), "utf8");
-    // Title, subtitle and byline are already presented in the article header.
+    const philosophy = article.file === "philosophy.html";
+    const edition = philosophy ? /^Edition: (\d+\.\d+)$/m.exec(source)?.[1] : "1.0";
+    const prepared = philosophy ? /^Prepared: (\d{4}-\d{2}-\d{2})\./m.exec(source)?.[1] : null;
+    if (philosophy && (!edition || !prepared || Number.isNaN(Date.parse(prepared)))) throw Error("Philosophy edition and preparation date are required");
+    const preparedLabel = philosophy ? new Date(`${prepared}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
+    // Title, subtitle and byline are presented in the article header.
     const firstChapter = source.indexOf("\n## ");
     if (firstChapter < 0) throw Error(`Missing article chapters: ${article.source}`);
     const { html, headings } = articleMarkdown(source.slice(firstChapter + 1));
+    const byline = philosophy
+      ? `By Benjamin · Edition ${edition}<br>Prepared <time datetime="${prepared}">${preparedLabel}</time> · Local manuscript for review; not yet published.`
+      : 'By Benjamin · Edition 1.0<br>Publication date: <time datetime="2026-12-16">16 December 2026</time>';
     const body = `<section class="article-intro"><p class="eyebrow">${article.type}</p><h1>${article.title}</h1><p class="lede">${article.subtitle}</p>
-      <div class="article-toolbar"><p class="byline">By Benjamin / Edition 1.0<br><time datetime="2026-12-16">16 December 2026</time></p><nav class="article-actions" aria-label="Article actions"><a href="#article-body">Start reading</a><a href="${article.source}" download>Markdown source</a></nav></div>
-      <details class="editorial-disclosure"><summary>AI-assisted editorial refinement / A note on this text</summary><p>Developed from my own reflections and discussions, with AI-assisted organization and editorial refinement.</p>
-      ${article.file === "philosophy.html" ? '<p>A personal perspective, not peer-reviewed research. Working definitions are used as reasoning tools, not as a validated taxonomy or a claim of originality.</p>' : ""}</details></section>
-      <div class="reading-layout"><aside class="article-sidebar"><details class="contents" id="contents" open><summary>In this article</summary><ol tabindex="0" aria-label="Article chapters">${headings.map(({ text, id }) => `<li><a href="#${id}">${escape(text)}</a></li>`).join("")}</ol></details><p class="margin-note">Working notes.<br>Open to revision.</p></aside>
+      <div class="article-toolbar"><p class="byline">${byline}</p><nav class="article-actions" aria-label="Article actions"><a href="#article-body" class="start-reading">Start reading</a><a href="${article.source}" download>Markdown source</a></nav></div>
+      <details class="editorial-disclosure"><summary>AI-assisted editorial refinement / A note on this text</summary><p>${philosophy ? "Developed from my own reflections and discussions, with AI-assisted questioning, counterexamples, organization and editorial refinement." : "Developed from my own reflections and discussions, with AI-assisted organization and editorial refinement."}</p>
+      ${philosophy ? '<p>A personal perspective, not peer-reviewed research. Working definitions are used as reasoning tools, not as a validated taxonomy or a claim of originality.</p>' : ""}</details></section>
+      <div class="reading-layout${philosophy ? " philosophy-reading" : ""}"><aside class="article-sidebar"><details class="contents${philosophy ? " chapter-index" : ""}" id="contents" open><summary>In this article / ${headings.length} sections</summary><ol tabindex="0" aria-label="Article chapters">${headings.map(({ text, id }) => `<li><a href="#${id}">${escape(text)}</a></li>`).join("")}</ol></details><p class="margin-note">Working notes.<br>Open to revision.</p></aside>
       <article class="prose" id="article-body" tabindex="-1" aria-label="${article.title}">${html}
       ${article.file === "about.html" ? '<section class="article-note"><h2 id="editorial-history">Editorial history</h2><p>Edition 1.0, prepared 16 December 2026. Based on my supplied personal manuscript. Eligible original contributions follow the <a href="https://github.com/eiminwork/fieldnotes-lab/blob/main/LICENSE">ownership policy</a>; no exclusive ownership is asserted where rights are unestablished.</p></section>' : ""}
       <p class="article-note"><a href="#contents">Return to contents</a> · <a href="${article.file === "about.html" ? "philosophy.html" : "about.html"}">${article.file === "about.html" ? "Read the Philosophy of Connectivity" : "Meet the person behind the perspective"}</a></p></article></div>`;
     await writeFile(
       path.join(dest, article.file),
-      page(article.title, article.subtitle, body, article.file),
+      page(philosophy ? `${article.title} / Edition ${edition}` : article.title, philosophy ? `${article.subtitle} Edition ${edition}, local manuscript for review.` : article.subtitle, body, article.file),
     );
   }
 }
