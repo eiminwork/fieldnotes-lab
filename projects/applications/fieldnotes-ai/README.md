@@ -1,3 +1,5 @@
+<p><sub><a href="https://github.com/eiminwork/fieldnotes-lab">Fieldnotes Lab</a> / <a href="https://github.com/eiminwork/fieldnotes-lab/tree/main/projects/applications">Applications</a> / Project notes</sub></p>
+
 # Fieldnotes AI
 
 A personal, source-visible VS Code companion for Fieldnotes Lab. It manages the work around programming and supports independent algorithm practice. It does not autonomously implement projects or establish exam readiness.

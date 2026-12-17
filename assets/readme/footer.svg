@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="75" viewBox="0 0 1000 75"><rect width="1000" height="75" rx="14" fill="#101815"/><text x="30" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#a8e8bd">ALWAYS QUESTIONING. ALWAYS EXPLORING.</text><text x="30" y="55" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#a3b8ad">An evolving record of engineering, not a claim of expertise.</text><text x="870" y="43" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#a8e8bd">/ LAB</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="100" viewBox="0 0 1200 100" role="img" aria-labelledby="title desc">
+  <title id="title">I am still learning. There is a great deal left to explore.</title>
+  <desc id="desc">Fieldnotes is an ongoing personal record, not a claim of expertise.</desc>
+  <style>:root{--paper:#f5f2e9;--ink:#263d32;--muted:#656a5f;--line:#bdc3b4}@media(prefers-color-scheme:dark){:root{--paper:#263f34;--ink:#f5f2e9;--muted:#c7d0c0;--line:#607466}}</style>
+  <rect width="1200" height="100" fill="var(--paper)"/><path d="M32 15H1168" stroke="var(--line)"/>
+  <text x="32" y="54" font-family="Georgia,serif" font-size="25" font-style="italic" fill="var(--ink)">I am still learning. There is a great deal left to explore.</text>
+  <text x="32" y="79" font-family="monospace" font-size="10" letter-spacing="1" fill="var(--muted)">A PERSONAL LABORATORY / NOT A FINISHED PORTRAIT</text>
+  <text x="1168" y="59" text-anchor="end" font-family="Georgia,serif" font-size="25" fill="var(--ink)">Fieldnotes</text>
+</svg>

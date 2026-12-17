@@ -1,3 +1,7 @@
+<img src="../../../assets/readme/applications.svg" alt="Fieldnotes Lab / Applications: tools and working implementations" width="600">
+
+<p><sub><a href="../../../README.md">Fieldnotes Lab</a> / <a href="../">Applications</a> / Project notes</sub></p>
+
 # Oracle
 
 **Status: Archived.** Preserved as historical engineering work, not an active

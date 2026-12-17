@@ -1,55 +1,62 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="assets/readme/banner-light.svg">
-    <img alt="Fieldnotes Lab: Benjamin's personal laboratory" src="assets/readme/banner.svg" width="100%">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/banner.svg">
+  <img alt="Fieldnotes Lab: the freedom to create. Benjamin's personal laboratory for ideas, craft and life." src="assets/readme/banner-light.svg" width="1200">
+</picture>
 
-# The freedom to create.
+# Fieldnotes Lab
+
+**A personal laboratory, not a finished portrait.**
 
 I'm Benjamin, a 19-year-old second-year Applied Computer Science student at HOGENT
-in Belgium. Fieldnotes is my personal laboratory: a place to explore software,
-strengthen my independent programming abilities, investigate questions and record
-what I learn. I'm interested in abstraction and interconnected systems, but also
-in music, craftsmanship, collaboration and a peaceful, meaningful life.
+in Belgium. Fieldnotes is where I explore software, strengthen my independent
+programming abilities, investigate questions and record what I learn. I'm interested
+in abstraction and interconnected systems, but also in music, craftsmanship,
+collaboration and a peaceful, meaningful life.
 
-[Website](https://eiminwork.github.io/fieldnotes-lab/) ·
+[Visit the website](https://eiminwork.github.io/fieldnotes-lab/) ·
 [About me](https://eiminwork.github.io/fieldnotes-lab/about.html) ·
 [The Philosophy of Connectivity](https://eiminwork.github.io/fieldnotes-lab/philosophy.html) ·
 [Laboratory](https://eiminwork.github.io/fieldnotes-lab/laboratory.html) ·
 [Connect](https://eiminwork.github.io/fieldnotes-lab/connect.html)
 
-Personal-page edition 1.0, publication date 16 December 2026.
+## On The Workbench
 
-## The Work
+| Work | What it represents |
+| --- | --- |
+| [Python and CCSA](docs/curricula/python-and-ccsa.md) | A roadmap of 54 proposed learning projects. Only [Python Fundamentals](projects/programming-languages/python-fundamentals/) is activated, with original exercises and tests, no supplied solutions and no claimed mastery. |
+| [Fieldnotes AI 0.2.0](projects/applications/fieldnotes-ai/) | AI-assisted development of a contextual VS Code learning companion. Source and local build instructions, not a published VSIX or Marketplace release. Deterministic mock evidence is not live-provider verification. |
+| [Black-box Comparison](projects/research/black-box-comparison/) | An ongoing investigation into observable differences, not proof of universal equivalence. |
 
-- [Python and CCSA curriculum](docs/curricula/python-and-ccsa.md): 54 proposed learning projects; only [Python Fundamentals](projects/programming-languages/python-fundamentals/) is activated. Original exercises and tests, no supplied solutions or claimed mastery.
-- [Fieldnotes AI 0.2.0](projects/applications/fieldnotes-ai/): AI-assisted development of a contextual VS Code learning companion. Source and local build instructions; no published VSIX or Marketplace release. Deterministic mock evidence is not live-provider verification.
-- [Black-box Comparison](projects/research/black-box-comparison/): an ongoing investigation, not proof of universal equivalence.
-- Historical [Neaigon](projects/research/neaigon-cpp/), [Oracle](projects/applications/oracle/) and [Chronicles of the Weave](projects/game-development/chronicles-of-the-weave/) retain their archived status, recovery logs and limitations. Static inspection is not runtime verification.
+Historical [Neaigon](projects/research/neaigon-cpp/), [Oracle](projects/applications/oracle/)
+and [Chronicles of the Weave](projects/game-development/chronicles-of-the-weave/)
+retain their archived status, recovery logs and limitations. Static inspection is
+not runtime verification. NexusBloom remains independent and is not imported here.
 
-The catalogue recognizes `algorithms`, `programming-languages`, `research`,
-`experiments`, `applications` and `game-development`. Projects are independent and
-retain their own dependencies. Planned, In progress, Completed and Archived are
-distinct metadata states, not measures of personal mastery. NexusBloom remains
-independent and is not imported here.
+### Explore By Area
 
-## Personal Writing
+| Foundations | Exploration | Creation |
+| --- | --- | --- |
+| [Algorithms](projects/algorithms/) | [Research](projects/research/) | [Applications](projects/applications/) |
+| [Programming Languages](projects/programming-languages/) | [Experiments](projects/experiments/) | [Game Development](projects/game-development/) |
+
+Projects retain their own dependencies and documentation. **Planned**, **In progress**,
+**Completed** and **Archived** describe different metadata states, not measures of
+personal mastery. A category's presence does not imply it contains an active project.
+
+## The Person And The Perspective
 
 The maintained sources are [the personal introduction](docs/about.md) and
-[The Philosophy of Connectivity](docs/philosophy/connectivity.md). The latter is
-a substantial personal philosophy, not peer-reviewed research or a claim of
-scientific novelty. The build generates the articles, contents and navigation
-from these sources. Edit Markdown, not generated `dist/` HTML. Original diagrams
-live in `site/diagrams/`.
+[The Philosophy of Connectivity](docs/philosophy/connectivity.md). The latter is a
+substantial personal philosophy, not peer-reviewed research or a claim of scientific
+novelty. Personal-page edition 1.0 was published on 16 December 2026.
 
 Developed from my own reflections and discussions, with AI-assisted organization
 and editorial refinement. Project-specific AI assistance and evidence boundaries
 are documented alongside the work. AI use must not substitute for my understanding.
 
-## Development
+## Working Locally
 
-Use Node.js 22.13 or later. The static site needs no framework, backend or extra
+Use **Node.js 22.13 or later**. The static website has no framework, backend or extra
 runtime dependency. From the repository root:
 
 ```sh
@@ -58,10 +65,18 @@ npm run build
 npm start
 ```
 
-Preview at <http://localhost:4173/fieldnotes-lab/>. The root URL works too. All
-website navigation and assets are relative so GitHub Pages' project base path is
-preserved. The laboratory's source/detail links lead to project documentation on
-GitHub, as before.
+Preview at <http://localhost:4173/fieldnotes-lab/>; the root URL also works. To run
+a second preview, use `PORT=4180 npm start`. Navigation and assets are relative for
+GitHub Pages' project base path. Project-detail links lead to source on GitHub.
+
+Edit article Markdown, not generated `dist/` HTML. Website styles and illustrations
+live in `site/`; the original, self-contained README SVGs live in `assets/readme/`.
+The banners have explicit light/dark variants; category headers and the closing
+note adapt to the viewer's color scheme. No remote fonts, badges or image services
+are needed. Keep actual project status and ownership notices visible when editing.
+
+<details>
+<summary><strong>Adding projects, categories and contributions</strong></summary>
 
 ```sh
 npm run new -- category compilers "Compilers"
@@ -73,34 +88,34 @@ Categories live in `config/lab.json`; each project needs valid `project.json` an
 entries stay planned in the roadmap until intentionally activated. Run only scoped
 project tests; Python exercises deliberately fail until independently implemented.
 
-## Integration Boundaries
-
-See the [integration record](docs/integration-review.md) for preview routes,
-validation evidence, exclusions and topic pull requests.
-
 Project branches conventionally use `<category>/<project>`, with area branches
 where useful. Preserve meaningful history and user work. The personal edition was
-prepared on `integration/personal-laboratory`; its category, Python project,
-extension and portable editor configuration are published through separate topic
-PRs. Do not publish unfinished or unrelated work merely because a local branch exists.
+prepared on `integration/personal-laboratory`; category, Python, extension and
+portable editor work were published through separate topic PRs. See the
+[integration record](docs/integration-review.md) for evidence and exclusions.
 
-Refresh remote state, validate the intended changes and use the repository's
-review/CI process before integrating into `main`. Never force-push shared history
-or discard local user work. `.github/workflows/pages.yml` builds and deploys
-`main` through GitHub Pages; verify the workflow and public routes after merging.
+Refresh remote state, validate intended changes and follow the repository's
+review/CI process before integrating into `main`. Never force-push shared history,
+discard local work or publish unrelated material just because a branch exists.
+The [Pages workflow](.github/workflows/pages.yml) builds and deploys merged `main`;
+verify the workflow and public routes after publication.
 
-## Ownership And Contributions
+</details>
+
+## Ownership And Boundaries
 
 Original eligible contributions owned by Benjamin van Dijk are **All Rights
 Reserved**, subject to [the ownership policy](LICENSE). Public visibility is not a
 general reuse license. No exclusive ownership is asserted where authorship or
 rights are unestablished, or over established concepts and third-party work.
 
-Third-party licenses and notices remain in force. Fieldnotes AI's vendored
-authentication SDK has a separate noncommercial license; commercial rights and
-service access must not be inferred. Its build generates runtime dependency
-notices; no VSIX, dependencies or private state is committed. Course PDFs,
-instructor-owned materials, credentials and private session records stay out of
-public source. Technical discussions can use the existing
-[GitHub issue tracker](https://github.com/eiminwork/fieldnotes-lab/issues); changes
-remain subject to the laboratory's scope and ownership boundaries.
+Third-party licenses and notices remain in force. Fieldnotes AI's authentication
+SDK has a separate noncommercial license; commercial rights and service access
+must not be inferred. Its build generates runtime dependency notices. No VSIX,
+dependencies, credentials or private session records are committed. Course PDFs
+and instructor-owned materials remain private and with their rights holders.
+
+Technical discussions can use the existing [issue tracker](https://github.com/eiminwork/fieldnotes-lab/issues).
+Contributions remain subject to the laboratory's scope and ownership boundaries.
+
+<img src="assets/readme/footer.svg" alt="I am still learning. There is a great deal left to explore." width="1200">

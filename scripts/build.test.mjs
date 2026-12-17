@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalogue, validate, validateConfig, build, root } from "./build.mjs";
-import { readFile, mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { readFile, mkdtemp, mkdir, writeFile, rm, stat, readdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { articleMarkdown } from "./articles.mjs";
@@ -99,4 +99,26 @@ test("article renderer escapes HTML and rejects duplicate anchors", () => {
   assert.match(rendered.html, /&lt;script&gt;/);
   assert.doesNotMatch(rendered.html, /<script>/);
   assert.throws(() => articleMarkdown("## Same\n\n## Same"), /Duplicate/);
+});
+test("README local links and images resolve from their document directories", async () => {
+  const data = await catalogue();
+  const files = ["README.md", ...data.projects.map((project) => `${project.path}/README.md`)];
+  for (const file of files) {
+    const markdown = await readFile(path.join(root, file), "utf8");
+    for (const match of markdown.matchAll(/\]\(([^)]+)\)|\b(?:href|src|srcset)="([^"]+)"/g)) {
+      const target = match[1] || match[2];
+      if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
+      await assert.doesNotReject(stat(path.resolve(root, path.dirname(file), target.split("#")[0])), `${file}: ${target}`);
+    }
+  }
+});
+test("README illustrations are accessible self-contained SVGs", async () => {
+  for (const name of (await readdir(path.join(root, "assets/readme"))).filter((file) => file.endsWith(".svg"))) {
+    const svg = await readFile(path.join(root, "assets/readme", name), "utf8");
+    assert.match(svg, /role="img" aria-labelledby="title desc"/, name);
+    assert.match(svg, /<title id="title">[^<]+<\/title>/, name);
+    assert.match(svg, /<desc id="desc">[^<]+<\/desc>/, name);
+    assert.doesNotMatch(svg, /<script|<foreignObject|<image\b|\bon\w+\s*=|@import|(?:href|src)=["'](?!#)/i, name);
+    assert.doesNotMatch(svg, /INDEPENDENT\s+ENGINEERING\s+LAB/, name);
+  }
 });
