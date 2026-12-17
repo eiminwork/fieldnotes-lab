@@ -1,3 +1,7 @@
+<img src="../../../assets/readme/game-development.svg" alt="Fieldnotes Lab / Game Development: mechanics, worlds and their relationships" width="600">
+
+<p><sub><a href="../../../README.md">Fieldnotes Lab</a> / <a href="../">Game Development</a> / Project notes</sub></p>
+
 # Chronicles of the Weave
 
 **Status: Archived.** Historical engineering work preserved for possible future

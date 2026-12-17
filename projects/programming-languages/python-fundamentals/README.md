@@ -1,3 +1,7 @@
+<img src="../../../assets/readme/programming-languages.svg" alt="Fieldnotes Lab / Programming Languages: foundations, one language at a time" width="600">
+
+<p><sub><a href="../../../README.md">Fieldnotes Lab</a> / <a href="../">Programming Languages</a> / Project notes</sub></p>
+
 # Python Fundamentals
 
 ## Learning Objective

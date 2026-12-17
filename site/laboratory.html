@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#101716">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f5f2e9">
     <meta name="description"
           content="Benjamin's software projects, learning exercises, research and historical experiments, with their actual status and limitations.">
     <title>Laboratory / Fieldnotes Lab</title>
@@ -15,13 +15,13 @@
 <body>
     <div class="shell"><!-- navigation -->
         <main id="content" tabindex="-1">
-            <section class="hero compact">
-                <p class="eyebrow">THE LABORATORY / WORK IN CONTEXT</p>
-                <h1>Building.<br>Questioning.<br><em>Learning.</em></h1>
-                <p>Projects, independent exercises and investigations. Some are small, some ambitious, some unfinished
+            <section class="catalogue-intro">
+                <p class="eyebrow">Building. Questioning. Learning.</p>
+                <h1>The laboratory.</h1>
+                <div class="catalogue-context"><p>Projects, independent exercises and investigations. Some are small, some ambitious, some unfinished
                     and some archived. Their status is part of the record, not something to hide.</p>
                 <p><a id="repo" hidden>Repository</a></p>
-                <div id="stats" class="stats"></div>
+                <div id="stats" class="stats" aria-label="Catalogue overview"></div></div>
             </section>
             <section class="catalog" aria-labelledby="catalogue-title">
                 <div class="sectionhead">
@@ -29,7 +29,7 @@
                           aria-live="polite"></span>
                 </div>
                 <div class="filters"><label>Search<input id="search" type="search"
-                               placeholder="Search projects, topics, languages"></label><label>Category<select
+                               placeholder="Find a project"></label><label>Category<select
                                 id="category">
                             <option value="">All categories</option>
                         </select></label><label>Status<select id="status">
@@ -51,8 +51,7 @@
                 </noscript>
             </section>
         </main>
-        <footer>FIELDNOTES / LAB <span>Evidence over claims. Progress over perfection.</span><a
-               href="connect.html">Connect with Benjamin</a></footer>
+        <!-- footer -->
     </div>
 </body>
 

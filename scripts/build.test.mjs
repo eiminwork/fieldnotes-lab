@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { catalogue, validate, validateConfig, build, root } from "./build.mjs";
-import { readFile, mkdtemp, mkdir, writeFile, rm, stat } from "node:fs/promises";
+import { readFile, mkdtemp, mkdir, writeFile, rm, stat, readdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { articleMarkdown } from "./articles.mjs";
@@ -68,6 +68,9 @@ test("static build emits catalogue and no execution demos", async () => {
     assert.match(html, /aria-label="Main navigation"/);
     assert.match(html, /id="content"/);
     assert.doesNotMatch(html, /<!-- navigation -->/);
+    assert.doesNotMatch(html, /<!-- footer -->/);
+    assert.match(html, /class="site-footer"/);
+    assert.match(html, /content="#f5f2e9"/);
     assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
     assert.doesNotMatch(html, /href="journal\.html"/);
   }
@@ -75,8 +78,11 @@ test("static build emits catalogue and no execution demos", async () => {
     const html = await readFile(path.join(root, `dist/${file}.html`), "utf8");
     const markdown = await readFile(path.join(root, source), "utf8");
     assert.equal(await readFile(path.join(root, "dist", source), "utf8"), markdown);
-    const rendered = articleMarkdown(file === "philosophy" ? markdown.slice(markdown.indexOf("\n## ") + 1) : markdown);
-    assert.ok(html.includes(rendered.html), "Complete manuscript chapters must appear in generated article");
+    const rendered = articleMarkdown(markdown.slice(markdown.indexOf("\n## ") + 1));
+    assert.ok(html.includes(rendered.html), "All manuscript chapters must appear in generated article");
+    assert.match(html, /id="article-body"/);
+    assert.match(html, /class="editorial-disclosure"/);
+    assert.match(html, /Developed from my own reflections and discussions/);
     for (const heading of rendered.headings) {
       assert.ok(html.includes(`href="#${heading.id}"`));
       assert.ok(html.includes(`id="${heading.id}"`));
@@ -88,13 +94,15 @@ test("static build emits catalogue and no execution demos", async () => {
   const source = await readFile(path.join(root, "docs/philosophy/connectivity.md"), "utf8");
   const edition = /^Edition: (\d+\.\d+)$/m.exec(source)[1];
   assert.ok(philosophy.includes(`Edition ${edition}`));
-  assert.ok(home.includes(`EDITION ${edition}`));
-  assert.match(philosophy, /Local manuscript for review; not yet published/);
-  assert.doesNotMatch(philosophy, /Edition 1\.0|Revision history|Publication date:/);
+  assert.ok(home.toLowerCase().includes(`edition ${edition}`));
+  const published = /^Published: (\d{4}-\d{2}-\d{2})\./m.exec(source)[1];
+  assert.ok(philosophy.includes(`Published <time datetime="${published}">`));
+  assert.doesNotMatch(philosophy, /Edition 1\.0|Revision history|local manuscript for review|not yet published/i);
+  assert.doesNotMatch(home, /LOCAL REVIEW/i);
   assert.match(about, /Edition 1\.0/);
   assert.match(about, /Publication date: <time datetime="2026-12-16">/);
   assert.match(philosophy, /id="article-body" tabindex="-1"/);
-  assert.match(philosophy, /<details open class="chapter-index">/);
+  assert.match(philosophy, /<details class="contents chapter-index" id="contents" open>/);
   assert.match(philosophy, /<code>setEnabled\(boolean\)<\/code>/);
 });
 test("article renderer groups spaced and indented Markdown list items", () => {
@@ -107,6 +115,28 @@ test("article renderer escapes HTML and rejects duplicate anchors", () => {
   assert.match(rendered.html, /&lt;script&gt;/);
   assert.doesNotMatch(rendered.html, /<script>/);
   assert.throws(() => articleMarkdown("## Same\n\n## Same"), /Duplicate/);
+});
+test("README local links and images resolve from their document directories", async () => {
+  const data = await catalogue();
+  const files = ["README.md", ...data.projects.map((project) => `${project.path}/README.md`)];
+  for (const file of files) {
+    const markdown = await readFile(path.join(root, file), "utf8");
+    for (const match of markdown.matchAll(/\]\(([^)]+)\)|\b(?:href|src|srcset)="([^"]+)"/g)) {
+      const target = match[1] || match[2];
+      if (/^(?:[a-z][a-z0-9+.-]*:|#)/i.test(target)) continue;
+      await assert.doesNotReject(stat(path.resolve(root, path.dirname(file), target.split("#")[0])), `${file}: ${target}`);
+    }
+  }
+});
+test("README illustrations are accessible self-contained SVGs", async () => {
+  for (const name of (await readdir(path.join(root, "assets/readme"))).filter((file) => file.endsWith(".svg"))) {
+    const svg = await readFile(path.join(root, "assets/readme", name), "utf8");
+    assert.match(svg, /role="img" aria-labelledby="title desc"/, name);
+    assert.match(svg, /<title id="title">[^<]+<\/title>/, name);
+    assert.match(svg, /<desc id="desc">[^<]+<\/desc>/, name);
+    assert.doesNotMatch(svg, /<script|<foreignObject|<image\b|\bon\w+\s*=|@import|(?:href|src)=["'](?!#)/i, name);
+    assert.doesNotMatch(svg, /INDEPENDENT\s+ENGINEERING\s+LAB/, name);
+  }
 });
 test("manuscript links and diagrams resolve within the repository", async () => {
   const source = await readFile(path.join(root, "docs/philosophy/connectivity.md"), "utf8");

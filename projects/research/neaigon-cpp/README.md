@@ -1,3 +1,7 @@
+<img src="../../../assets/readme/research.svg" alt="Fieldnotes Lab / Research: questions and investigations" width="600">
+
+<p><sub><a href="../../../README.md">Fieldnotes Lab</a> / <a href="../">Research</a> / Project notes</sub></p>
+
 # Neaigon C++
 
 **Status: Archived.** Preserved historical engineering work, not an active

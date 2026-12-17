@@ -1,3 +1,7 @@
+<img src="../../../assets/readme/research.svg" alt="Fieldnotes Lab / Research: questions and investigations" width="600">
+
+<p><sub><a href="../../../README.md">Fieldnotes Lab</a> / <a href="../">Research</a> / Project notes</sub></p>
+
 # Black-box comparison · Research 001
 
 **Status: planned — implementation is the research exercise.**

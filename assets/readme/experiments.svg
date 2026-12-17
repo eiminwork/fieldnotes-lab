@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="470" height="128" viewBox="0 0 470 128"><rect width="470" height="128" rx="14" fill="#101815"/><path d="M18 18V110" stroke="#a8e8bd" stroke-width="3"/><text x="36" y="31" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#a8e8bd">FIELDNOTES / 03</text><text x="36" y="68" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#f0f7f2">Experiments</text><text x="36" y="96" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#a3b8ad">Ideas &amp; exploration</text><g transform="translate(410 65)" stroke="#a8e8bd" fill="none" opacity=".7"><circle r="29"/><path d="M-20 0H20M0 -20V20"/><circle r="9"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120" viewBox="0 0 600 120" role="img" aria-labelledby="title desc">
+  <title id="title">Fieldnotes Lab / Experiments</title><desc id="desc">Prototypes and unfamiliar ideas. An original study of intersecting alternatives.</desc>
+  <style>:root{--paper:#f5f2e9;--ink:#263d32;--muted:#656a5f;--accent:#98472f;--line:#bdc3b4}@media(prefers-color-scheme:dark){:root{--paper:#263f34;--ink:#f5f2e9;--muted:#c7d0c0;--accent:#e2ab8f;--line:#607466}}</style>
+  <rect width="600" height="120" fill="var(--paper)"/><path d="M24 104H576" stroke="var(--line)"/>
+  <text x="24" y="28" font-family="monospace" font-size="10" letter-spacing="1" fill="var(--muted)">FIELDNOTES / LABORATORY</text>
+  <text x="24" y="64" font-family="Georgia,serif" font-size="30" fill="var(--ink)">Experiments</text>
+  <text x="24" y="87" font-family="system-ui,sans-serif" font-size="12" fill="var(--muted)">Prototypes and unfamiliar ideas</text>
+  <g transform="translate(516 56)" stroke="var(--ink)" fill="none"><rect x="-28" y="-28" width="56" height="56"/><rect x="-23" y="-23" width="46" height="46" transform="rotate(35)" stroke="var(--accent)"/><path d="M-36 0H36M0-36V36" stroke-dasharray="2 4" opacity=".5"/></g>
+</svg>

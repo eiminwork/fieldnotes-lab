@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="title desc">
   <title id="title">Indirect influence through existing game mechanics</title>
   <desc id="desc">Temperature influences vegetation growth, which influences food availability, which influences animal populations. Only the three established adjacent relationships are drawn. No direct temperature-to-population mechanism is added.</desc>
-  <rect width="480" height="480" rx="12" fill="#17211f"/>
-  <g font-family="system-ui,sans-serif" fill="#edf4ef">
-    <text x="24" y="36" font-size="16" fill="#a8e8bd">HYPOTHETICAL GAME MECHANICS</text>
-    <g fill="none" stroke="#a3b0ae"><rect x="24" y="60" width="432" height="56" rx="4"/><rect x="24" y="138" width="432" height="56" rx="4"/><rect x="24" y="216" width="432" height="56" rx="4"/><rect x="24" y="294" width="432" height="56" rx="4"/></g>
+  <rect width="480" height="480" fill="#eeece1"/>
+  <g font-family="system-ui,sans-serif" fill="#263d32">
+    <text x="24" y="36" font-size="16" fill="#98472f">HYPOTHETICAL GAME MECHANICS</text>
+    <g fill="none" stroke="#656a5f"><rect x="24" y="60" width="432" height="56" rx="4"/><rect x="24" y="138" width="432" height="56" rx="4"/><rect x="24" y="216" width="432" height="56" rx="4"/><rect x="24" y="294" width="432" height="56" rx="4"/></g>
     <g font-size="25"><text x="44" y="96">Temperature</text><text x="44" y="174">Vegetation growth</text><text x="44" y="252">Food availability</text><text x="44" y="330">Animal populations</text></g>
-    <g fill="none" stroke="#a8e8bd" stroke-width="2"><path d="M240 117V136m-6-7 6 7 6-7"/><path d="M240 195V214m-6-7 6 7 6-7"/><path d="M240 273V292m-6-7 6 7 6-7"/></g>
-    <text x="24" y="399" font-size="19" fill="#a8e8bd">Three existing adjacent relationships.</text>
+    <g fill="none" stroke="#98472f" stroke-width="2"><path d="M240 117V136m-6-7 6 7 6-7"/><path d="M240 195V214m-6-7 6 7 6-7"/><path d="M240 273V292m-6-7 6 7 6-7"/></g>
+    <text x="24" y="399" font-size="19" fill="#98472f">Three existing adjacent relationships.</text>
     <text x="24" y="431" font-size="16">No direct temperature-to-population</text><text x="24" y="455" font-size="16">mechanism is added.</text>
   </g>
 </svg>

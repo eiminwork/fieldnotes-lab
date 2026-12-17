@@ -76,7 +76,7 @@ export async function catalogue(base = root, env = process.env) {
   };
 }
 export async function build() {
-  const { buildArticles, navigation } = await import("./articles.mjs");
+  const { buildArticles, navigation, footer } = await import("./articles.mjs");
   const data = await catalogue();
   const dest = path.join(root, "dist");
   await rm(dest, { recursive: true, force: true });
@@ -89,7 +89,7 @@ export async function build() {
     const html = await readFile(filename, "utf8");
     await writeFile(
       filename,
-      html.replace("<!-- navigation -->", navigation(file)),
+      html.replace("<!-- navigation -->", navigation(file)).replace("<!-- footer -->", footer()),
     );
   }
   await buildArticles(root, dest);
