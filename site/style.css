@@ -340,6 +340,21 @@ header nav a[aria-current=page] { color: var(--accent); text-decoration: underli
 .prose figcaption { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 12px; }
 .standalone { margin: 42px auto 72px; }
 .article-note { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.prose code { font: .85em ui-monospace, monospace; background: var(--panel); padding: .12em .3em; overflow-wrap: anywhere; }
+.prose figure .game-chain { max-width: 480px; margin-inline: auto; }
+.start-reading { display: inline-block; padding-block: 8px; }
+.philosophy-reading .contents { position: sticky; top: 24px; }
+.chapter-index summary { cursor: pointer; font-size: 16px; padding: 8px 0 16px; }
+.chapter-index ol { max-height: calc(100svh - 120px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 12px; }
+.chapter-index a { padding-block: 6px; }
+.chapter-index summary:focus-visible, .chapter-index ol:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 900px) {
+    .philosophy-reading .contents { position: static; }
+    .chapter-index ol { columns: 1; max-height: 16rem; }
+}
+@media (pointer: coarse) {
+    .chapter-index a, .chapter-index summary { min-height: 44px; }
+}
 @media (max-width: 900px) {
     .reading-layout { grid-template-columns: 1fr; gap: 32px; }
     .contents { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 24px; }
@@ -361,7 +376,7 @@ header nav a[aria-current=page] { color: var(--accent); text-decoration: underli
 }
 @media print {
     :root { color-scheme: light; --bg: white; --text: #15241b; --muted: #35473d; --accent: #215335; --line: #bbb; }
-    header, footer, .skip, .chapter-return { display: none; }
+    header, footer, .skip, .chapter-return, .philosophy-reading .contents { display: none; }
     .shell { max-width: none; padding: 0; }
     .reading-layout { display: block; }
     .prose { max-width: none; }
