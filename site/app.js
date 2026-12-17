@@ -17,7 +17,7 @@ try {
   for (const [label, value] of [
     ["Projects", projects.length],
     ["Categories", categories.length],
-    ["Completed", projects.filter((p) => p.status === "Completed").length],
+    ["Archived", projects.filter((p) => p.status === "Archived").length],
   ]) {
     const n = el("div", undefined, "stat");
     n.append(el("strong", String(value)), el("span", label));

@@ -68,6 +68,9 @@ test("static build emits catalogue and no execution demos", async () => {
     assert.match(html, /aria-label="Main navigation"/);
     assert.match(html, /id="content"/);
     assert.doesNotMatch(html, /<!-- navigation -->/);
+    assert.doesNotMatch(html, /<!-- footer -->/);
+    assert.match(html, /class="site-footer"/);
+    assert.match(html, /content="#f5f2e9"/);
     assert.doesNotMatch(html, /(?:href|src)="\/(?!\/)/);
     assert.doesNotMatch(html, /href="journal\.html"/);
   }
@@ -75,8 +78,11 @@ test("static build emits catalogue and no execution demos", async () => {
     const html = await readFile(path.join(root, `dist/${file}.html`), "utf8");
     const markdown = await readFile(path.join(root, source), "utf8");
     assert.equal(await readFile(path.join(root, "dist", source), "utf8"), markdown);
-    const rendered = articleMarkdown(markdown);
-    assert.ok(html.includes(rendered.html), "Complete manuscript must appear in generated article");
+    const rendered = articleMarkdown(markdown.slice(markdown.indexOf("\n## ") + 1));
+    assert.ok(html.includes(rendered.html), "All manuscript chapters must appear in generated article");
+    assert.match(html, /id="article-body"/);
+    assert.match(html, /class="editorial-disclosure"/);
+    assert.match(html, /Developed from my own reflections and discussions/);
     for (const heading of rendered.headings) {
       assert.ok(html.includes(`href="#${heading.id}"`));
       assert.ok(html.includes(`id="${heading.id}"`));
