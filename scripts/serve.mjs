@@ -37,4 +37,4 @@ http
       res.end("Not found");
     }
   })
-  .listen(4173, "127.0.0.1", () => console.log("http://localhost:4173/fieldnotes-lab/"));
+  .listen(Number(process.env.PORT || 4173), "127.0.0.1", () => console.log(`http://localhost:${process.env.PORT || 4173}/fieldnotes-lab/`));
