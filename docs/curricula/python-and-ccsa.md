@@ -7,60 +7,23 @@ Python programming and Classic Computer Science Algorithms (CCSA) examinations.
 This roadmap contains **54 proposed projects: 7 supplemental Python projects and
 47 course-derived CCSA projects**. Only Python Fundamentals is activated, with
 status **In progress**; all other entries are **Planned**. None is mastered.
-Slugs are proposed globally unique project identifiers, not directories to create now.
+All seven Python subjects now have browsable lesson/exercise materials; the six
+after Fundamentals remain Planned, not activated or mastered. The 47 CCSA subjects
+remain roadmap entries without new project directories.
+
+For teaching-first explanations, start with the [Python learning path](python.md)
+and keep the [Python cheatsheet](python-cheatsheet.md) open while learning.
 
 - Supplemental reference: [official Python tutorial](https://docs.python.org/3/tutorial/). Consult selectively, then implement without copying examples as solutions.
 - Course reference supplied by the student: Stijn Lievens, **Classic Computer Science Algorithms**, HOGENT, course notes edition **10 September 2026**. Chapter names below follow the supplied roadmap.
 - The private PDF was not available in this checkout during preparation. Chapter-level references are used intentionally; section numbers, exact pseudocode and algorithm-specific hypotheses must be checked against the private notes before activation. Do not invent them.
 - Separate official GitHub programming exercises, supplied tests, submission interfaces and exact examination requirements have not been provided. Adapt independent projects to them only when received. These public exercises/tests are not substitutes for those materials.
 
-## Activation And Dependencies
+## Study Order
 
-Python projects belong to `programming-languages`, language `Python`; CCSA
-projects belong to `algorithms`, normally implemented in Python. Appendix A is
-primarily theoretical and does not require algorithm implementations. Future
-language metadata should reflect files actually used, not force a Python stub.
-
-The category was prepared on `chore/programming-languages-category`, commit
-`5ea8316`, and is included before this curriculum in the local integration branch.
-The first project branch is `programming-languages/python-fundamentals`.
-Local integration is prepared for review; publication still requires approval.
-
-When intentionally beginning a future subject, check prerequisites and the
-private course reference, agree contracts (including empty input), and use the
-existing `npm run new -- project <category> <id> "Title"` scaffolder on an approved
-base. Use expected branch `<category>/<id>`. Preserve the existing `project.json`
-schema: `id`, `title`, `summary`, `status`, `languages`, `tags`. Do not add curriculum
-tracking fields to that schema. Plan entries remain here until activated.
-
-Use README, project.json, src/, tests/, exercises/, research/LOG.md and notes/
-where useful, with applicable root ownership notices. Keep source empty or
-interface-only until the student implements it. Each activated README must state
-objective, prerequisites, course references, concepts, original independent
-exercises and mastery criteria. Use only necessary infrastructure and no solutions.
-
-## Study And Examination Method
-
-Every project follows four separate activities:
-
-1. **Understand:** explain definitions in your own words, read pseudocode, identify assumptions and invariants, and manually trace normal and boundary cases.
-2. **Implement:** translate or modify pseudocode and write Python independently. Mentor may offer progressive conceptual hints, never automatic completed solutions. Record assistance honestly.
-3. **Verify:** run scoped tests, investigate failures, justify behavior and invariants, and derive time and relevant auxiliary/total space complexity. Passing tests alone is not mastery.
-4. **Recall:** solve an unfamiliar variation without AI, documentation or the previous implementation. Record what you can genuinely reproduce; retry gaps later without silently marking them mastered.
-
-Every table row below states a practical exercise, a theoretical/examination
-exercise and project-specific evidence to seek during independent recall.
-Those criteria supplement, not replace, the four activities. Manual simulation,
-pseudocode modification, invariant arguments and theoretical properties remain
-required even when the code is correct. Explain time/space bounds with their
-assumptions, distinguish worst/average/best cases where relevant, and practice
-unfamiliar inputs rather than memorizing one implementation.
-
-Prioritize Python 1-3, begin CCSA Chapter 1, and study Python 4-6 just before the
-linked/reference/recursive/testing topics that need them. Basic test execution
-can start now without completing the testing project. Python Advanced is deferred
-until after examinations except for individual concepts demonstrably needed sooner.
-The ordering is a dependency guide, not an invented official exam schedule.
+Start with Python 1-3, then CCSA Chapter 1. Study OOP before linked structures
+and recursion before recursive algorithms. Defer Advanced until after exams.
+For CCSA, practise pseudocode tracing, invariants and complexity alongside coding.
 
 ## Supplemental Python Objectives
 
@@ -70,12 +33,12 @@ All prerequisites refer to project slugs; prior mathematical basics are assumed.
 | # | Project / topics | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
 | 1 | [python-fundamentals](../../projects/programming-languages/python-fundamentals/README.md): variables, dynamic typing, integers/floats, booleans, strings, operators, comparisons, conditionals, for/while, range, I/O, expressions and conversions | Prior basic programming experience; approved category | Eight original CLI exercises, no solutions | Predict types/output, trace loops and termination; independently solve a new combined task |
-| 2 | `python-collections`: lists, indexing/slicing, tuples, dictionaries, sets, mutability, references, aliasing, shallow/deep copying, comprehensions | python-fundamentals | Process and copy small collections | Draw alias diagrams and predict mutation effects; independently choose and justify a collection |
-| 3 | `python-functions`: parameters, returns, scope, defaults, hints, modules/imports, mutable arguments, basic standard library | python-collections | Decompose a small program into functions/modules | Trace scope and mutable-default behavior; reproduce a clean interface without reference |
-| 4 | `python-object-oriented-programming`: classes, instances, self, constructors, attributes/methods, references, None, composition, inheritance, equality/hashing | python-functions | Model small collaborating objects | Draw object references; explain equality/hash consistency and None; independently model a variation |
-| 5 | `python-recursion`: recursive calls, base cases, termination, call stack, tracing, mathematical functions, collection processing | python-functions | Original mathematical and collection recursion tasks | Trace stack frames, justify progress to a base case and stack space; reproduce a fresh recursion |
-| 6 | `python-testing-and-debugging`: assertions, unittest (or supplied course framework later), tracebacks, breakpoints, edge cases, test design, expected behavior | python-functions | Test and debug a small self-written program | Explain why tests miss bugs and distinguish expected/actual behavior; diagnose an unfamiliar failure |
-| 7 | `python-advanced`: iterators, generators, decorators, context managers, special methods, advanced typing, packaging, profiling, concurrency, async | python-object-oriented-programming; python-testing-and-debugging; post-exam unless needed | Small isolated experiments rather than a framework | Explain execution/lifetime and concurrency assumptions; independently demonstrate one concept at a time |
+| 2 | [python-collections](../../projects/programming-languages/python-collections/README.md): lists, indexing/slicing, tuples, dictionaries, sets, mutability, references, aliasing, shallow/deep copying, comprehensions | python-fundamentals | Process and copy small collections | Draw alias diagrams and predict mutation effects; independently choose and justify a collection |
+| 3 | [python-functions](../../projects/programming-languages/python-functions/README.md): parameters, returns, scope, defaults, hints, modules/imports, mutable arguments, basic standard library | python-collections | Decompose a small program into functions/modules | Trace scope and mutable-default behavior; reproduce a clean interface without reference |
+| 4 | [python-object-oriented-programming](../../projects/programming-languages/python-object-oriented-programming/README.md): classes, instances, self, constructors, attributes/methods, references, None, composition, inheritance, equality/hashing | python-functions | Model small collaborating objects | Draw object references; explain equality/hash consistency and None; independently model a variation |
+| 5 | [python-recursion](../../projects/programming-languages/python-recursion/README.md): recursive calls, base cases, termination, call stack, tracing, mathematical functions, collection processing | python-functions | Original mathematical and collection recursion tasks | Trace stack frames, justify progress to a base case and stack space; reproduce a fresh recursion |
+| 6 | [python-testing-and-debugging](../../projects/programming-languages/python-testing-and-debugging/README.md): assertions, unittest (or supplied course framework later), tracebacks, breakpoints, edge cases, test design, expected behavior | python-functions | Test and debug a small self-written program | Explain why tests miss bugs and distinguish expected/actual behavior; diagnose an unfamiliar failure |
+| 7 | [python-advanced](../../projects/programming-languages/python-advanced/README.md): iterators, generators, decorators, context managers, special methods, advanced typing, packaging, profiling, concurrency, async | python-object-oriented-programming; python-testing-and-debugging; post-exam unless needed | Small isolated experiments rather than a framework | Explain execution/lifetime and concurrency assumptions; independently demonstrate one concept at a time |
 
 ## CCSA Course-Derived Objectives
 
@@ -206,15 +169,4 @@ guarantee's hypotheses (branching, depth, costs, cycle handling and heuristic).
 | --- | --- | --- | --- | --- |
 | 54 | `computational-complexity-theory` | algorithm-complexity; travelling-salesman | Classify small decision-problem examples and draw reduction arguments; implementations optional | Explain polynomial time, P, NP, polynomial reductions and direction, completeness, NP-completeness, halting undecidability and unresolved P versus NP; distinguish NP-hard from NP-complete and undecidable from merely expensive |
 
-## Ownership And Private Materials
-
-The root [ownership policy](../../LICENSE) applies to eligible original
-contributions. AI assisted this roadmap and starter scaffolding; no exclusive
-ownership is asserted where generated authorship/rights are unestablished.
-The course notes belong to their respective copyright holders. Keep the full PDF,
-extensive copied text, proprietary solutions and instructor-supplied tests out of
-the public repository. Private course files should live outside this checkout,
-not merely in an accidentally untracked project folder. Use original explanations
-and chapter/verified section references. Verify permission before publishing any
-official practical material. Never upload private course files as model context
-without an appropriate separate decision and permission.
+Keep private course notes and instructor-supplied tests outside the public repository.

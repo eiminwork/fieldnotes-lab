@@ -1,0 +1,8 @@
+{
+  "id": "python-recursion",
+  "title": "Python Recursion",
+  "summary": "Learn recursive tracing, base cases, termination and stack costs before independently writing recursive functions.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "recursion"]
+}

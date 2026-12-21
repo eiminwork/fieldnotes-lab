@@ -1,0 +1,8 @@
+{
+  "id": "python-advanced",
+  "title": "Python Advanced",
+  "summary": "Deferred post-exam lessons and independent experiments in advanced Python execution, interfaces and tooling.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "advanced", "deferred"]
+}

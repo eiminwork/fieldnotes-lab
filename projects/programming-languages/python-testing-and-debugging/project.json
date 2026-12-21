@@ -1,0 +1,8 @@
+{
+  "id": "python-testing-and-debugging",
+  "title": "Python Testing and Debugging",
+  "summary": "Learn unittest, behavioral contracts, edge cases, traceback reading and systematic debugging without supplied solutions.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "testing", "debugging"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "python-functions",
+  "title": "Python Functions",
+  "summary": "Learn functions, scope, argument behavior and modules with lessons and original unsolved exercises.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "functions"]
+}

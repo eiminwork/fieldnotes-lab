@@ -1,0 +1,8 @@
+{
+  "id": "python-collections",
+  "title": "Python Collections",
+  "summary": "Learn Python collections, mutation, references and copying through explained examples and independent exercises.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "collections"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "python-object-oriented-programming",
+  "title": "Python Object-Oriented Programming",
+  "summary": "Study Python objects, composition, inheritance and equality with explicit reference models and independent exercises.",
+  "status": "Planned",
+  "languages": ["Python"],
+  "tags": ["learning", "python", "objects"]
+}
