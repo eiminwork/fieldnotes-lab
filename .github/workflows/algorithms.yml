@@ -1,0 +1,69 @@
+name: Algorithms
+
+on:
+  push:
+    branches: [main, area/algorithms, 'algorithms/**']
+    paths:
+      - 'projects/algorithms/**'
+      - 'scripts/test_algorithms*.py'
+      - 'docs/curricula/python-and-ccsa.md'
+      - 'config/lab.json'
+      - '.github/workflows/algorithms.yml'
+  pull_request:
+    branches: [main, area/algorithms]
+    paths:
+      - 'projects/algorithms/**'
+      - 'scripts/test_algorithms*.py'
+      - 'docs/curricula/python-and-ccsa.md'
+      - 'config/lab.json'
+      - '.github/workflows/algorithms.yml'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Optional exact project ID; explicitly tests it even if unfinished'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: algorithms-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-test:
+    name: Python ${{ matrix.python }} - scaffolds and started implementations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.14']
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Validate catalogue only
+        run: node --test scripts/build.test.mjs
+      - name: Test scoped runner with synthetic fixtures
+        run: python -B -m unittest discover -s scripts -p 'test_algorithms_test.py' -v
+      - name: Validate all worksheets, interfaces and test collection
+        run: python -B scripts/test_algorithms.py --check
+      - name: Test started work; report untouched stubs separately
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          if [ -n "$PROJECT" ]; then
+            python -B scripts/test_algorithms.py --project "$PROJECT"
+          else
+            python -B scripts/test_algorithms.py
+          fi
