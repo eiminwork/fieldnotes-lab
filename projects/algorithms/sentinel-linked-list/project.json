@@ -1,0 +1,14 @@
+{
+  "id": "sentinel-linked-list",
+  "title": "Sentinel Linked List",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-2"
+  ]
+}

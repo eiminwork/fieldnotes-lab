@@ -7,7 +7,7 @@ Python programming and Classic Computer Science Algorithms (CCSA) examinations.
 This roadmap contains **54 proposed projects: 7 supplemental Python projects and
 47 course-derived CCSA projects**. Only Python Fundamentals is activated, with
 status **In progress**; all other entries are **Planned**. None is mastered.
-Slugs are proposed globally unique project identifiers, not directories to create now.
+All 47 CCSA project directories are prepared on area/algorithms. Their analysis sections and implementations are intentionally unfinished.
 
 - Supplemental reference: [official Python tutorial](https://docs.python.org/3/tutorial/). Consult selectively, then implement without copying examples as solutions.
 - Course reference supplied by the student: Stijn Lievens, **Classic Computer Science Algorithms**, HOGENT, course notes edition **10 September 2026**. Chapter names below follow the supplied roadmap.
@@ -97,13 +97,13 @@ return values, ordering and duplicates; do not silently substitute contracts.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 8 | `linear-search` | python-functions; python-collections | Iterative and recursive first-index search after empty-input agreement | Trace duplicates/absence; state invariant, termination and linear worst-case bound; reproduce a variation |
-| 9 | `binary-search` | linear-search; python-recursion | Search sorted data, preserving first-match behavior | Trace interval bounds with duplicates; modify pseudocode without losing first-match property; derive logarithmic bound |
-| 10 | `selection-sort` | linear-search | Sort small sequences with agreed mutation contract | Trace each selection; justify sorted-prefix invariant and quadratic comparisons |
-| 11 | `insertion-sort` | selection-sort | Insert elements into an ordered prefix | Trace shifts and duplicates; justify invariant, stability and best/worst time under the chosen variant |
-| 12 | `merge-sort` | insertion-sort; python-recursion | Recursive split and merge, with explicit buffer contract | Trace recursion/merge; derive time from levels, auxiliary memory and stability conditions |
-| 13 | `bubble-sort` | insertion-sort | Adjacent-swap sorting with specified stopping rule | Trace passes; compare optimized/unoptimized behavior and prove ordered-suffix property |
-| 14 | `algorithm-complexity` | linear-search; binary-search; selection-sort; merge-sort | Count operations in self-written loop/recursion examples | Order growth rates, evaluate arithmetic/geometric sums, derive bounds and distinguish input size from value |
+| 8 | [linear-search](../../projects/algorithms/linear-search/README.md) | python-functions; python-collections | Iterative and recursive first-index search after empty-input agreement | Trace duplicates/absence; state invariant, termination and linear worst-case bound; reproduce a variation |
+| 9 | [binary-search](../../projects/algorithms/binary-search/README.md) | linear-search; python-recursion | Search sorted data, preserving first-match behavior | Trace interval bounds with duplicates; modify pseudocode without losing first-match property; derive logarithmic bound |
+| 10 | [selection-sort](../../projects/algorithms/selection-sort/README.md) | linear-search | Sort small sequences with agreed mutation contract | Trace each selection; justify sorted-prefix invariant and quadratic comparisons |
+| 11 | [insertion-sort](../../projects/algorithms/insertion-sort/README.md) | selection-sort | Insert elements into an ordered prefix | Trace shifts and duplicates; justify invariant, stability and best/worst time under the chosen variant |
+| 12 | [merge-sort](../../projects/algorithms/merge-sort/README.md) | insertion-sort; python-recursion | Recursive split and merge, with explicit buffer contract | Trace recursion/merge; derive time from levels, auxiliary memory and stability conditions |
+| 13 | [bubble-sort](../../projects/algorithms/bubble-sort/README.md) | insertion-sort | Adjacent-swap sorting with specified stopping rule | Trace passes; compare optimized/unoptimized behavior and prove ordered-suffix property |
+| 14 | [algorithm-complexity](../../projects/algorithms/algorithm-complexity/README.md) | linear-search; binary-search; selection-sort; merge-sort | Count operations in self-written loop/recursion examples | Order growth rates, evaluate arithmetic/geometric sums, derive bounds and distinguish input size from value |
 
 ### Chapter 2 - Gelinkte lijsten
 
@@ -114,14 +114,14 @@ contracts and ownership of node references when each project starts.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 15 | `singly-linked-list` | python-object-oriented-programming; algorithm-complexity | Nodes, head anchor, search, insert and remove | Draw pointer changes and unreachable nodes; justify costs with/without a predecessor/tail |
-| 16 | `sentinel-linked-list` | singly-linked-list | Sentinel/anchor variant and empty-list operations | Explain which boundary cases the sentinel removes and which remain; trace invariant preservation |
-| 17 | `doubly-linked-list` | sentinel-linked-list | Bidirectional links, insertion and removal | Trace both directions after each update; explain extra memory and operation trade-offs |
-| 18 | `stack` | singly-linked-list | LIFO push/pop/peek | Trace empty/nonempty states, specify underflow and derive costs; reproduce a stack application |
-| 19 | `queue` | singly-linked-list | FIFO enqueue/dequeue with appropriate anchors | Trace last-element removal and head/tail invariants; explain constant-time requirements |
-| 20 | `balanced-parentheses` | stack | Validate agreed bracket alphabet and nesting | Trace stack for malformed prefixes; explain why counts alone are insufficient |
-| 21 | `postfix-evaluation` | stack; python-functions | Evaluate a specified token/operator domain | Trace operand order and malformed input contracts; independently evaluate an unfamiliar expression |
-| 22 | `infix-to-postfix` | postfix-evaluation; balanced-parentheses | Convert expressions with explicit precedence/associativity | Trace operator stack and parentheses; modify for an agreed operator without changing associativity silently |
+| 15 | [singly-linked-list](../../projects/algorithms/singly-linked-list/README.md) | python-object-oriented-programming; algorithm-complexity | Nodes, head anchor, search, insert and remove | Draw pointer changes and unreachable nodes; justify costs with/without a predecessor/tail |
+| 16 | [sentinel-linked-list](../../projects/algorithms/sentinel-linked-list/README.md) | singly-linked-list | Sentinel/anchor variant and empty-list operations | Explain which boundary cases the sentinel removes and which remain; trace invariant preservation |
+| 17 | [doubly-linked-list](../../projects/algorithms/doubly-linked-list/README.md) | sentinel-linked-list | Bidirectional links, insertion and removal | Trace both directions after each update; explain extra memory and operation trade-offs |
+| 18 | [stack](../../projects/algorithms/stack/README.md) | singly-linked-list | LIFO push/pop/peek | Trace empty/nonempty states, specify underflow and derive costs; reproduce a stack application |
+| 19 | [queue](../../projects/algorithms/queue/README.md) | singly-linked-list | FIFO enqueue/dequeue with appropriate anchors | Trace last-element removal and head/tail invariants; explain constant-time requirements |
+| 20 | [balanced-parentheses](../../projects/algorithms/balanced-parentheses/README.md) | stack | Validate agreed bracket alphabet and nesting | Trace stack for malformed prefixes; explain why counts alone are insufficient |
+| 21 | [postfix-evaluation](../../projects/algorithms/postfix-evaluation/README.md) | stack; python-functions | Evaluate a specified token/operator domain | Trace operand order and malformed input contracts; independently evaluate an unfamiliar expression |
+| 22 | [infix-to-postfix](../../projects/algorithms/infix-to-postfix/README.md) | postfix-evaluation; balanced-parentheses | Convert expressions with explicit precedence/associativity | Trace operator stack and parentheses; modify for an agreed operator without changing associativity silently |
 
 ### Chapter 3 - Hashtabellen
 
@@ -133,10 +133,10 @@ from table-index hash functions, and state assumptions behind average costs.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 23 | `hash-functions` | python-object-oriented-programming; algorithm-complexity | Explore original key-to-code and code-to-index examples | Explain collisions, equality/hash consistency, distribution and table-size effects |
-| 24 | `hash-table-linear-probing` | hash-functions | Insertion, search and deletion under linear probing | Trace clusters, wrap-around and deletion markers; justify termination/full-table behavior and performance assumptions |
-| 25 | `hash-table-chaining` | hash-functions; singly-linked-list | Bucket-chain insertion, search and deletion | Trace collisions and removals; compare load factor, memory and worst/expected costs with probing |
-| 26 | `associative-array-applications` | hash-table-linear-probing; hash-table-chaining | Original counting/indexing application | Choose a representation, justify costs, and explain why expected constant time is not a worst-case guarantee |
+| 23 | [hash-functions](../../projects/algorithms/hash-functions/README.md) | python-object-oriented-programming; algorithm-complexity | Explore original key-to-code and code-to-index examples | Explain collisions, equality/hash consistency, distribution and table-size effects |
+| 24 | [hash-table-linear-probing](../../projects/algorithms/hash-table-linear-probing/README.md) | hash-functions | Insertion, search and deletion under linear probing | Trace clusters, wrap-around and deletion markers; justify termination/full-table behavior and performance assumptions |
+| 25 | [hash-table-chaining](../../projects/algorithms/hash-table-chaining/README.md) | hash-functions; singly-linked-list | Bucket-chain insertion, search and deletion | Trace collisions and removals; compare load factor, memory and worst/expected costs with probing |
+| 26 | [associative-array-applications](../../projects/algorithms/associative-array-applications/README.md) | hash-table-linear-probing; hash-table-chaining | Original counting/indexing application | Choose a representation, justify costs, and explain why expected constant time is not a worst-case guarantee |
 
 ### Chapter 4 - Bomen
 
@@ -147,13 +147,13 @@ queues. Agree duplicate-key policies and empty-tree behavior before coding.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 27 | `rooted-tree` | python-object-oriented-programming; python-recursion | Construct a small rooted structure | Identify root, parent, child, sibling, leaf, depth, height and subtree using course conventions |
-| 28 | `tree-representations` | rooted-tree; singly-linked-list | Represent one tree both required ways | Draw conversions; count references including empty references; compare memory and navigation |
-| 29 | `tree-traversal` | tree-representations; stack; queue | Preorder/postorder traversal | Manually produce orders and trace recursion; justify visit-once time and stack depth |
-| 30 | `recursive-tree-operations` | tree-traversal | Compute original size/height/leaf calculations | Derive base cases and recurrences; explain empty-tree height convention and reproduce a new calculation |
-| 31 | `binary-tree` | recursive-tree-operations | Left/right representation and inorder | Apply binary-tree properties; distinguish shape from ordering and trace all three traversal orders |
-| 32 | `binary-search-tree` | binary-tree; binary-search | Search, insertion, deletion with chosen duplicates policy | Trace leaf/one-child/two-child deletion; justify BST invariant and height-dependent costs |
-| 33 | `binary-heap` | binary-tree; algorithm-complexity | Array-backed binary min-heap and priority queue | Trace sift operations, complete shape and order; distinguish heap from BST and derive operation costs |
+| 27 | [rooted-tree](../../projects/algorithms/rooted-tree/README.md) | python-object-oriented-programming; python-recursion | Construct a small rooted structure | Identify root, parent, child, sibling, leaf, depth, height and subtree using course conventions |
+| 28 | [tree-representations](../../projects/algorithms/tree-representations/README.md) | rooted-tree; singly-linked-list | Represent one tree both required ways | Draw conversions; count references including empty references; compare memory and navigation |
+| 29 | [tree-traversal](../../projects/algorithms/tree-traversal/README.md) | tree-representations; stack; queue | Preorder/postorder traversal | Manually produce orders and trace recursion; justify visit-once time and stack depth |
+| 30 | [recursive-tree-operations](../../projects/algorithms/recursive-tree-operations/README.md) | tree-traversal | Compute original size/height/leaf calculations | Derive base cases and recurrences; explain empty-tree height convention and reproduce a new calculation |
+| 31 | [binary-tree](../../projects/algorithms/binary-tree/README.md) | recursive-tree-operations | Left/right representation and inorder | Apply binary-tree properties; distinguish shape from ordering and trace all three traversal orders |
+| 32 | [binary-search-tree](../../projects/algorithms/binary-search-tree/README.md) | binary-tree; binary-search | Search, insertion, deletion with chosen duplicates policy | Trace leaf/one-child/two-child deletion; justify BST invariant and height-dependent costs |
+| 33 | [binary-heap](../../projects/algorithms/binary-heap/README.md) | binary-tree; algorithm-complexity | Array-backed binary min-heap and priority queue | Trace sift operations, complete shape and order; distinguish heap from BST and derive operation costs |
 
 ### Chapter 5 - Graafalgoritmes
 
@@ -165,16 +165,16 @@ Specify tie-breaking only where an exercise demands deterministic output.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 34 | `graph-representations` | python-collections; algorithm-complexity | Represent directed/undirected weighted examples as matrices/lists | Explain vertices, edges, degree, paths, cycles and connectivity; compare storage and operation costs |
-| 35 | `generic-graph-search` | graph-representations; stack; queue | Parameterize frontier handling and visited state | Trace discovery/expansion, disconnected components and cycles; state invariant and termination assumptions |
-| 36 | `breadth-first-search` | generic-graph-search | FIFO graph traversal | Trace layers, predecessor information and unreachable nodes; justify O(V+E) with lists |
-| 37 | `depth-first-search` | generic-graph-search; python-recursion | Recursive/stack graph traversal | Trace active/finished states and cycles; compare time/space and order with BFS |
-| 38 | `topological-sort` | depth-first-search | Order an agreed directed acyclic graph representation | Trace dependencies; detect why cycles prevent an order; explain non-uniqueness and verify an order |
-| 39 | `unweighted-shortest-path` | breadth-first-search | Recover a minimum-edge path or agreed unreachable result | Explain BFS distance/predecessor invariant; distinguish path reconstruction from traversal |
-| 40 | `dijkstra` | unweighted-shortest-path; binary-heap | Weighted shortest paths with nonnegative weights | Trace relaxation and settled nodes; justify preconditions and representation-dependent cost |
-| 41 | `prim` | graph-representations; binary-heap | MST growth from a start vertex | Trace crossing edges; justify cut property and distinguish MST weight from shortest-path distance |
-| 42 | `kruskal` | graph-representations; merge-sort | MST from ordered edges with component tracking | Trace cycle rejection/component changes; derive cost for the chosen component structure and compare with Prim |
-| 43 | `travelling-salesman` | prim; tree-traversal; algorithm-complexity | Small exact examples and the course's triangle-inequality approximation after checking its private pseudocode | Distinguish tours from MSTs; explain triangle inequality, approximation guarantee and its hypotheses using the verified course algorithm |
+| 34 | [graph-representations](../../projects/algorithms/graph-representations/README.md) | python-collections; algorithm-complexity | Represent directed/undirected weighted examples as matrices/lists | Explain vertices, edges, degree, paths, cycles and connectivity; compare storage and operation costs |
+| 35 | [generic-graph-search](../../projects/algorithms/generic-graph-search/README.md) | graph-representations; stack; queue | Parameterize frontier handling and visited state | Trace discovery/expansion, disconnected components and cycles; state invariant and termination assumptions |
+| 36 | [breadth-first-search](../../projects/algorithms/breadth-first-search/README.md) | generic-graph-search | FIFO graph traversal | Trace layers, predecessor information and unreachable nodes; justify O(V+E) with lists |
+| 37 | [depth-first-search](../../projects/algorithms/depth-first-search/README.md) | generic-graph-search; python-recursion | Recursive/stack graph traversal | Trace active/finished states and cycles; compare time/space and order with BFS |
+| 38 | [topological-sort](../../projects/algorithms/topological-sort/README.md) | depth-first-search | Order an agreed directed acyclic graph representation | Trace dependencies; detect why cycles prevent an order; explain non-uniqueness and verify an order |
+| 39 | [unweighted-shortest-path](../../projects/algorithms/unweighted-shortest-path/README.md) | breadth-first-search | Recover a minimum-edge path or agreed unreachable result | Explain BFS distance/predecessor invariant; distinguish path reconstruction from traversal |
+| 40 | [dijkstra](../../projects/algorithms/dijkstra/README.md) | unweighted-shortest-path; binary-heap | Weighted shortest paths with nonnegative weights | Trace relaxation and settled nodes; justify preconditions and representation-dependent cost |
+| 41 | [prim](../../projects/algorithms/prim/README.md) | graph-representations; binary-heap | MST growth from a start vertex | Trace crossing edges; justify cut property and distinguish MST weight from shortest-path distance |
+| 42 | [kruskal](../../projects/algorithms/kruskal/README.md) | graph-representations; merge-sort | MST from ordered edges with component tracking | Trace cycle rejection/component changes; derive cost for the chosen component structure and compare with Prim |
+| 43 | [travelling-salesman](../../projects/algorithms/travelling-salesman/README.md) | prim; tree-traversal; algorithm-complexity | Small exact examples and the course's triangle-inequality approximation after checking its private pseudocode | Distinguish tours from MSTs; explain triangle inequality, approximation guarantee and its hypotheses using the verified course algorithm |
 
 The approximation implementation and bound must match the notes when available;
 do not silently substitute a different TSP heuristic or claim an unverified ratio.
@@ -189,22 +189,22 @@ guarantee's hypotheses (branching, depth, costs, cycle handling and heuristic).
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 44 | `state-space-search` | graph-representations; python-functions | Model an original small puzzle with actions, transitions, start, goals and costs | Separate state from search node/path; specify legal transitions and identify modelling mistakes |
-| 45 | `tree-based-search` | state-space-search; breadth-first-search; depth-first-search | BFS/DFS search nodes without global repeated-state pruning | Trace duplicate states and cycles; compare completeness/optimality and time/space using explicit assumptions |
-| 46 | `graph-based-search` | tree-based-search; hash-table-chaining | Add repeated-state tracking with an explicit replacement policy | Explain frontier/explored interactions and when pruning can lose a better path; contrast with tree search |
-| 47 | `depth-limited-search` | tree-based-search; python-recursion | Depth cutoff with distinct failure/cutoff results | Trace limit zero and goals at the boundary; state termination/completeness limits and stack space |
-| 48 | `iterative-deepening-search` | depth-limited-search | Repeated depth-limited searches | Count repeated work with geometric sums; justify conditional completeness/optimality and memory trade-off |
-| 49 | `uniform-cost-search` | graph-based-search; binary-heap; dijkstra | Expand by cumulative path cost | Trace goal-test timing and cheaper rediscoveries; state positive-cost/completeness assumptions and optimality conditions |
-| 50 | `greedy-best-first-search` | graph-based-search; binary-heap; state-space-search | Expand by heuristic estimate alone | Give an original misleading-heuristic example; explain why low h alone does not ensure optimality/completeness |
-| 51 | `a-star-search` | uniform-cost-search; greedy-best-first-search | Expand by g+h with explicit repeated-state/reopening rules | Trace priorities; distinguish admissibility from consistency and tree/graph optimality conditions; analyze space |
-| 52 | `heuristic-design` | a-star-search | Derive heuristics from relaxed problems and compare them | Prove lower bounds/consistency where valid; compare dominance and safe combination rules without overclaiming |
-| 53 | `pattern-databases` | heuristic-design; breadth-first-search; uniform-cost-search | Build a small abstract-state distance lookup only after defining the abstraction | Explain offline time/memory, admissibility and conditions for combining patterns; distinguish max from unjustified sums |
+| 44 | [state-space-search](../../projects/algorithms/state-space-search/README.md) | graph-representations; python-functions | Model an original small puzzle with actions, transitions, start, goals and costs | Separate state from search node/path; specify legal transitions and identify modelling mistakes |
+| 45 | [tree-based-search](../../projects/algorithms/tree-based-search/README.md) | state-space-search; breadth-first-search; depth-first-search | BFS/DFS search nodes without global repeated-state pruning | Trace duplicate states and cycles; compare completeness/optimality and time/space using explicit assumptions |
+| 46 | [graph-based-search](../../projects/algorithms/graph-based-search/README.md) | tree-based-search; hash-table-chaining | Add repeated-state tracking with an explicit replacement policy | Explain frontier/explored interactions and when pruning can lose a better path; contrast with tree search |
+| 47 | [depth-limited-search](../../projects/algorithms/depth-limited-search/README.md) | tree-based-search; python-recursion | Depth cutoff with distinct failure/cutoff results | Trace limit zero and goals at the boundary; state termination/completeness limits and stack space |
+| 48 | [iterative-deepening-search](../../projects/algorithms/iterative-deepening-search/README.md) | depth-limited-search | Repeated depth-limited searches | Count repeated work with geometric sums; justify conditional completeness/optimality and memory trade-off |
+| 49 | [uniform-cost-search](../../projects/algorithms/uniform-cost-search/README.md) | graph-based-search; binary-heap; dijkstra | Expand by cumulative path cost | Trace goal-test timing and cheaper rediscoveries; state positive-cost/completeness assumptions and optimality conditions |
+| 50 | [greedy-best-first-search](../../projects/algorithms/greedy-best-first-search/README.md) | graph-based-search; binary-heap; state-space-search | Expand by heuristic estimate alone | Give an original misleading-heuristic example; explain why low h alone does not ensure optimality/completeness |
+| 51 | [a-star-search](../../projects/algorithms/a-star-search/README.md) | uniform-cost-search; greedy-best-first-search | Expand by g+h with explicit repeated-state/reopening rules | Trace priorities; distinguish admissibility from consistency and tree/graph optimality conditions; analyze space |
+| 52 | [heuristic-design](../../projects/algorithms/heuristic-design/README.md) | a-star-search | Derive heuristics from relaxed problems and compare them | Prove lower bounds/consistency where valid; compare dominance and safe combination rules without overclaiming |
+| 53 | [pattern-databases](../../projects/algorithms/pattern-databases/README.md) | heuristic-design; breadth-first-search; uniform-cost-search | Build a small abstract-state distance lookup only after defining the abstraction | Explain offline time/memory, admissibility and conditions for combining patterns; distinguish max from unjustified sums |
 
 ### Appendix A - Complexiteitstheorie
 
 | # | Project | Prerequisites | Practical activity | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 54 | `computational-complexity-theory` | algorithm-complexity; travelling-salesman | Classify small decision-problem examples and draw reduction arguments; implementations optional | Explain polynomial time, P, NP, polynomial reductions and direction, completeness, NP-completeness, halting undecidability and unresolved P versus NP; distinguish NP-hard from NP-complete and undecidable from merely expensive |
+| 54 | [computational-complexity-theory](../../projects/algorithms/computational-complexity-theory/README.md) | algorithm-complexity; travelling-salesman | Classify small decision-problem examples and draw reduction arguments; implementations optional | Explain polynomial time, P, NP, polynomial reductions and direction, completeness, NP-completeness, halting undecidability and unresolved P versus NP; distinguish NP-hard from NP-complete and undecidable from merely expensive |
 
 ## Ownership And Private Materials
 

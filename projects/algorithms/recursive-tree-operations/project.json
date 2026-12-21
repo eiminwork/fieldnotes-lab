@@ -1,0 +1,14 @@
+{
+  "id": "recursive-tree-operations",
+  "title": "Recursive Tree Operations",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-4"
+  ]
+}

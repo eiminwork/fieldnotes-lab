@@ -1,0 +1,14 @@
+{
+  "id": "generic-graph-search",
+  "title": "Generic Graph Search",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-5"
+  ]
+}

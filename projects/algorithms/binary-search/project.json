@@ -1,0 +1,14 @@
+{
+  "id": "binary-search",
+  "title": "Binary Search",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-1"
+  ]
+}

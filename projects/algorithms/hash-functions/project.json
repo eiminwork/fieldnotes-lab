@@ -1,0 +1,14 @@
+{
+  "id": "hash-functions",
+  "title": "Hash Functions",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-3"
+  ]
+}

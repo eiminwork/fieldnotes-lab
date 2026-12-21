@@ -1,0 +1,14 @@
+{
+  "id": "hash-table-chaining",
+  "title": "Hash Table Chaining",
+  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "status": "Planned",
+  "languages": [
+    "Python"
+  ],
+  "tags": [
+    "learning",
+    "ccsa",
+    "chapter-3"
+  ]
+}
