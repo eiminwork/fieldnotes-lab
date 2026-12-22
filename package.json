@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node --test scripts/build.test.mjs",
+    "test": "node --test scripts/build.test.mjs scripts/algorithm-pages.test.mjs scripts/algorithm-visuals.test.mjs",
     "new": "node scripts/new.mjs"
   },
   "engines": {

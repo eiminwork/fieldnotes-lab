@@ -19,9 +19,9 @@ export const headingID = (text) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-export function navigation(current) {
+export function navigation(current, prefix = "") {
   return `<a class="skip" href="#content">Skip to content</a>
-    <header class="site-header"><a class="brand" href="./" aria-label="Fieldnotes Lab home"><span class="brand-mark" aria-hidden="true">f.</span><span class="brand-name">Fieldnotes<small>Lab</small></span></a>
+    <header class="site-header"><a class="brand" href="${prefix || './'}" aria-label="Fieldnotes Lab home"><span class="brand-mark" aria-hidden="true">f.</span><span class="brand-name">Fieldnotes<small>Lab</small></span></a>
     <nav aria-label="Main navigation">${[
       ["index.html", "Home"],
       ["about.html", "About"],
@@ -31,22 +31,22 @@ export function navigation(current) {
     ]
       .map(
         ([href, label]) =>
-          `<a href="${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`,
+          `<a href="${prefix}${href}"${href === current ? ' aria-current="page"' : ""}>${label}</a>`,
       )
       .join("")}</nav></header>`;
 }
 
-export function page(title, description, body, current) {
+export function page(title, description, body, current, prefix = "") {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="${escape(description)}"><meta name="theme-color" content="#f5f2e9">
-<title>${escape(title)} / Fieldnotes Lab</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="shell">${navigation(current)}<main id="content" tabindex="-1">${body}</main>
-${footer()}</div></body></html>`;
+<title>${escape(title)} / Fieldnotes Lab</title><link rel="stylesheet" href="${prefix}style.css"></head>
+<body><div class="shell">${navigation(current, prefix)}<main id="content" tabindex="-1">${body}</main>
+${footer(prefix)}</div></body></html>`;
 }
 
-export function footer() {
-  return `<footer class="site-footer"><div class="footer-brand">Fieldnotes</div><span>A personal laboratory by Benjamin.<br>Curiosity, craft and a life worth living.</span><nav aria-label="Footer navigation"><a href="https://github.com/eiminwork/fieldnotes-lab">GitHub</a><a href="connect.html">Connect</a><a href="#content">Back to top</a></nav></footer>`;
+export function footer(prefix = "") {
+  return `<footer class="site-footer"><div class="footer-brand">Fieldnotes</div><span>A personal laboratory by Benjamin.<br>Curiosity, craft and a life worth living.</span><nav aria-label="Footer navigation"><a href="https://github.com/eiminwork/fieldnotes-lab">GitHub</a><a href="${prefix}connect.html">Connect</a><a href="#content">Back to top</a></nav></footer>`;
 }
 
 // Deliberately small Markdown subset for the two maintained, repository-owned articles.

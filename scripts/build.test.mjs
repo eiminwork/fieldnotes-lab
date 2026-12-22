@@ -5,6 +5,7 @@ import { readFile, mkdtemp, mkdir, writeFile, rm, stat, readdir } from "node:fs/
 import os from "node:os";
 import path from "node:path";
 import { articleMarkdown } from "./articles.mjs";
+import { algorithmMarkdown, resolveProjectLink } from "./algorithm-pages.mjs";
 test("catalogue resolves exact GitHub directory", async () => {
   const c = await catalogue(root, {
     GITHUB_REPOSITORY: "owner/lab",
@@ -104,6 +105,23 @@ test("static build emits catalogue and no execution demos", async () => {
   assert.match(philosophy, /id="article-body" tabindex="-1"/);
   assert.match(philosophy, /<details class="contents chapter-index" id="contents" open>/);
   assert.match(philosophy, /<code>setEnabled\(boolean\)<\/code>/);
+  const laboratory = await readFile(path.join(root, "dist/laboratory.html"), "utf8");
+  await assert.rejects(readFile(path.join(root, "dist/algorithms.html")), { code: "ENOENT" });
+  const byReadme = new Map(data.projects.filter(p => p.category === "algorithms").map(p => [`${p.path}/README.md`, p]));
+  for (const project of data.projects.filter(p => p.category === "algorithms")) {
+    assert.equal(project.page, `algorithms/${project.id}.html`);
+    assert.ok(laboratory.includes(`href="${project.page}"`));
+    const html = await readFile(path.join(root, "dist", project.page), "utf8");
+    const readme = await readFile(path.join(root, project.path, "README.md"), "utf8");
+    const rendered = algorithmMarkdown(readme, target => resolveProjectLink(target, project, data, byReadme));
+    const text = value => value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    for (const section of rendered.sections) {
+      assert.ok(html.includes(`id="${section.id}"`));
+      assert.ok(text(html).includes(text(section.html)), `${project.id}: section content retained: ${section.text}`);
+    }
+    assert.match(html, /href="\.\.\/style.css"/);
+    assert.match(html, /aria-label="Algorithm actions"/);
+  }
 });
 test("article renderer groups spaced and indented Markdown list items", () => {
   const { html } = articleMarkdown("## Questions\n\n - First question?\n\n - Second question?\n\nClosing reflection.");

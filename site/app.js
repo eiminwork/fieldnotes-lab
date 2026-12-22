@@ -28,6 +28,8 @@ try {
     opt.value = c.id;
     $("category").append(opt);
   }
+  const requestedCategory = new URLSearchParams(location.search).get("category");
+  if (categories.some(c => c.id === requestedCategory)) $("category").value = requestedCategory;
   const buttons = [];
   for (const c of [{ id: "", label: "All projects" }, ...categories]) {
     const b = el(
@@ -76,17 +78,29 @@ try {
         el("span", labels.get(p.category)),
         el("span", p.status, "status"),
       );
-      a.append(m, el("h3", p.title), el("p", p.summary));
+      const heading = el("h3");
+      if (p.page) {
+        const link = el("a", p.title);
+        link.href = p.page;
+        heading.append(link);
+      } else heading.textContent = p.title;
+      a.append(m, heading, el("p", p.summary));
       if (p.question) a.append(el("p", p.question, "question"));
       const tags = el("div", undefined, "tags");
       for (const t of [...p.languages, ...p.tags]) tags.append(el("span", t));
       a.append(tags);
       const links = el("div", undefined, "links");
-      if (p.url) {
+      if (p.page) {
+        const notes = el("a", "View");
+        notes.href = p.page;
+        notes.setAttribute("aria-label", `View ${p.title} on Fieldnotes`);
+        links.append(notes);
+      }
+      if (p.url && !p.page) {
         const source = el("a", "View on GitHub ↗");
         source.href = p.url;
         links.append(source);
-      } else
+      } else if (!p.page)
         links.append(
           el(
             "span",

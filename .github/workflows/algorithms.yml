@@ -6,7 +6,12 @@ on:
     paths:
       - 'projects/algorithms/**'
       - 'scripts/test_algorithms*.py'
-      - 'docs/curricula/python-and-ccsa.md'
+      - 'scripts/build*.mjs'
+      - 'scripts/articles.mjs'
+      - 'scripts/algorithm*.mjs'
+      - 'site/**'
+      - 'package.json'
+      - 'docs/curricula/python-and-algorithms.md'
       - 'config/lab.json'
       - '.github/workflows/algorithms.yml'
   pull_request:
@@ -14,7 +19,12 @@ on:
     paths:
       - 'projects/algorithms/**'
       - 'scripts/test_algorithms*.py'
-      - 'docs/curricula/python-and-ccsa.md'
+      - 'scripts/build*.mjs'
+      - 'scripts/articles.mjs'
+      - 'scripts/algorithm*.mjs'
+      - 'site/**'
+      - 'package.json'
+      - 'docs/curricula/python-and-algorithms.md'
       - 'config/lab.json'
       - '.github/workflows/algorithms.yml'
   workflow_dispatch:
@@ -52,8 +62,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22'
-      - name: Validate catalogue only
-        run: node --test scripts/build.test.mjs
+      - name: Validate website and catalogue
+        run: npm test
       - name: Test scoped runner with synthetic fixtures
         run: python -B -m unittest discover -s scripts -p 'test_algorithms_test.py' -v
       - name: Validate all worksheets, interfaces and test collection

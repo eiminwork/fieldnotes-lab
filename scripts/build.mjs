@@ -60,6 +60,7 @@ export async function catalogue(base = root, env = process.env) {
         ...p,
         category: category.id,
         path: rel,
+        ...(category.id === "algorithms" ? { page: `algorithms/${p.id}.html` } : {}),
         url: repository
           ? `https://github.com/${repository}/tree/${encodeURIComponent(branch)}/${rel}`
           : null,
@@ -77,6 +78,7 @@ export async function catalogue(base = root, env = process.env) {
 }
 export async function build() {
   const { buildArticles, navigation, footer } = await import("./articles.mjs");
+  const { buildAlgorithmPages } = await import("./algorithm-pages.mjs");
   const data = await catalogue();
   const dest = path.join(root, "dist");
   await rm(dest, { recursive: true, force: true });
@@ -93,6 +95,9 @@ export async function build() {
     );
   }
   await buildArticles(root, dest);
+  const algorithmLinks = await buildAlgorithmPages(root, dest, data);
+  const laboratory = path.join(dest, "laboratory.html");
+  await writeFile(laboratory, (await readFile(laboratory, "utf8")).replace("<!-- algorithm-links -->", algorithmLinks));
   for (const source of ["docs/about.md", "docs/philosophy/connectivity.md"]) {
     const target = path.join(dest, source);
     await cp(path.join(root, source), target, { recursive: true });
