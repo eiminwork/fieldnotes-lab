@@ -8,7 +8,7 @@
 
 Write and explain small Python programs independently using variables, expressions,
 conversions, comparisons, decisions, loops and console input/output. This is
-supplemental Python preparation, not an official HOGENT exercise submission.
+independent Python practice.
 Status is **In progress**, not evidence of mastery. No solutions are supplied.
 
 ## Prerequisites
@@ -21,9 +21,8 @@ The curriculum and starter were published through PR #10; no exercise mastery is
 
 ## References And Concepts
 
-- [Complete curriculum](../../../docs/curricula/python-and-ccsa.md).
+- [Complete curriculum](../../../docs/curricula/python-and-algorithms.md).
 - [Python tutorial](https://docs.python.org/3/tutorial/), sections 3 (informal introduction), 4.1-4.3 (control flow and `range`) and 7.1 (output formatting). Use the built-in `input`, `int` and `float` documentation when needed.
-- CCSA, Stijn Lievens, HOGENT, edition 10 September 2026: preparatory Python skills for Chapter 1, not a claim that these are course-prescribed exercises. Official practical repositories/interfaces are not yet available.
 - Variables bind names to objects; dynamic typing, integers, floats, booleans, strings, arithmetic operators, comparisons and conversions.
 - `if`/`elif`/`else`, indentation, `for`, `while`, `range`, counting and accumulation.
 

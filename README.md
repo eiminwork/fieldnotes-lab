@@ -7,7 +7,7 @@
 
 **A personal laboratory, not a finished portrait.**
 
-I'm Benjamin, a 19-year-old second-year Applied Computer Science student at HOGENT
+I'm Benjamin, a 19-year-old second-year Applied Computer Science student
 in Belgium. Fieldnotes is where I explore software, strengthen my independent
 programming abilities, investigate questions and record what I learn. I'm interested
 in abstraction and interconnected systems, but also in music, craftsmanship,
@@ -23,7 +23,7 @@ collaboration and a peaceful, meaningful life.
 
 | Work | What it represents |
 | --- | --- |
-| [Python and CCSA](docs/curricula/python-and-ccsa.md) | A roadmap of 54 proposed learning projects. Only [Python Fundamentals](projects/programming-languages/python-fundamentals/) is activated, with original exercises and tests, no supplied solutions and no claimed mastery. |
+| [Python and Algorithms](docs/curricula/python-and-algorithms.md) | A roadmap of 54 proposed learning projects. Only [Python Fundamentals](projects/programming-languages/python-fundamentals/) is activated, with original exercises and tests, no supplied solutions and no claimed mastery. |
 | [Fieldnotes AI 0.2.0](projects/applications/fieldnotes-ai/) | AI-assisted development of a contextual VS Code learning companion. Source and local build instructions, not a published VSIX or Marketplace release. Deterministic mock evidence is not live-provider verification. |
 | [Black-box Comparison](projects/research/black-box-comparison/) | An ongoing investigation into observable differences, not proof of universal equivalence. |
 
@@ -92,8 +92,7 @@ project tests; Python exercises deliberately fail until independently implemente
 Project branches conventionally use `<category>/<project>`, with area branches
 where useful. Preserve meaningful history and user work. The personal edition was
 prepared on `integration/personal-laboratory`; category, Python, extension and
-portable editor work were published through separate topic PRs. See the
-[integration record](docs/integration-review.md) for evidence and exclusions.
+portable editor work were published through separate topic PRs.
 
 Refresh remote state, validate intended changes and follow the repository's
 review/CI process before integrating into `main`. Never force-push shared history,

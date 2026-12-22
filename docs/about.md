@@ -2,7 +2,7 @@
 
 ## Where it began
 
-I'm Benjamin, a 19-year-old Applied Computer Science student at HOGENT in Belgium. I started higher education at eighteen and am currently in my second year.
+I'm Benjamin, a 19-year-old Applied Computer Science student in Belgium. I started higher education at eighteen and am currently in my second year.
 
 My interest in computers began when I was around nine years old. I started experimenting with Unreal Engine and Unity, trying to create games of my own.
 

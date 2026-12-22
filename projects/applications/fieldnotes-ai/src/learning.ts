@@ -15,7 +15,7 @@ export interface ProjectLearning {
   reviews?:{at:number;hash:string}[];
 }
 export interface Intelligence { version:1; profile:Profile; projects:Record<string,ProjectLearning> }
-export const initialProfile=():Profile=>({experience:'Prior programming experience; I want to understand every line I write.',languages:'Java, JavaScript',goals:'Learn Python independently and prepare for HOGENT Classic Computer Science Algorithms.',style:'Conceptual guidance and progressive hints, not completed implementations.',studying:'Python',confirmed:'',misunderstandings:'',practice:'',recall:''});
+export const initialProfile=():Profile=>({experience:'Prior programming experience; I want to understand every line I write.',languages:'Java, JavaScript',goals:'Learn Python independently and study algorithms.',style:'Conceptual guidance and progressive hints, not completed implementations.',studying:'Python',confirmed:'',misunderstandings:'',practice:'',recall:''});
 export const emptyIntelligence=():Intelligence=>({version:1,profile:initialProfile(),projects:{}});
 export function projectLearning(state:State,project:string):ProjectLearning {
   const intelligence=state.intelligence??=emptyIntelligence();
