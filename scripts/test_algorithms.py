@@ -1,4 +1,4 @@
-"""Scoped CCSA checks. Untouched stubs are reported, never claimed as passing."""
+"""Scoped algorithm checks. Untouched stubs are reported, never claimed as passing."""
 import argparse
 import ast
 import json
@@ -15,18 +15,29 @@ HEADINGS = (
     "Explanation", "Contract And Assumptions", "Pseudocode",
     "Invariant And Correctness", "Manual Trace And Examples",
     "Time Complexity", "Space Complexity", "Edge Cases",
-    "Important Notes", "Course References",
+    "Important Notes", "References",
+)
+THEORY_HEADINGS = (
+    "Explanation", "Definitions", "Claims And Arguments", "Worked Examples",
+    "Practice Questions", "Connections", "Important Notes", "References",
 )
 
 
 def project_ids():
-    text = (ROOT / "docs/curricula/python-and-ccsa.md").read_text()
     ids = []
-    for number, name in re.findall(r"^\| (\d+) \| \[([^\]]+)\]\(\.\./\.\./projects/algorithms/", text, re.M):
-        if 8 <= int(number) <= 54:
-            ids.append(name)
-    if len(ids) != 47 or len(set(ids)) != 47:
-        raise ValueError("Curriculum must link all 47 unique CCSA projects")
+    for directory in sorted(AREA.iterdir()):
+        if not directory.is_dir() or directory.is_symlink():
+            continue
+        file = directory / "project.json"
+        if not file.is_file() or file.is_symlink():
+            continue
+        metadata = json.loads(file.read_text())
+        if {"learning", "algorithms"}.issubset(metadata.get("tags", [])):
+            if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", directory.name):
+                raise ValueError("Invalid algorithm identifier")
+            ids.append(directory.name)
+    if not ids:
+        raise ValueError("No algorithm study projects found")
     return ids
 
 
@@ -95,16 +106,17 @@ def validate(directory):
     metadata = json.loads((directory / "project.json").read_text())
     if set(metadata) != {"id", "title", "summary", "status", "languages", "tags"}:
         raise ValueError(f"Invalid metadata schema: {directory.name}")
-    if metadata["id"] != directory.name or "ccsa" not in metadata["tags"]:
-        raise ValueError(f"Invalid CCSA identity: {directory.name}")
+    if metadata["id"] != directory.name or "algorithms" not in metadata["tags"]:
+        raise ValueError(f"Invalid algorithm identity: {directory.name}")
     if metadata["status"] not in {"Planned", "In progress", "Completed", "Archived"}:
         raise ValueError(f"Invalid status: {directory.name}")
     if list(directory.rglob("*.md")) != [directory / "README.md"]:
         raise ValueError(f"Exactly one Markdown file required: {directory.name}")
     readme = (directory / "README.md").read_text()
-    if not all(f"## {heading}\n" in readme for heading in HEADINGS):
-        raise ValueError(f"Missing worksheet section: {directory.name}")
     theory = "theory" in metadata["tags"]
+    required = THEORY_HEADINGS if theory else HEADINGS
+    if not all(f"## {heading}\n" in readme for heading in required):
+        raise ValueError(f"Missing worksheet section: {directory.name}")
     if not theory:
         if not (directory / "src/solution.py").is_file() or not (directory / "tests/test_acceptance.py").is_file():
             raise ValueError(f"Missing interfaces/tests: {directory.name}")
@@ -126,7 +138,7 @@ def main(argv=None):
     ids = project_ids()
     requested = args._child or args.project
     if requested and requested not in ids:
-        parser.error("Unknown CCSA project (use an exact curriculum identifier)")
+        parser.error("Unknown algorithm project (use an exact curriculum identifier)")
     if args._child:
         return child(AREA / args._child, args.check)
     passed, failed, unfinished, theory_count = [], [], [], 0

@@ -1,11 +1,11 @@
-"""Original behavioral checks; not official course tests or complexity proofs."""
+"""Independent behavioral checks, not complexity proofs."""
 import importlib.util
 from pathlib import Path
 import sys
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "solution.py"
-spec = importlib.util.spec_from_file_location("ccsa_tree_representations", SOURCE)
+spec = importlib.util.spec_from_file_location("algorithms_tree_representations", SOURCE)
 solution = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = solution
 spec.loader.exec_module(solution)

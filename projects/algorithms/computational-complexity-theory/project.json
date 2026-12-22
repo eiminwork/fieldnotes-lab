@@ -1,12 +1,12 @@
 {
   "id": "computational-complexity-theory",
   "title": "Computational Complexity Theory",
-  "summary": "Independent CCSA theory practice; student-written explanation and analysis.",
+  "summary": "Independent algorithm theory practice; student-written explanation and analysis.",
   "status": "Planned",
   "languages": [],
   "tags": [
     "learning",
-    "ccsa",
+    "algorithms",
     "chapter-A",
     "theory"
   ]

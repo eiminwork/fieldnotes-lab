@@ -24,8 +24,8 @@ class RunnerTests(unittest.TestCase):
         (p / "src/solution.py").write_text(source)
         (p / "tests").mkdir(exist_ok=True)
         (p / "tests/test_acceptance.py").write_text("import unittest\nclass Check(unittest.TestCase):\n    def test_fixture(self):\n        self.assertTrue(True)\n")
-        (p / "README.md").write_text("\n".join(f"## {h}\n" for h in runner.HEADINGS))
-        (p / "project.json").write_text(json.dumps({"id": p.name, "title": "Fixture", "summary": "Synthetic", "status": status, "languages": ["Python"], "tags": ["ccsa"] + (["theory"] if theory else [])}))
+        (p / "README.md").write_text("\n".join(f"## {h}\n" for h in (runner.THEORY_HEADINGS if theory else runner.HEADINGS)))
+        (p / "project.json").write_text(json.dumps({"id": p.name, "title": "Fixture", "summary": "Synthetic", "status": status, "languages": ["Python"], "tags": ["algorithms"] + (["theory"] if theory else [])}))
         return p
 
     def test_stub_and_partial_implementation_detection(self):
@@ -61,7 +61,9 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(self.call_child(p, collect=False), 1)
 
     def test_project_boundary_and_roster(self):
-        self.assertEqual(len(runner.project_ids()), 47)
+        ids = runner.project_ids()
+        self.assertTrue({"linear-search", "binary-search", "merge-sort"}.issubset(ids))
+        self.assertEqual(ids, sorted(set(ids)))
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as result:
             runner.main(["--project", "../../research/black-box-comparison"])
         self.assertEqual(result.exception.code, 2)
@@ -89,6 +91,24 @@ class RunnerTests(unittest.TestCase):
             with patch.object(runner, "project_ids", return_value=[p.name]), patch.object(runner, "AREA", p.parent), patch.object(runner, "validate", return_value=({"status": "Planned"}, False)), patch.object(runner, "invoke", return_value=False) as invoke, contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(runner.main([]), 1)
                 invoke.assert_called_once()
+
+    def test_theory_has_its_own_sections_without_fake_implementation_tests(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = self.fixture(d, "", theory=True)
+            with patch.object(runner, "invoke") as invoke:
+                self.assertTrue(runner.validate(p)[1])
+                invoke.assert_not_called()
+
+    def test_roster_does_not_depend_on_curriculum_markdown(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "example"
+            p.mkdir()
+            self.fixture(p, "")
+            metadata = json.loads((p / "project.json").read_text())
+            metadata["tags"] = ["learning", "algorithms"]
+            (p / "project.json").write_text(json.dumps(metadata))
+            with patch.object(runner, "AREA", Path(d)):
+                self.assertEqual(runner.project_ids(), ["example"])
 
 
 if __name__ == "__main__":

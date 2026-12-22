@@ -1,14 +1,14 @@
 # Travelling Salesman
 
-CCSA, Stijn Lievens, HOGENT, 10 September 2026: Chapter 5.
+Independent algorithm practice.
 
 ## Independent Exercise
 
-tour(weights,start=0) returns (cost,path) for a valid closed tour of a complete symmetric nonnegative distance matrix: each vertex once before returning to start. Empty returns (0,[]); one vertex returns (0,[0,0]). Report the actual edge sum. These independent tests check tour validity only, NOT optimality or the course approximation.
+tour(weights,start=0) returns (cost,path) for a valid closed tour of a complete symmetric nonnegative distance matrix: each vertex once before returning to start. Empty returns (0,[]); one vertex returns (0,[0,0]). Report the actual edge sum. These independent tests check tour validity only, NOT optimality or an approximation guarantee.
 
-Verify the exact triangle-inequality approximation and guarantee against your private notes before implementing that course variant; it is deliberately not invented here.
+Choose and document an approximation method and its assumptions before adding guarantee tests; existing checks validate tour bookkeeping only.
 
-This is an original independent contract, not an official supplied course interface.
+Independent practice interface.
 
 Implement `src/solution.py`. Tests: `python3 -m unittest discover -s tests -v`.
 From the repository root: `python3 scripts/test_algorithms.py --project travelling-salesman`.
@@ -16,13 +16,52 @@ A NotImplementedError means the exercise is unfinished, not passed.
 
 ## Explanation
 
-<!-- Fill in yourself. -->
+<!-- Explain the topic in your own words. -->
 
 ## Contract And Assumptions
 
-<!-- Fill in yourself. -->
+### Graph / Input Representation
+
+<!-- Write your own explanation. -->
+
+### Directedness And Weight Domain
+
+<!-- Write your own explanation. -->
+
+### Result And Tie Handling
+
+<!-- Write your own explanation. -->
+
+### Mutation
+
+<!-- Write your own explanation. -->
+
+### Empty / Disconnected / Invalid Input
+
+<!-- Write your own explanation. -->
+
+## Specific Properties
+
+### Tour Versus Spanning Tree
+
+<!-- Write your own explanation. -->
+
+### Exact Versus Approximate Solution
+
+<!-- Write your own explanation. -->
+
+### Triangle Inequality And Guarantee
+
+<!-- Write your own explanation. -->
+
+## Approximation Guarantee
+
+| Method | Quality / bound | Assumptions | My argument |
+| --- | --- | --- | --- |
 
 ## Pseudocode
+
+<!-- Write the required operations/variants yourself. Keep the interface above distinct from the algorithm core. -->
 
 ```text
 
@@ -30,35 +69,78 @@ A NotImplementedError means the exercise is unfinished, not passed.
 
 ## Invariant And Correctness
 
-<!-- Fill in yourself. -->
+### Initial State
+
+<!-- Write your own explanation. -->
+
+### Preservation At Each Step
+
+<!-- Write your own explanation. -->
+
+### Result And Termination
+
+<!-- Write your own explanation. -->
 
 ## Manual Trace And Examples
 
-<!-- Fill in yourself. -->
+### Typical Operation / Case
+
+**Start**:
+<!-- Write the initial representation, inputs and assumptions. -->
+
+**Trace**:
+<!-- Vertices: A, B, C. Edges: A>B:4 (directed) or A~B:4 (undirected). Use arrays for frontier/visited; record costs/components exactly. -->
+
+| Step | Current | Vertices | Edges | Frontier | Visited | Distances / Components | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+**Result**:
+<!-- Write the actual result and explain it. -->
+
+### Boundary Or Failure Case
+
+**Start**:
+<!-- Write the initial representation, inputs and assumptions. -->
+
+**Trace**:
+<!-- Vertices: A, B, C. Edges: A>B:4 (directed) or A~B:4 (undirected). Use arrays for frontier/visited; record costs/components exactly. -->
+
+| Step | Current | Vertices | Edges | Frontier | Visited | Distances / Components | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+**Result**:
+<!-- Write the actual result and explain it. -->
 
 ## Time Complexity
 
-| Case | Bound | Reason |
+**Input size**:
+<!-- Define relevant quantities: size, height, vertices/edges, load, branching factor, depth, costs, etc. -->
+
+| Method | Time | Assumptions |
 | --- | --- | --- |
-| Best | | |
-| Average | | |
-| Worst | | |
+| Exact approach |  |  |
+| Approximation approach |  |  |
 
 ## Space Complexity
 
+**Counting convention**:
+<!-- Separate representation/storage, temporary work, frontier and recursion; say whether output counts. -->
+
 | Measure | Bound | Reason |
 | --- | --- | --- |
-| Auxiliary | | |
-| Total | | |
+| Stored representation |  |  |
+| Auxiliary |  |  |
+| Total |  |  |
 
 ## Edge Cases
 
-<!-- Fill in yourself. -->
+| Case | Input / state | Expected behavior | Why |
+| --- | --- | --- | --- |
 
 ## Important Notes
 
-<!-- Fill in yourself. -->
+<!-- Record pitfalls, representation trade-offs, assumptions and unresolved questions. -->
 
-## Course References
+## References
 
-<!-- Fill in yourself. -->
+<!-- Add references you actually consulted. -->

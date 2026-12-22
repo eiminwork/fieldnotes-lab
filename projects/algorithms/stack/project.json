@@ -1,14 +1,14 @@
 {
   "id": "stack",
   "title": "Stack",
-  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
+  "summary": "Independent algorithm implementation practice; student-written explanation and analysis.",
   "status": "Planned",
   "languages": [
     "Python"
   ],
   "tags": [
     "learning",
-    "ccsa",
+    "algorithms",
     "chapter-2"
   ]
 }

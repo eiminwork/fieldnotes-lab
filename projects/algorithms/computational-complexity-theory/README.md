@@ -1,60 +1,71 @@
 # Computational Complexity Theory
 
-CCSA, Stijn Lievens, HOGENT, 10 September 2026: Appendix A.
+Independent algorithm practice.
 
 ## Independent Exercise
 
 Theory practice: explain polynomial time, P, NP, polynomial reductions and their direction, completeness, NP-completeness, the halting problem and the unresolved P versus NP question. Distinguish undecidability from high running time. No mandatory implementation or automatic mastery test.
 
-This is an original independent contract, not an official supplied course interface.
+Independent practice interface.
 
 No automatic theory grade: complete the questions and analysis below.
 
 ## Explanation
 
-<!-- Fill in yourself. -->
+<!-- Explain the topic in your own words. -->
 
-## Contract And Assumptions
+## Definitions
 
-<!-- Fill in yourself. -->
-
-## Pseudocode
-
-```text
-
-```
-
-## Invariant And Correctness
-
-<!-- Fill in yourself. -->
-
-## Manual Trace And Examples
-
-<!-- Fill in yourself. -->
-
-## Time Complexity
-
-| Case | Bound | Reason |
+| Term | My definition | Example |
 | --- | --- | --- |
-| Best | | |
-| Average | | |
-| Worst | | |
+| Polynomial time |  |  |
+| P |  |  |
+| NP |  |  |
+| Reduction |  |  |
+| NP-hard |  |  |
+| NP-complete |  |  |
+| Decidable / undecidable |  |  |
 
-## Space Complexity
+## Claims And Arguments
 
-| Measure | Bound | Reason |
+### Claim And Assumptions
+
+<!-- Write your own explanation. -->
+
+### Argument Or Reduction Direction
+
+<!-- Write your own explanation. -->
+
+### What The Argument Does Not Prove
+
+<!-- Write your own explanation. -->
+
+## Worked Examples
+
+<!-- Work through a classification or reduction argument; do not invent an implementation requirement. -->
+
+| Step | Claim / transformation | Justification |
 | --- | --- | --- |
-| Auxiliary | | |
-| Total | | |
 
-## Edge Cases
+## Practice Questions
 
-<!-- Fill in yourself. -->
+| Question | My answer / reasoning |
+| --- | --- |
+| How do running-time growth rates compare? |  |
+| How do arithmetic and geometric sums arise? |  |
+| What is the difference between solving and verifying? |  |
+| Which direction must a reduction go? |  |
+| How do undecidability and expensive computation differ? |  |
+| What is known and unknown about P versus NP? |  |
+
+## Connections
+
+<!-- Connect these definitions to earlier examples; distinguish decision and optimization problems. -->
 
 ## Important Notes
 
-<!-- Fill in yourself. -->
+<!-- Record pitfalls or unresolved questions. -->
 
-## Course References
+## References
 
-<!-- Fill in yourself. -->
+<!-- Add references you actually consulted. -->
