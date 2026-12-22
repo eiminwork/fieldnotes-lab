@@ -1,14 +1,14 @@
 {
   "id": "linear-search",
   "title": "Linear Search",
-  "summary": "Independent CCSA implementation practice; student-written explanation and analysis.",
-  "status": "Planned",
+  "summary": "Independent algorithm implementation practice; student-written explanation and analysis.",
+  "status": "In progress",
   "languages": [
     "Python"
   ],
   "tags": [
     "learning",
-    "ccsa",
+    "algorithms",
     "chapter-1"
   ]
 }

@@ -1,11 +1,12 @@
-"""Original behavioral checks; not official course tests or complexity proofs."""
+"""Independent behavioral checks, not complexity proofs."""
 import importlib.util
 from pathlib import Path
 import sys
 import unittest
+import random
 
 SOURCE = Path(__file__).resolve().parents[1] / "src" / "solution.py"
-spec = importlib.util.spec_from_file_location("ccsa_binary_search", SOURCE)
+spec = importlib.util.spec_from_file_location("algorithms_binary_search", SOURCE)
 solution = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = solution
 spec.loader.exec_module(solution)
@@ -20,6 +21,19 @@ class AcceptanceTests(unittest.TestCase):
                     before = data.copy()
                     self.assertEqual(f(data, target), expected)
                     self.assertEqual(data, before)
+
+
+    def test_duplicates_boundaries_and_small_generated_inputs(self):
+        rng = random.Random(7)
+        for size in range(32):
+            data = sorted(rng.randrange(-4, 5) for _ in range(size))
+            for target in (-5, -1, 0, 4, 5):
+                expected = data.index(target) if target in data else -1
+                for name in ("search", "search_recursive"):
+                    with self.subTest(size=size, target=target, name=name):
+                        before = data.copy()
+                        self.assertEqual(getattr(solution, name)(data, target), expected)
+                        self.assertEqual(data, before)
 
 
 if __name__ == "__main__":
