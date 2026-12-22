@@ -1,6 +1,6 @@
 # Python
 
-[Cheatsheet](python-cheatsheet.md) | [CCSA roadmap](python-and-ccsa.md)
+[Cheatsheet](python-cheatsheet.md) | [algorithm roadmap](python-and-algorithms.md)
 
 Study in this order. Each project has basics, exercises, source and tests.
 

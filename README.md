@@ -9,7 +9,7 @@
 
 ## 01 / The laboratory
 
-I'm Benjamin, an IT student at HOGENT interested in software architecture, technical research and unconventional problem-solving. Fieldnotes Lab is my independent engineering notebook outside [NexusBloom](https://nexusbloom.dev).
+I'm Benjamin, an IT student interested in software architecture, technical research and unconventional problem-solving. Fieldnotes Lab is my independent engineering notebook outside [NexusBloom](https://nexusbloom.dev).
 
 It brings together small programming exercises, original experiments, research prototypes and applications. Not every project is novel, successful or production-ready. The purpose is to learn, investigate and make the process visible.
 

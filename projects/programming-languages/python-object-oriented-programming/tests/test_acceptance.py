@@ -47,14 +47,14 @@ class AcceptanceTests(unittest.TestCase):
 
     def test_03_course_key(self):
         Key = self.load("course_key").CourseKey
-        a, b = Key("CCSA"), Key("CCSA")
+        a, b = Key("ALGORITHMS"), Key("ALGORITHMS")
         self.assertIsNot(a, b)
         self.assertEqual(a, b)
         self.assertEqual(hash(a), hash(b))
         self.assertEqual(len({a, b}), 1)
         self.assertEqual({a: "value"}[b], "value")
-        self.assertNotEqual(a, Key("ccsa"))
-        self.assertNotEqual(a, "CCSA")
+        self.assertNotEqual(a, Key("algorithms"))
+        self.assertNotEqual(a, "ALGORITHMS")
         self.assertIs(a.__eq__(object()), NotImplemented)
 
 

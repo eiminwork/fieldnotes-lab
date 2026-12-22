@@ -54,10 +54,10 @@ unrelated types, follow the `NotImplemented` protocol explained in the lesson.
 You do not need to enforce immutability in this exercise; document and obey the
 rule that `code` must not change while an instance is used as a key.
 
-Two separate `CourseKey("CCSA")` instances must compare equal while not being
+Two separate `CourseKey("ALGORITHMS")` instances must compare equal while not being
 identical. Their hashes must be equal. A set of those two keys has one member;
 a dictionary value stored with the first can be retrieved with the second.
-`CourseKey("ccsa")` must not compare equal to the uppercase one. Do not test that
+`CourseKey("algorithms")` must not compare equal to the uppercase one. Do not test that
 unequal values always have different hashes: collisions are permitted.
 
 Recall: explain the equality/hash rule without this implementation, then model a

@@ -1,6 +1,6 @@
 # Python Cheatsheet
 
-[Learning path](python.md) | [Fundamentals basics](../../projects/programming-languages/python-fundamentals/BASICS.md) | [Python and CCSA roadmap](python-and-ccsa.md)
+[Learning path](python.md) | [Fundamentals basics](../../projects/programming-languages/python-fundamentals/BASICS.md) | [Python and Algorithms roadmap](python-and-algorithms.md)
 
 Keep this open during learning. Cover it during a deliberate independent recall
 attempt. Examples are syntax references, not answers to the project exercises.

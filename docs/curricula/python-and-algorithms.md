@@ -1,33 +1,20 @@
-# Python And CCSA Curriculum
+# Python And Algorithms Curriculum
 
-## Scope And Sources
+Independent study of Python and algorithms: seven Python subjects and 47 algorithm
+topics. Project entries include prerequisites, practical exercises and theoretical
+questions.
 
-For a second-year Applied Computer Science student preparing independently for
-Python programming and Classic Computer Science Algorithms (CCSA) examinations.
-This roadmap contains **54 proposed projects: 7 supplemental Python projects and
-47 course-derived CCSA projects**. Only Python Fundamentals is activated, with
-status **In progress**; all other entries are **Planned**. None is mastered.
-All seven Python subjects now have browsable lesson/exercise materials; the six
-after Fundamentals remain Planned, not activated or mastered. The 47 CCSA subjects
-remain roadmap entries without new project directories.
-
-For teaching-first explanations, start with the [Python learning path](python.md)
-and keep the [Python cheatsheet](python-cheatsheet.md) open while learning.
-
-- Supplemental reference: [official Python tutorial](https://docs.python.org/3/tutorial/). Consult selectively, then implement without copying examples as solutions.
-- Course reference supplied by the student: Stijn Lievens, **Classic Computer Science Algorithms**, HOGENT, course notes edition **10 September 2026**. Chapter names below follow the supplied roadmap.
-- The private PDF was not available in this checkout during preparation. Chapter-level references are used intentionally; section numbers, exact pseudocode and algorithm-specific hypotheses must be checked against the private notes before activation. Do not invent them.
-- Separate official GitHub programming exercises, supplied tests, submission interfaces and exact examination requirements have not been provided. Adapt independent projects to them only when received. These public exercises/tests are not substitutes for those materials.
+Reference: [official Python tutorial](https://docs.python.org/3/tutorial/).
 
 ## Study Order
 
-Start with Python 1-3, then CCSA Chapter 1. Study OOP before linked structures
-and recursion before recursive algorithms. Defer Advanced until after exams.
-For CCSA, practise pseudocode tracing, invariants and complexity alongside coding.
+Start with Python fundamentals, collections and functions. Study objects before
+linked structures and recursion before recursive algorithms. Defer advanced Python
+until needed. Practise pseudocode tracing, invariants and complexity alongside code.
 
 ## Supplemental Python Objectives
 
-These are supporting language objectives, not claims about the official CCSA syllabus.
+Python foundations used by the algorithm exercises.
 All prerequisites refer to project slugs; prior mathematical basics are assumed.
 
 | # | Project / topics | Prerequisites | Practical implementation | Theory / independent recall criterion |
@@ -37,12 +24,12 @@ All prerequisites refer to project slugs; prior mathematical basics are assumed.
 | 3 | [python-functions](../../projects/programming-languages/python-functions/README.md): parameters, returns, scope, defaults, hints, modules/imports, mutable arguments, basic standard library | python-collections | Decompose a small program into functions/modules | Trace scope and mutable-default behavior; reproduce a clean interface without reference |
 | 4 | [python-object-oriented-programming](../../projects/programming-languages/python-object-oriented-programming/README.md): classes, instances, self, constructors, attributes/methods, references, None, composition, inheritance, equality/hashing | python-functions | Model small collaborating objects | Draw object references; explain equality/hash consistency and None; independently model a variation |
 | 5 | [python-recursion](../../projects/programming-languages/python-recursion/README.md): recursive calls, base cases, termination, call stack, tracing, mathematical functions, collection processing | python-functions | Original mathematical and collection recursion tasks | Trace stack frames, justify progress to a base case and stack space; reproduce a fresh recursion |
-| 6 | [python-testing-and-debugging](../../projects/programming-languages/python-testing-and-debugging/README.md): assertions, unittest (or supplied course framework later), tracebacks, breakpoints, edge cases, test design, expected behavior | python-functions | Test and debug a small self-written program | Explain why tests miss bugs and distinguish expected/actual behavior; diagnose an unfamiliar failure |
+| 6 | [python-testing-and-debugging](../../projects/programming-languages/python-testing-and-debugging/README.md): assertions, unittest, tracebacks, breakpoints, edge cases, test design, expected behavior | python-functions | Test and debug a small self-written program | Explain why tests miss bugs and distinguish expected/actual behavior; diagnose an unfamiliar failure |
 | 7 | [python-advanced](../../projects/programming-languages/python-advanced/README.md): iterators, generators, decorators, context managers, special methods, advanced typing, packaging, profiling, concurrency, async | python-object-oriented-programming; python-testing-and-debugging; post-exam unless needed | Small isolated experiments rather than a framework | Explain execution/lifetime and concurrency assumptions; independently demonstrate one concept at a time |
 
-## CCSA Course-Derived Objectives
+## Algorithm Study Topics
 
-### Chapter 1 - Zoeken en sorteren
+### Searching And Sorting
 
 Core prerequisites: Python fundamentals, collections and functions; recursion
 before recursive variants. Treat pseudocode as an object of study, not merely
@@ -50,13 +37,10 @@ instructions to translate. Cover iterative and recursive pseudocode, manual
 simulation, algorithm modification, time complexity, growth-rate ordering,
 arithmetic sums and geometric sums.
 
-**Contracts:** course linear search returns the **first matching index or -1**.
+**Contracts:** linear search returns the **first matching index or -1**.
 Binary search also requires the **first matching index**, not any duplicate.
-Before activation, explicitly agree absent-result and empty-input behavior for
-binary search and verify against official practical interfaces. The proposed
-independent convention is -1 for no match, including empty input, but it is not
-an approved replacement for an official specification. Also agree sort mutation,
-return values, ordering and duplicates; do not silently substitute contracts.
+Independent search exercises use -1 for no match, including empty input. State
+sort mutation, return values, ordering and duplicate handling explicitly.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
@@ -68,7 +52,7 @@ return values, ordering and duplicates; do not silently substitute contracts.
 | 13 | `bubble-sort` | insertion-sort | Adjacent-swap sorting with specified stopping rule | Trace passes; compare optimized/unoptimized behavior and prove ordered-suffix property |
 | 14 | `algorithm-complexity` | linear-search; binary-search; selection-sort; merge-sort | Count operations in self-written loop/recursion examples | Order growth rates, evaluate arithmetic/geometric sums, derive bounds and distinguish input size from value |
 
-### Chapter 2 - Gelinkte lijsten
+### Linked Lists
 
 Use dynamic node references rather than silently replacing linked structures
 with built-in lists. Study insertion, removal, search, anchor components,
@@ -86,11 +70,11 @@ contracts and ownership of node references when each project starts.
 | 21 | `postfix-evaluation` | stack; python-functions | Evaluate a specified token/operator domain | Trace operand order and malformed input contracts; independently evaluate an unfamiliar expression |
 | 22 | `infix-to-postfix` | postfix-evaluation; balanced-parentheses | Convert expressions with explicit precedence/associativity | Trace operator stack and parentheses; modify for an agreed operator without changing associativity silently |
 
-### Chapter 3 - Hashtabellen
+### Hash Tables
 
-Preserve course terms **closed hashing** and **open hashing** in project notes;
+Use the terms **closed hashing** and **open hashing** in project notes;
 do not replace them with conflicting terminology from another source. At
-activation, verify the private notes' exact labels and definitions for linear
+activation, verify the exact labels and definitions you choose for linear
 probing and chaining, recording their mapping explicitly. Distinguish hash codes
 from table-index hash functions, and state assumptions behind average costs.
 
@@ -101,7 +85,7 @@ from table-index hash functions, and state assumptions behind average costs.
 | 25 | `hash-table-chaining` | hash-functions; singly-linked-list | Bucket-chain insertion, search and deletion | Trace collisions and removals; compare load factor, memory and worst/expected costs with probing |
 | 26 | `associative-array-applications` | hash-table-linear-probing; hash-table-chaining | Original counting/indexing application | Choose a representation, justify costs, and explain why expected constant time is not a worst-case guarantee |
 
-### Chapter 4 - Bomen
+### Trees
 
 Cover rooted-tree terminology, both array-of-children and first-child-next-sibling
 representations, memory usage and empty references, preorder/postorder, recursive
@@ -110,7 +94,7 @@ queues. Agree duplicate-key policies and empty-tree behavior before coding.
 
 | # | Project | Prerequisites | Practical implementation | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
-| 27 | `rooted-tree` | python-object-oriented-programming; python-recursion | Construct a small rooted structure | Identify root, parent, child, sibling, leaf, depth, height and subtree using course conventions |
+| 27 | `rooted-tree` | python-object-oriented-programming; python-recursion | Construct a small rooted structure | Identify root, parent, child, sibling, leaf, depth, height and subtree using stated conventions |
 | 28 | `tree-representations` | rooted-tree; singly-linked-list | Represent one tree both required ways | Draw conversions; count references including empty references; compare memory and navigation |
 | 29 | `tree-traversal` | tree-representations; stack; queue | Preorder/postorder traversal | Manually produce orders and trace recursion; justify visit-once time and stack depth |
 | 30 | `recursive-tree-operations` | tree-traversal | Compute original size/height/leaf calculations | Derive base cases and recurrences; explain empty-tree height convention and reproduce a new calculation |
@@ -118,7 +102,7 @@ queues. Agree duplicate-key policies and empty-tree behavior before coding.
 | 32 | `binary-search-tree` | binary-tree; binary-search | Search, insertion, deletion with chosen duplicates policy | Trace leaf/one-child/two-child deletion; justify BST invariant and height-dependent costs |
 | 33 | `binary-heap` | binary-tree; algorithm-complexity | Array-backed binary min-heap and priority queue | Trace sift operations, complete shape and order; distinguish heap from BST and derive operation costs |
 
-### Chapter 5 - Graafalgoritmes
+### Graph Algorithms
 
 Study directed/undirected and weighted graphs, terminology, adjacency matrices
 and lists, search simulation, topological order, shortest paths, minimum spanning
@@ -137,12 +121,12 @@ Specify tie-breaking only where an exercise demands deterministic output.
 | 40 | `dijkstra` | unweighted-shortest-path; binary-heap | Weighted shortest paths with nonnegative weights | Trace relaxation and settled nodes; justify preconditions and representation-dependent cost |
 | 41 | `prim` | graph-representations; binary-heap | MST growth from a start vertex | Trace crossing edges; justify cut property and distinguish MST weight from shortest-path distance |
 | 42 | `kruskal` | graph-representations; merge-sort | MST from ordered edges with component tracking | Trace cycle rejection/component changes; derive cost for the chosen component structure and compare with Prim |
-| 43 | `travelling-salesman` | prim; tree-traversal; algorithm-complexity | Small exact examples and the course's triangle-inequality approximation after checking its private pseudocode | Distinguish tours from MSTs; explain triangle inequality, approximation guarantee and its hypotheses using the verified course algorithm |
+| 43 | `travelling-salesman` | prim; tree-traversal; algorithm-complexity | Small exact examples and the chosen triangle-inequality approximation after specifying the method and assumptions | Distinguish tours from MSTs; explain triangle inequality, approximation guarantee and its hypotheses using the chosen algorithm |
 
-The approximation implementation and bound must match the notes when available;
+State which approximation implementation and bound you use;
 do not silently substitute a different TSP heuristic or claim an unverified ratio.
 
-### Chapter 6 - Zoekalgoritmes
+### State-Space Search
 
 Distinguish a state-space model from its search procedure. Cover states, actions,
 transition models, initial states, goal tests and path costs. Compare tree and
@@ -163,7 +147,7 @@ guarantee's hypotheses (branching, depth, costs, cycle handling and heuristic).
 | 52 | `heuristic-design` | a-star-search | Derive heuristics from relaxed problems and compare them | Prove lower bounds/consistency where valid; compare dominance and safe combination rules without overclaiming |
 | 53 | `pattern-databases` | heuristic-design; breadth-first-search; uniform-cost-search | Build a small abstract-state distance lookup only after defining the abstraction | Explain offline time/memory, admissibility and conditions for combining patterns; distinguish max from unjustified sums |
 
-### Appendix A - Complexiteitstheorie
+### Complexity Theory
 
 | # | Project | Prerequisites | Practical activity | Theory / independent recall criterion |
 | --- | --- | --- | --- | --- |
